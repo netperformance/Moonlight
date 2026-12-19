@@ -1,62 +1,218 @@
-<img src="docs/icon-512.png" width="96" align="right">
+<p align="center">
+  <img src="docs/icon-512.png" width="128" alt="Moonlight app icon">
+</p>
 
-# Moonlight 🌙
+<h1 align="center">Moonlight</h1>
 
-**Moonlight listens while you sleep and tells you in the morning what happened** – talking,
-mumbling, snoring, coughing, sneezing – with the spoken words transcribed.
-Everything runs **offline on the phone**: the app has no internet permission and sends no data anywhere.
+<p align="center">
+  <b>Finds out what happens while you sleep – privately, on your phone.</b><br>
+  Talking · Mumbling · Snoring · Coughing · Sneezing – with the spoken words as text.
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.de.md">Deutsch</a>
+</p>
+
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android%208%2B%20(arm64)-3b2f6b">
+  <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-9e5e86">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-7a4f8e">
+</p>
+
+---
+
+Moonlight listens while you sleep and tells you in the morning what happened: whether you talked,
+mumbled, snored, coughed or sneezed – and **what** you said. Every moment can be played back, saved
+and shared.
+
+All of it runs **offline on the phone**. The app has no internet permission; recordings never leave
+the device unless you share them yourself.
 
 Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
 
-> 🇩🇪 Moonlight hört nachts mit und zeigt dir morgens, ob du gesprochen, gemurmelt, geschnarcht,
-> gehustet oder geniest hast – inklusive Text des Gesprochenen. Alles läuft offline auf dem Handy.
-> Die App ist derzeit auf Deutsch.
-
-<p>
-<img src="docs/screens/1_heute.png" width="200"> <img src="docs/screens/3_rueckblick.png" width="200">
-<img src="docs/screens/4_kalender.png" width="200">
+<p align="center">
+  <img src="docs/screens/en_1_heute.png" width="230" alt="Today screen">
+  <img src="docs/screens/en_3_rueckblick.png" width="230" alt="Review of the night">
+  <img src="docs/screens/en_5_gemerkt.png" width="230" alt="Saved moments">
 </p>
 
+## Contents
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Privacy](#privacy)
+- [How it works](#how-it-works)
+- [Recognition quality](#recognition-quality)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Reliable recording at night (Xiaomi / HyperOS)](#reliable-recording-at-night-xiaomi--hyperos)
+- [Building from source](#building-from-source)
+- [Project structure](#project-structure)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Features
-- One slide to start ("Ab ins Traumland"); the phone screen dims while recording.
-- Sound events are cut out automatically (adaptive noise floor), each event is classified and
-  speech is transcribed with Whisper.
-- Morning review with a plain-language summary, waveform playback, saving favourite moments,
-  calendar of nights, automatic clean-up of old nights.
-- German and English (app texts and transcription; "Automatic" detects other spoken languages).
-- Diagnostics export (ZIP via the Android share sheet) – only if *you* share it.
+- **One slide to start** – “Off to dreamland”. The screen dims while recording, a live counter
+  shows how many events were recorded so far.
+- **Automatic detection** – sounds are cut out automatically (adaptive noise floor) and sorted into
+  *talking, mumbling, snoring, coughing, sneezing* or *noise*.
+- **Speech to text** – what you say in your sleep is transcribed with Whisper (large-v3-turbo).
+  A preliminary text is ready a few seconds after stopping, the accurate one follows shortly after.
+- **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), every
+  event with time, length, waveform and playback.
+- **Filter and sort** – by category, saved moments only, time, length or loudness.
+- **Calendar of your nights** – see at a glance which nights were busy.
+- **Saved moments** – keep your favourite moments forever, download them or share them.
+- **You decide what is recorded** – talking & mumbling, snoring and coughing & sneezing can be
+  switched off; switched-off categories are detected but not stored.
+- **German and English** – app texts and speech recognition, set separately
+  (“Which language do you speak in your sleep?” – German, English or Automatic).
+- **Built for whole nights** – analysis runs during the night, survives app kills, handles heat,
+  low battery and little storage, and old nights are deleted automatically (7 / 30 days / never).
 
-## How recognition works
-| Step | Model | Runs |
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screens/en_1_heute.png" width="220"><br><b>Today</b><br>Start with one slide</td>
+    <td align="center"><img src="docs/screens/en_2_aufnahme.png" width="220"><br><b>Recording</b><br>Dimmed screen, live counter</td>
+    <td align="center"><img src="docs/screens/en_3_rueckblick.png" width="220"><br><b>Review</b><br>Summary and every event</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/en_3b_rueckblick_filter.png" width="220"><br><b>Filtered review</b><br>e.g. only talking</td>
+    <td align="center"><img src="docs/screens/en_3c_filter_blatt.png" width="220"><br><b>Filter and sort</b><br>Categories with counts</td>
+    <td align="center"><img src="docs/screens/en_4_kalender.png" width="220"><br><b>Calendar</b><br>All your nights</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/en_5_gemerkt.png" width="220"><br><b>Saved</b><br>Download and share</td>
+    <td align="center"><img src="docs/screens/en_5b_gemerkt_filter.png" width="220"><br><b>Saved, filtered</b><br>Sorted by length</td>
+    <td align="center"><img src="docs/screens/en_6_einstellungen.png" width="220"><br><b>Settings</b><br>Sensitivity, categories, language</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/en_7_profi.png" width="220"><br><b>For experts</b><br>About, diagnostics, own model</td>
+    <td align="center"><img src="docs/screens/en_8_lizenzen.png" width="220"><br><b>Licenses</b><br>Open source notices</td>
+    <td align="center"><img src="docs/screens/en_9_zuverlaessig.png" width="220"><br><b>Reliable at night</b><br>One-time setup</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screens/icon_masks.png" width="480" alt="App icon on different launcher shapes"><br>
+  <sub>The app icon on different launcher shapes.</sub>
+</p>
+
+*The screenshots are rendered from the app's code with sample data (`ScreenshotTest`).*
+
+## Privacy
+- **No internet permission.** `INTERNET` and `ACCESS_NETWORK_STATE` are removed explicitly in the
+  [manifest](app/src/main/AndroidManifest.xml) (`tools:node="remove"`), and CI fails if the merged manifest contains it.
+  You can verify it yourself: `aapt2 dump badging Moonlight.apk | grep permission`.
+- **No accounts, no analytics, no cloud.** All models are inside the APK and run on the phone.
+- **Your recordings stay private** in the app's own storage. They only leave the phone if you
+  share a moment or export diagnostics yourself.
+- **Automatic deletion** of old nights (7 / 30 days / never); saved moments are always kept.
+- Recording other people may require their consent – please respect the law where you live.
+
+## How it works
+
+```mermaid
+flowchart LR
+    MIC[🎙️ Microphone] --> SEG[Cut out sounds<br/>adaptive noise floor]
+    SEG --> CLS[Sort sounds<br/>YAMNet + EfficientAT]
+    CLS --> FUS[Decide category<br/>fusion model]
+    FUS -->|talking| WH[Speech to text<br/>Whisper large-v3-turbo]
+    FUS -->|snoring, coughing, …| DB[(Night on the phone<br/>session.json + audio)]
+    WH --> DB
+    DB --> UI[Review · Calendar · Saved]
+```
+
+1. **Recording** – a foreground service records 16 kHz mono audio. A segmenter compares each 100 ms
+   frame with the adaptive noise floor and cuts out clips with a short pre-roll; long sounds are split
+   every 30 s so the analysis keeps up during the night.
+2. **Sorting sounds** – two AudioSet models listen to every clip: YAMNet (fine timing, 0.975 s windows)
+   and EfficientAT `mn40_as_ext` (high accuracy, 3 s windows).
+3. **Deciding the category** – a small logistic regression combines both (38 features) into
+   *talking, snoring, coughing, sneezing* or *noise*. It was trained only on freely licensed audio.
+4. **Speech to text** – talking is transcribed with Whisper large-v3-turbo (whisper.cpp, on the
+   CPU). Clear speech with usable text becomes *talking*, everything else *mumbling*. Typical Whisper
+   phantasies on silence (“Thanks for watching”, “Untertitel …”) are filtered out.
+5. **Storage** – each night is a folder with `session.json` and the clips; analysed clips are
+   compressed to AAC (about 8× smaller).
+
+| Step | Model | Runtime |
 |---|---|---|
-| Sound tagging, fine timing | YAMNet (AudioSet, 521 classes), 0.975 s windows | LiteRT |
-| Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487), 3 s windows | ONNX Runtime |
-| Event fusion | logistic regression over both + 2 spectral features | Kotlin |
-| Speech → text | Whisper large-v3-turbo (q5_0) | whisper.cpp (JNI) |
+| Sound tagging, fine timing | YAMNet (AudioSet, 521 classes) | LiteRT |
+| Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487) | ONNX Runtime |
+| Event fusion | Logistic regression (38 features) | Kotlin |
+| Speech to text | Whisper large-v3-turbo q5_0 (preliminary text: small q5_1) | whisper.cpp (JNI) |
 
-Measured on a freely licensed 478-clip benchmark (FSD50K, Freesound, German speech) the macro accuracy
-is 91.3 %; see [docs/BENCHMARK.md](docs/BENCHMARK.md) and [docs/TRAINING_DATA.md](docs/TRAINING_DATA.md).
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 
-## Building
+## Recognition quality
+Measured on a freely licensed benchmark with 478 clips (FSD50K, Freesound, Multilingual LibriSpeech
+German), each embedded like a real recording (pre-roll, room noise). 5-fold cross-validation: the
+model never sees its test clips.
+
+| Category | Correct |
+|---|---|
+| Talking (normal / quiet) | 100 % / 100 % |
+| Mumbling (synthetic) | 96.7 % |
+| Snoring | 85.0 % |
+| Coughing | 92.5 % |
+| Sneezing | 82.5 % |
+| Breathing (must not count as snoring) | 75.0 % |
+| Other sounds | 98.5 % |
+| **Macro average** | **91.3 %** |
+
+Whisper word error rate (German, 20 speakers): **6.9 %** clear, 8.6 % quiet, 19.9 % muffled.
+
+**Honest limits:** mumbling in the benchmark is synthetic, and real sleep-talk sounds different.
+The weakest spots are breathing vs. snoring and sneezing vs. coughing.
+Details: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
+## Requirements
+| | |
+|---|---|
+| Android | 8.0 or newer (API 26+), **arm64** |
+| Memory | 6 GB RAM or more recommended (Whisper needs ≈ 730 MB while transcribing) |
+| Storage | ≈ 1.1 GB for the app (all models included) + at least 1 GB free for recordings |
+| Speed | Measured on a Dimensity 9400: sorting a clip ≈ 2 s, transcribing an event ≈ 20 s. Slower phones simply catch up later in the night. |
+| Night | Charger recommended; the app warns below 15 % battery and below 1 GB free storage. |
+
+## Installation
+1. Download `Moonlight-<version>.apk` from the [Releases](https://github.com/netperformance/Moonlight/releases) page.
+2. Open it on your phone and allow installing from this source when asked.
+3. Start Moonlight, allow the microphone and notifications.
+4. Follow “Record reliably at night” on the Today screen once (see below).
+
+## Reliable recording at night (Xiaomi / HyperOS)
+Many phones stop background apps at night. Moonlight guides you through a one-time setup:
+1. **Turn off battery optimization** for Moonlight (system dialog).
+2. **Allow autostart** (Xiaomi, Redmi, POCO: Security → Autostart; other phones: Battery → Unrestricted).
+3. **Lock Moonlight in recent apps** (Xiaomi: open recent apps, press and hold Moonlight, tap the lock).
+
+If the phone still ends a night, Moonlight keeps everything up to then and shows in the review when
+the recording stopped.
+
+## Building from source
 Requirements: JDK 17–21, Android SDK 35, NDK `27.2.12479018`, CMake `3.22.1`.
 
 ```bash
-git clone --recursive <this repo>          # whisper.cpp is a git submodule
-./gradlew testDebugUnitTest assembleDebug  # works without models (app then cannot analyse)
+git clone --recursive https://github.com/netperformance/Moonlight.git   # whisper.cpp is a submodule
+cd Moonlight
+./gradlew testDebugUnitTest assembleDebug   # works without models (the app then cannot analyse)
 ```
 
-Models (≈ 860 MB, not in git):
+**Models** (≈ 1 GB, not in git):
 ```bash
-scripts/download_models.sh                 # Windows: scripts\download_models.ps1
-# EfficientAT has to be exported once from its PyTorch weights:
+scripts/download_models.sh            # Windows: scripts\download_models.ps1
+# EfficientAT is exported once from its PyTorch weights:
 pip install -r tools/eval/requirements.txt
 git clone https://github.com/fschmid56/EfficientAT tools/eval/ext/EfficientAT
 python tools/eval/export_onnx.py mn40_as_ext && cp tools/eval/models/mn40_as_ext.onnx app/src/main/assets/
 ```
 
-Release signing (optional): create `keystore/keystore.properties`
-```
-storeFile=keystore/release.jks
+**Release signing** (optional): create `keystore/keystore.properties` (gitignored)
+```properties
+storeFile=/path/to/release.jks
 storePassword=…
 keyAlias=…
 keyPassword=…
@@ -64,29 +220,35 @@ keyPassword=…
 or set `MOONLIGHT_STORE_FILE`, `MOONLIGHT_STORE_PASSWORD`, `MOONLIGHT_KEY_ALIAS`,
 `MOONLIGHT_KEY_PASSWORD`. Without it `assembleRelease` produces an unsigned APK.
 
-## Project layout
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Checks:** `./gradlew ktlintCheck testDebugUnitTest lintDebug` – unit tests, a Python ↔ Kotlin
+port test of the detection, and screenshot tests (`-Proborazzi.test.record=true` renders the
+screens to `app/build/outputs/roborazzi`).
 
+## Project structure
 ```
 app/src/main/java/de/aaron/moonlight/
-  audio/     recording service, segmentation, WAV I/O
-  analysis/  YAMNet, EfficientAT, event detection, Whisper (JNI)
-  data/      models, JSON persistence, settings, diagnostics export
-  ui/        Jetpack Compose screens and design system
-app/src/main/cpp/   JNI bridge + whisper.cpp submodule
-tools/eval/         Python benchmark, training of the event fusion, ONNX export
+  audio/      recording service, segmentation, night lifecycle, WAV/AAC
+  analysis/   YAMNet, EfficientAT, event detection, Whisper (JNI), work queue
+  data/       models, JSON persistence, settings, language, export
+  ui/         Jetpack Compose screens and the “Dusk” design system
+app/src/main/cpp/     JNI bridge + whisper.cpp (submodule, v1.9.6)
+app/src/main/res/     texts: values (English), values-de (German)
+tools/eval/           Python benchmark, training of the fusion model, ONNX export
+docs/                 architecture, benchmark, training data, wording, screenshots
 ```
 
-## Privacy
-- No `INTERNET` permission (removed explicitly in the manifest, checked in CI).
-- Recordings stay in the app's private storage; old nights are deleted automatically
-  (7 / 30 days / never), saved moments are kept.
-- Recording other people may require their consent – please respect local law.
-
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). The most valuable help is real-world data: with the
+diagnostics export (Settings → For experts) you can share nights to improve the detection.
+Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## License
-Copyright 2026 Aaron Kreis ([aaron.de](https://aaron.de)).
-Licensed under the [Apache License 2.0](LICENSE); keep the [NOTICE](NOTICE) when redistributing.
-Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+© 2026 Aaron Kreis ([aaron.de](https://aaron.de)).
+
+Licensed under the [Apache License 2.0](LICENSE). When redistributing, keep the [NOTICE](NOTICE)
+file and the copyright notice.
+
+Third-party software and models (whisper.cpp, Whisper, YAMNet, EfficientAT, LiteRT, ONNX Runtime,
+Nunito font, …): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Training and benchmark data (all CC0 / CC BY) with attributions: [docs/TRAINING_DATA.md](docs/TRAINING_DATA.md).
