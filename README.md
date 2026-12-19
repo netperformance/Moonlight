@@ -1,3 +1,5 @@
+<img src="docs/icon-512.png" width="96" align="right">
+
 # Moonlight 🌙
 
 **Moonlight listens while you sleep and tells you in the morning what happened** – talking,
