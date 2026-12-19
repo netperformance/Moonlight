@@ -83,7 +83,7 @@ fun ReviewScreen(
                         WhitePill(stringResource(R.string.review_other_night), Icons.Filled.CalendarMonth, onClick = onCalendar)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(stringResource(R.string.meta_dot, res.eventsWord(ev.size), res.hoursMin(nightDuration(session))), style = MaterialTheme.typography.headlineSmall)
+                    Text(res.eventsAndDuration(ev.size, nightDuration(session)), style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(4.dp))
                     Text(res.plainSummary(ev.map { it.second }), style = MaterialTheme.typography.bodyLarge, color = Dusk.TextSoft)
                     val pending = session.pendingWork

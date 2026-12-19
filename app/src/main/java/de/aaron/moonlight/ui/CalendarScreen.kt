@@ -110,7 +110,7 @@ fun CalendarScreen(sessions: List<Session>, selectedId: String?, onOpen: (String
             val ev = shownEvents(night)
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color.White).padding(18.dp)) {
                 Text(res.nightTitle(night), color = Dusk.NightButton, style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.meta_dot, res.eventsWord(ev.size), res.hoursMin(nightDuration(night))), color = Dusk.ButtonText, style = MaterialTheme.typography.headlineSmall)
+                Text(res.eventsAndDuration(ev.size, nightDuration(night)), color = Dusk.ButtonText, style = MaterialTheme.typography.headlineSmall)
                 val spoken = ev.count { it.second.category == Category.SPRECHEN }
                 Text(
                     res.getQuantityString(R.plurals.cal_saved_moments, night.favoriteCount, spoken, night.favoriteCount),

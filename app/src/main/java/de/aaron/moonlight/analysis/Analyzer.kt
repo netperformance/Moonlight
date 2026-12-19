@@ -119,7 +119,8 @@ object Analyzer {
     /** Runs [block] once all work of higher priority is done; then frees the models. */
     fun whenDrained(block: () -> Unit) = work.submit(WorkQueue.Kind.CALLBACK, "drain/${work.nextSeq()}") {
         stopping.clear()
-        releaseModels()
+        // Keep the models warm if a new night is already recording
+        if (!RecorderState.status.value.recording) releaseModels()
         block()
     }
 
@@ -168,6 +169,7 @@ object Analyzer {
     /** Fewer threads when the phone is warm */
     private fun whisperThreads(): Int {
         val n = CpuInfo.performanceCores
+        Log.i(TRACE, "whisper threads $n (allowed cpus ${CpuInfo.allowedCores()?.sorted()})")
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return n
         val pm = MoonlightApp.appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
         return if (pm.currentThermalStatus >= PowerManager.THERMAL_STATUS_MODERATE) (n / 2).coerceAtLeast(1) else n

@@ -68,6 +68,17 @@ fun Resources.nightTitle(s: Session): String {
 
 fun nightDuration(s: Session) = (s.endedAt ?: System.currentTimeMillis()) - s.startedAt
 
+/** Durations under a minute are not shown: "0 Min" reads as if nothing had been recorded. */
+fun showsDuration(ms: Long) = ms >= 60_000
+
+/** "2 Ereignisse · 7 Std 12 Min", or only "2 Ereignisse" for a recording shorter than a minute */
+fun Resources.eventsAndDuration(events: Int, durationMs: Long): String =
+    if (showsDuration(durationMs)) getString(R.string.meta_dot, eventsWord(events), hoursMin(durationMs)) else eventsWord(events)
+
+/** "Letzte Nacht · 7 Std 12 Min", or only "Letzte Nacht" for a recording shorter than a minute */
+fun Resources.lastNightLabel(durationMs: Long): String =
+    if (showsDuration(durationMs)) getString(R.string.today_last_night, hoursMin(durationMs)) else getString(R.string.review_kicker)
+
 /** Events of a night that were not deleted by the user */
 fun shownEvents(s: Session): List<Pair<Segment, Event>> = s.visibleEvents()
 

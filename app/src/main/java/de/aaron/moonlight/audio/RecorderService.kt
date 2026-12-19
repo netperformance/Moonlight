@@ -48,7 +48,7 @@ class RecorderService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopRecording()
-            ACTION_START -> if (!running && sessionId == null) startRecording()
+            ACTION_START -> if (NightLifecycle.acceptStart(recording = running)) startRecording()
             // null intent = system restart after the process was killed. A microphone service may
             // not restart from the background (Android 14+), so close the interrupted night instead
             // and let the analysis finish what was recorded.
@@ -58,7 +58,10 @@ class RecorderService : Service() {
     }
 
     private fun startRecording() {
+        // The previous night may still be analysed in the background; it simply continues.
+        wakeLock?.let { if (it.isHeld) it.release() }
         val session = SessionStore.create(Prefs.sensitivityDb)
+        Log.i(Analyzer.TRACE, "night ${session.id} started (backlog of earlier nights: ${Analyzer.backlog})")
         sessionId = session.id
         startedAt = session.startedAt
         segCount = 0
@@ -123,6 +126,9 @@ class RecorderService : Service() {
         // segment) finishes in the background, then the service stops itself.
         Analyzer.whenDrained {
             main.post {
+                // A new night was started while this one was still being analysed: keep running,
+                // that night stops the service when it ends.
+                if (!NightLifecycle.stopWhenDrained(recording = running)) return@post
                 RecorderState.set { it.copy(finishing = false, analysisPhase = null) }
                 wakeLock?.let { if (it.isHeld) it.release() }
                 wakeLock = null

@@ -2,6 +2,16 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
+## [0.0.6] – unreleased
+### Fixed
+- "Ab ins Traumland" snapped back after the first night: a new night was refused until the previous
+  night was completely analysed (several minutes). A night can now always be started; the older
+  analysis continues in the background and keeps the models warm.
+- Whisper took ~50 s per clip when HyperOS moved the app to the 4 efficiency cores, because it still
+  ran 8 threads. The thread count now follows the cores the app may currently use.
+### Changed
+- Night durations under one minute are not shown ("2 Ereignisse" instead of "2 Ereignisse · 0 Min").
+
 ## [0.0.5] – 2026-12-19
 ### Added
 - Language settings: app language (System / Deutsch / English, also in Android's per-app language
