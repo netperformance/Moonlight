@@ -213,7 +213,7 @@ object Analyzer {
         val (se, te) = effAt!!.windows(x)
         val (raw, diag) = det.detect(x, sy, se, te)
 
-        val events = mergeNeighbours(
+        val merged = mergeNeighbours(
             raw.map { d ->
                 val cat = when (d.cls) {
                     "sprechen" -> Category.SPRECHEN
@@ -232,6 +232,10 @@ object Analyzer {
                 )
             }
         )
+        // Waveform + loudness are stored now, so the UI never has to decode the (later compressed) clip
+        val events = merged.map {
+            it.copy(peaks = Waveform.peaks(x, it.startOffsetMs, it.endOffsetMs), levelDb = Waveform.levelDb(x, it.startOffsetMs, it.endOffsetMs))
+        }
         SessionStore.updateSegment(sessionId, index) {
             it.copy(
                 analyzed = true,

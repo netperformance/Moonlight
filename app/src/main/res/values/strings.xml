@@ -135,6 +135,34 @@
     <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter „Nachts zuverlässig aufnehmen“ auf dem Heute-Bildschirm verhinderst du das.</string>
     <string name="event_pending">Sprache wird noch ausgewertet …</string>
     <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
+    <plurals name="filter_all">
+        <item quantity="one">1 Ereignis</item>
+        <item quantity="other">Alle %d Ereignisse</item>
+    </plurals>
+    <plurals name="filter_some">
+        <item quantity="one">%1$d von %2$d Ereignis</item>
+        <item quantity="other">%1$d von %2$d Ereignissen</item>
+    </plurals>
+    <string name="filter_button">Filter</string>
+    <string name="filter_reset">Zurücksetzen</string>
+    <string name="filter_title">Filtern und sortieren</string>
+    <string name="filter_what">Was zeigen?</string>
+    <string name="filter_only_text">Nur mit Text</string>
+    <string name="filter_only_saved">Nur gemerkt</string>
+    <string name="filter_sort">Sortieren nach</string>
+    <string name="sort_time">Uhrzeit</string>
+    <string name="sort_length">Länge</string>
+    <string name="sort_loudness">Lautstärke</string>
+    <plurals name="filter_show">
+        <item quantity="one">1 Ereignis anzeigen</item>
+        <item quantity="other">%d Ereignisse anzeigen</item>
+    </plurals>
+    <string name="filter_empty_title">Keine Ereignisse für diesen Filter</string>
+    <string name="filter_empty_reset">Filter zurücksetzen</string>
+    <plurals name="cd_count">
+        <item quantity="one">%1$s, 1 Ereignis</item>
+        <item quantity="other">%1$s, %2$d Ereignisse</item>
+    </plurals>
     <string name="review_quiet_title">Alles ruhig</string>
     <string name="review_quiet_text">In dieser Nacht habe ich nichts Besonderes gehört.</string>
     <string name="review_deleted">%1$s-Ereignis gelöscht</string>

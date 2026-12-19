@@ -39,9 +39,17 @@ import de.aaron.moonlight.data.SessionStore
 import kotlinx.coroutines.delay
 
 @Composable
-fun ReviewScreen(session: Session?, onCalendar: () -> Unit, onMore: () -> Unit, contentPadding: PaddingValues) {
+fun ReviewScreen(
+    session: Session?,
+    onCalendar: () -> Unit,
+    onMore: () -> Unit,
+    contentPadding: PaddingValues,
+    filter: ReviewFilter = ReviewFilter(),
+    onFilter: (ReviewFilter) -> Unit = {}
+) {
     val player = rememberClipPlayer()
     val res = LocalContext.current.resources
+    var showFilter by remember { mutableStateOf(false) }
     var undo by remember { mutableStateOf<Triple<Session, Segment, Event>?>(null) }
     LaunchedEffect(undo) {
         if (undo != null) {
@@ -67,6 +75,7 @@ fun ReviewScreen(session: Session?, onCalendar: () -> Unit, onMore: () -> Unit, 
                 return@LazyColumn
             }
             val ev = shownEvents(session)
+            val listed = filter.apply(ev)
             item {
                 DuskCard(Modifier.fillMaxWidth(), light = true) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -88,8 +97,21 @@ fun ReviewScreen(session: Session?, onCalendar: () -> Unit, onMore: () -> Unit, 
                     }
                 }
             }
-            if (ev.isEmpty()) item { EmptyState(stringResource(R.string.review_quiet_title), stringResource(R.string.review_quiet_text)) }
-            items(ev, key = { "${it.first.index}_${it.second.startOffsetMs}" }) { (seg, e) ->
+            if (ev.isEmpty()) {
+                item { EmptyState(stringResource(R.string.review_quiet_title), stringResource(R.string.review_quiet_text)) }
+            } else {
+                item { FilterBar(listed.size, ev.size, filter, onOpen = { showFilter = true }, onReset = { onFilter(ReviewFilter()) }) }
+                if (listed.isEmpty()) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(stringResource(R.string.filter_empty_title), style = MaterialTheme.typography.titleMedium)
+                            Spacer(Modifier.height(10.dp))
+                            WhitePill(stringResource(R.string.filter_empty_reset)) { onFilter(ReviewFilter()) }
+                        }
+                    }
+                }
+            }
+            items(listed, key = { "${it.first.index}_${it.second.startOffsetMs}" }) { (seg, e) ->
                 val key = "${session.id}/${seg.index}/${e.startOffsetMs}"
                 EventCard(
                     session.id,
@@ -106,6 +128,9 @@ fun ReviewScreen(session: Session?, onCalendar: () -> Unit, onMore: () -> Unit, 
                     }
                 )
             }
+        }
+        if (showFilter && session != null) {
+            FilterSheet(shownEvents(session), filter, onFilter) { showFilter = false }
         }
         undo?.let { (s, seg, e) ->
             Row(

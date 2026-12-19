@@ -66,6 +66,8 @@ private fun App() {
     // "heute" | "rueckblick" | "gemerkt" | "kalender" | "einstellungen" | "profi"
     var screen by rememberSaveable { mutableStateOf("heute") }
     var nightId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Review filter: kept while the app runs (also when switching nights), reset on restart
+    var reviewFilter by remember { mutableStateOf(de.aaron.moonlight.ui.ReviewFilter()) }
     var prefsVersion by remember { mutableIntStateOf(0) } // Neuzeichnen nach Einstellungen
     val finished = sessions.filter { it.endedAt != null }
 
@@ -183,7 +185,9 @@ private fun App() {
                         finished.firstOrNull { it.id == nightId } ?: finished.firstOrNull(),
                         onCalendar = { screen = "kalender" },
                         onMore = { screen = "einstellungen" },
-                        contentPadding = barPad
+                        contentPadding = barPad,
+                        filter = reviewFilter,
+                        onFilter = { reviewFilter = it }
                     )
                     "kalender" -> CalendarScreen(
                         finished,

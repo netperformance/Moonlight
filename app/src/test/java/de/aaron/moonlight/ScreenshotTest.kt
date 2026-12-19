@@ -105,6 +105,22 @@ class ScreenshotTest {
 
     @Test fun rueckblick() = shot("3_rueckblick", bar = Tab.RUECKBLICK) { ReviewScreen(sessions.first(), {}, {}, pad) }
 
+    @Test fun rueckblickGefiltert() = shot("3b_rueckblick_filter", bar = Tab.RUECKBLICK) {
+        ReviewScreen(sessions.first(), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlyText = true))
+    }
+
+    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+    @Test fun filterBlatt() {
+        rule.setContent {
+            MoonlightTheme {
+                DuskBackground {
+                    FilterSheet(shownEvents(sessions.first()), ReviewFilter(categories = setOf(Category.SPRECHEN, Category.MURMELN)), {}, {})
+                }
+            }
+        }
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/3c_filter_blatt.png")
+    }
+
     @Test fun kalender() = shot("4_kalender", bar = Tab.RUECKBLICK) { CalendarScreen(sessions, sessions.first().id, {}, {}, pad) }
 
     @Test fun gemerkt() = shot("5_gemerkt", bar = Tab.GEMERKT) { FavoritesScreen(sessions, {}, pad) }

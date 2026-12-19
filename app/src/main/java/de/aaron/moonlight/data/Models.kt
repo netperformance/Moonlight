@@ -39,6 +39,8 @@ data class Event(
     val clarity: Float? = null,
     /** Speech event whose transcription (stage 2) has not run yet */
     val pending: Boolean = false,
+    /** Loudness of the event (max RMS of 100-ms frames, dBFS) for sorting */
+    val levelDb: Float? = null,
     /** Quick provisional transcript (small model) shown until the accurate text is ready */
     val provisionalText: String? = null,
     /** Waveform for the UI (normalised RMS bars), stored so compressed clips need no decoding */

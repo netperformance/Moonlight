@@ -10,6 +10,17 @@ import kotlin.math.sqrt
 object Waveform {
     const val BARS = 36
 
+    /** Loudest 100-ms frame of [startMs, endMs) in dBFS */
+    fun levelDb(x: FloatArray, startMs: Long, endMs: Long): Float {
+        var best = -100f
+        var t = startMs
+        while (t < endMs) {
+            best = maxOf(best, Dsp.rmsDb(x, (t * 16).toInt(), 1600))
+            t += 100
+        }
+        return best
+    }
+
     /** Normalised RMS per bar (0.08..1) for [startMs, endMs) of 16 kHz audio */
     fun peaks(x: FloatArray, startMs: Long, endMs: Long, bars: Int = BARS): List<Float> {
         val a = (startMs * 16).toInt().coerceIn(0, x.size)
