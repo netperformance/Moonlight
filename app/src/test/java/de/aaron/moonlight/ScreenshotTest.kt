@@ -114,4 +114,6 @@ class ScreenshotTest {
     @Test fun profi() = shot("7_profi") { ProScreen({}, {}) }
 
     @Test fun lizenzen() = shot("8_lizenzen") { LicensesScreen {} }
+
+    @Test fun zuverlaessig() = shot("9_zuverlaessig") { ReliabilityScreen {} }
 }
