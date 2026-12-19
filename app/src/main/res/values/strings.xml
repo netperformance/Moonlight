@@ -147,7 +147,8 @@
     <string name="filter_reset">Zurücksetzen</string>
     <string name="filter_title">Filtern und sortieren</string>
     <string name="filter_what">Was zeigen?</string>
-    <string name="filter_only_text">Nur mit Text</string>
+    <string name="filter_only_text">Nur mit erkannten Worten</string>
+    <string name="cd_filter_only_text">Nur Ereignisse zeigen, bei denen gesprochene Worte erkannt wurden</string>
     <string name="filter_only_saved">Nur gemerkt</string>
     <string name="filter_sort">Sortieren nach</string>
     <string name="sort_time">Uhrzeit</string>

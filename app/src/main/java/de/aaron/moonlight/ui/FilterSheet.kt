@@ -52,9 +52,9 @@ fun CountBadge(n: Int, color: Color, textColor: Color) {
 
 /** Selectable chip for the white filter sheet; optional colour dot and count badge. */
 @Composable
-private fun SheetChip(label: String, selected: Boolean, dot: Color? = null, count: Int? = null, icon: ImageVector? = null, onClick: () -> Unit) {
+private fun SheetChip(label: String, selected: Boolean, dot: Color? = null, count: Int? = null, icon: ImageVector? = null, a11y: String? = null, onClick: () -> Unit) {
     val res = LocalContext.current.resources
-    val desc = if (count != null) res.getQuantityString(R.plurals.cd_count, count, label, count) else label
+    val desc = a11y ?: if (count != null) res.getQuantityString(R.plurals.cd_count, count, label, count) else label
     Row(
         Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(22.dp))
             .background(if (selected) Dusk.NightButton else ChipOff)
@@ -143,7 +143,7 @@ fun FilterSheet(events: List<Pair<Segment, Event>>, filter: ReviewFilter, onChan
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SheetChip(stringResource(R.string.filter_only_text), filter.onlyText) { onChange(filter.copy(onlyText = !filter.onlyText)) }
+                SheetChip(stringResource(R.string.filter_only_text), filter.onlyText, a11y = stringResource(R.string.cd_filter_only_text)) { onChange(filter.copy(onlyText = !filter.onlyText)) }
                 SheetChip(stringResource(R.string.filter_only_saved), filter.onlySaved, icon = Icons.Filled.Favorite) { onChange(filter.copy(onlySaved = !filter.onlySaved)) }
             }
             Text(stringResource(R.string.filter_sort), style = MaterialTheme.typography.titleSmall, color = SheetInk, modifier = Modifier.padding(top = 6.dp))
