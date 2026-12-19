@@ -110,7 +110,8 @@ class ScreenshotTest {
     }
 
     @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
-    @Test fun filterBlatt() {
+    @Test
+    fun filterBlatt() {
         rule.setContent {
             MoonlightTheme {
                 DuskBackground {
