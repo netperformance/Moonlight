@@ -7,7 +7,7 @@ flowchart LR
     MIC[Microphone] --> RS[RecorderService<br/>foreground service]
     RS --> SEG[Segmenter<br/>noise floor, pre-roll, split]
     SEG -->|seg_N.wav| STORE[(SessionStore<br/>sessions/&lt;id&gt;/session.json)]
-    SEG --> AN[Analyzer<br/>single worker thread]
+    SEG --> AN[Analyzer<br/>sounds + speech workers]
     AN --> YAM[Yamnet<br/>LiteRT]
     AN --> EFF[EfficientAt<br/>ONNX Runtime]
     YAM --> DET[EventDetector<br/>windows → events → fusion]
@@ -31,9 +31,11 @@ flowchart LR
 ## Threading
 - **Recording**: one high-priority thread inside `RecorderService` reads 100 ms frames from
   `AudioRecord` and feeds the `Segmenter`; a partial wake lock is held while recording and analysing.
-- **Analysis**: `Analyzer` owns a single-thread executor. Segments are queued as they finish during
-  the night; after "stop" the service waits for the queue to drain (`whenDrained`), then releases
-  the models and stops itself.
+- **Analysis**: `Analyzer` uses a `WorkQueue` with two independent worker threads. The *sounds*
+  lane sorts every finished clip (stage 1, ~2 s) and never waits for Whisper, so events appear and
+  are counted at once. The *speech* lane runs Whisper (stage 2), compression and callbacks. After
+  "stop" the service waits until both lanes are empty (`whenDrained`), then releases the models
+  and stops itself – unless a new night has started meanwhile.
 - **UI**: reads `RecorderState.status` and `SessionStore.version` (`StateFlow`s); file access runs on
   `Dispatchers.IO`.
 

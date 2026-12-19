@@ -21,13 +21,13 @@ import de.aaron.moonlight.data.SessionStore
 import java.io.File
 
 /**
- * Continuous background analysis on one worker thread, running *during* the night.
- *
- * Work items are prioritised so the morning result is ready right away:
- *  1. [WorkQueue.Kind.WARMUP]      load all models once when recording starts (kept warm all night)
- *  2. [WorkQueue.Kind.CLASSIFY]    stage 1: sound events of a finished segment (fast) – visible immediately
- *  3. [WorkQueue.Kind.TRANSCRIBE]  stage 2: Whisper for one speech event (slower)
- *  4. [WorkQueue.Kind.CALLBACK]    runs once nothing with higher priority is queued (e.g. "stop service")
+ * Continuous background analysis, running *during* the night, on two independent workers
+ * (see [WorkQueue]):
+ *  - sounds lane: [WorkQueue.Kind.WARMUP] (sound models) and [WorkQueue.Kind.CLASSIFY] – stage 1,
+ *    ~2 s per clip. It never waits for Whisper: a new clip is sorted and counted at once.
+ *  - speech lane: [WorkQueue.Kind.PRELOAD] (Whisper), [WorkQueue.Kind.PROVISIONAL],
+ *    [WorkQueue.Kind.TRANSCRIBE] – stage 2, then [WorkQueue.Kind.COMPRESS] and
+ *    [WorkQueue.Kind.CALLBACK] (runs when both lanes are idle, e.g. "stop service").
  *
  * The queue itself is not persisted: the persistent state is session.json (segments with
  * `analyzed = false`, events with `pending = true`), and [resumePending] rebuilds the queue from it
@@ -47,9 +47,9 @@ object Analyzer {
     // ---------------------------------------------------------------- public API
 
     /** Load all models in the background (call when recording starts). */
-    fun warmUp() = work.submit(WorkQueue.Kind.WARMUP, "warmup") {
-        ensureClassifiers()
-        WhisperEngine.preload()
+    fun warmUp() {
+        work.submit(WorkQueue.Kind.WARMUP, "warmup") { ensureClassifiers() }
+        work.submit(WorkQueue.Kind.PRELOAD, "preload") { WhisperEngine.preload() }
     }
 
     /** Stage 1 for a finished segment. */
@@ -144,13 +144,14 @@ object Analyzer {
     }
 
     private fun publish() {
-        val running = work.running
-        val phase = when (running) {
-            WorkQueue.Kind.CLASSIFY -> AnalysisPhase.SOUNDS
-            WorkQueue.Kind.TRANSCRIBE -> AnalysisPhase.TRANSCRIPTION
+        val sorting = work.runningFast == WorkQueue.Kind.CLASSIFY
+        val transcribing = work.runningSlow == WorkQueue.Kind.TRANSCRIBE
+        val phase = when {
+            sorting -> AnalysisPhase.SOUNDS
+            transcribing -> AnalysisPhase.TRANSCRIPTION
             else -> null
         }
-        val open = work.backlog + if (phase != null) 1 else 0
+        val open = work.backlog + (if (sorting) 1 else 0) + (if (transcribing) 1 else 0)
         RecorderState.set { it.copy(analysisDone = work.done, analysisTotal = work.done + open, analysisPhase = phase) }
         RecorderService.instance?.let { svc -> Handler(Looper.getMainLooper()).post { svc.updateNotification() } }
     }
@@ -175,6 +176,8 @@ object Analyzer {
         return if (pm.currentThermalStatus >= PowerManager.THERMAL_STATUS_MODERATE) (n / 2).coerceAtLeast(1) else n
     }
 
+    /** Both lanes use the detector (the speech lane only for its thresholds): created once, thread-safe */
+    @Synchronized
     private fun ensureClassifiers(): EventDetector {
         val ctx = MoonlightApp.appContext
         val y = yamnet ?: Yamnet(ctx).also { yamnet = it }
@@ -182,6 +185,7 @@ object Analyzer {
         return detector ?: EventDetector(ctx, y.labels, e.labels).also { detector = it }
     }
 
+    @Synchronized
     private fun releaseModels() {
         runCatching { WhisperEngine.release() }
         runCatching {

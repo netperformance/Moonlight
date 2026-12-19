@@ -4,6 +4,9 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 
 ## [0.0.7] – unreleased
 ### Fixed
+- Sorting a new clip waited behind a running Whisper transcription (up to a minute on the efficiency
+  cores). Analysis now runs on two independent workers: sounds are sorted and counted at once while
+  Whisper works in parallel.
 - While clips were still being analysed, the review said "Es war eine ruhige Nacht" / "Alles ruhig".
   Now it says "Wird ausgewertet … – Deine Aufnahmen werden gerade ausgewertet und sind gleich da." and
   shows a calm placeholder per clip ("02:14 Uhr · wird ausgewertet …") that turns into the events as
