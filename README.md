@@ -33,8 +33,8 @@ Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
 | Event fusion | logistic regression over both + 2 spectral features | Kotlin |
 | Speech → text | Whisper large-v3-turbo (q5_0) | whisper.cpp (JNI) |
 
-Measured on a 472-clip benchmark (ESC-50 + German speech), macro accuracy rose from 70.8 %
-(prototype) to 97.4 %; see [docs/BENCHMARK.md](docs/BENCHMARK.md) for numbers and limits.
+Measured on a freely licensed 478-clip benchmark (FSD50K, Freesound, German speech) the macro accuracy
+is 91.3 %; see [docs/BENCHMARK.md](docs/BENCHMARK.md) and [docs/TRAINING_DATA.md](docs/TRAINING_DATA.md).
 
 ## Building
 Requirements: JDK 17–21, Android SDK 35, NDK `27.2.12479018`, CMake `3.22.1`.

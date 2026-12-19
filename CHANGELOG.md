@@ -8,6 +8,8 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
   over 0.0.3 (`de.aaron.sleeptalk`): uninstall the old app first. Its nights are lost unless you
   export them before (Settings → Für Profis → Diagnose teilen).
 ### Changed
+- Sound fusion model retrained only on freely licensed audio (FSD50K/Freesound CC0 + CC BY, MLS);
+  ESC-50 (non-commercial) removed. Benchmark: 91.3 % macro on the free test set.
 - Snoring is hidden by default (still detected so it is not mistaken for speech); switch it on in
   Settings → "Was möchtest du sehen?".
 - Live event counter on the recording screen and in the notification.

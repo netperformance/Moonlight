@@ -22,11 +22,15 @@ component ends up inside the APK; "build/test" means it is only used to build or
 | Roborazzi | test | takahirom | Apache-2.0 | https://github.com/takahirom/roborazzi |
 | ktlint Gradle plugin | build | JLLeitschuh / Pinterest | MIT | https://github.com/JLLeitschuh/ktlint-gradle |
 
-## Data used for development (not shipped, not in the repository)
+## Data used for development (not in the repository)
+
+`event_lr.json` (shipped) is a small logistic regression trained on features of these clips; the
+CC BY authors are credited in [docs/TRAINING_DATA.md](docs/TRAINING_DATA.md).
 
 | Dataset | Use | License | Note |
 |---|---|---|---|
-| ESC-50 | benchmark + training of `event_lr.json` | **CC BY-NC 3.0** | Non-commercial. See docs/REVIEW.md, item B3. |
+| FSD50K clips (via Freesound) | training of `event_lr.json` + benchmark | CC0 1.0 / CC BY 3.0 (per clip) | Authors listed in docs/TRAINING_DATA.md |
+| Freesound snoring clips | training + benchmark | CC0 1.0 / CC BY (per clip) | Authors listed in docs/TRAINING_DATA.md |
 | Multilingual LibriSpeech (German, test split) | speech benchmark | CC BY 4.0 | Attribution: Pratap et al., 2020. |
 
 The model files are not committed; `scripts/download_models.sh` / `.ps1` fetch them,

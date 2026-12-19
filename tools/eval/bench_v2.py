@@ -9,7 +9,7 @@ rows = T.data          # inkl. lachen
 lab = np.array([T.MAP[m["truth"]] or "sonstiges" for m, _, _ in rows])
 res, t0 = [], time.time()
 for k, (tr, te_) in enumerate(StratifiedKFold(5, shuffle=True, random_state=0).split(np.zeros(len(rows)), lab)):
-    d = T.fit([rows[i] for i in tr if T.MAP[rows[i][0]["truth"]]]); json.dump(d, open("models/_cv.json", "w"))
+    d = T.fit([rows[i] for i in tr if T.MAP[rows[i][0]["truth"]]] + T.extra); json.dump(d, open("models/_cv.json", "w"))
     mdl = P.Model("models/_cv.json")
     for i in te_:
         m, f, (x, Sy, Se, te) = rows[i]

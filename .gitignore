@@ -32,3 +32,4 @@ keystore/
 keystore.properties
 tools/eval/results_*.json
 tools/eval/whisper_*.json
+tools/eval/models/event_lr_*.json

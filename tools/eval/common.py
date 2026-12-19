@@ -10,7 +10,7 @@ def load(p):
     assert sr == 16000
     return x
 
-BENCH = os.environ.get("BENCH", "bench_free")   # bench_free (CC0/CC BY) oder bench (ESC-50, nur intern)
+BENCH = os.environ.get("BENCH", "bench_free")   # frei lizenzierter Benchmark (CC0/CC BY)
 
 def manifest():
     return list(csv.DictReader(open(os.path.join(R, "data", BENCH, "manifest.csv"), encoding="utf-8")))
