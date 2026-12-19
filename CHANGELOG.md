@@ -2,7 +2,23 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.4] – unreleased
+## [0.0.5] – unreleased
+### Added
+- Language settings: app language (System / Deutsch / English, also in Android's per-app language
+  settings on Android 13+) and the language spoken in your sleep for the transcription
+  (Deutsch / English / Automatic; follows the app language until chosen). Full English translation;
+  dates and times follow the app language. Whisper hallucination filter for English as well.
+### Fixed
+- Live counter stayed at "Noch keine Ereignisse" during a recording: a clip only ended after 3 s
+  below the threshold, and the noise floor never rose while it was loud, so with lasting background
+  noise nothing was analysed before "stop". The floor now drifts up slowly while loud, and clips are
+  split after 30 s (was 60 s). Every clip is traceable with `adb logcat -s MoonlightClip`.
+### Changed
+- Settings "Was möchtest du aufzeichnen?": switched-off categories are still detected (so snoring is
+  not mistaken for speech) but not stored; clips containing only such events are deleted. Snoring is
+  off by default. Wording reviewed throughout the app (docs/WORDING.md).
+
+## [0.0.4] – 2026-12-19
 ### ⚠️ Breaking
 - New app ID **`de.aaron.moonlight`** and a **new signing key**. Moonlight 0.0.4 cannot be installed
   over 0.0.3 (`de.aaron.sleeptalk`): uninstall the old app first. Its nights are lost unless you
@@ -10,9 +26,6 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 ### Changed
 - Sound fusion model retrained only on freely licensed audio (FSD50K/Freesound CC0 + CC BY, MLS);
   ESC-50 (non-commercial) removed. Benchmark: 91.3 % macro on the free test set.
-- Settings "Was möchtest du aufzeichnen?": switched-off categories are still detected (so snoring is
-  not mistaken for speech) but not stored; clips containing only such events are deleted. Snoring is
-  off by default. Wording reviewed throughout the app (docs/WORDING.md).
 - Live event counter on the recording screen and in the notification.
 - Project renamed from "SleepTalk" to **Moonlight** (code namespace `de.aaron.moonlight`).
 - All UI texts moved to `strings.xml` (ready for translations).

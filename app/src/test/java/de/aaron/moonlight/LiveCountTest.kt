@@ -10,6 +10,7 @@ import de.aaron.moonlight.data.Event
 import de.aaron.moonlight.data.Segment
 import de.aaron.moonlight.data.Session
 import de.aaron.moonlight.ui.liveCountText
+import de.aaron.moonlight.ui.nightTitle
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -54,5 +55,26 @@ class LiveCountTest {
         assertEquals("Noch keine Ereignisse", liveCountText(res, 0))
         assertEquals("Bisher: 1 Ereignis", liveCountText(res, 1))
         assertEquals("Bisher: 7 Ereignisse", liveCountText(res, 7))
+    }
+
+    @Config(qualifiers = "en-rUS")
+    @Test
+    fun friendlyEnglishTexts() {
+        assertEquals("No events yet", liveCountText(res, 0))
+        assertEquals("So far: 1 event", liveCountText(res, 1))
+        assertEquals("So far: 7 events", liveCountText(res, 7))
+        assertEquals("December 17–18", res.nightTitle(night(2026, 11, 17)))
+        assertEquals("December 31 – January 1", res.nightTitle(night(2026, 11, 31)))
+    }
+
+    @Test fun germanNightTitles() {
+        assertEquals("17. auf 18. Dezember", res.nightTitle(night(2026, 11, 17)))
+        assertEquals("31. Dezember auf 1. Januar", res.nightTitle(night(2026, 11, 31)))
+    }
+
+    /** A night that started at 23:00 on the given day */
+    private fun night(y: Int, m: Int, d: Int): Session {
+        val t = java.util.Calendar.getInstance().apply { set(y, m, d, 23, 0, 0) }.timeInMillis
+        return Session(id = "n", startedAt = t, endedAt = t + 8 * 3_600_000L, sensitivityDb = 10f, segments = emptyList())
     }
 }

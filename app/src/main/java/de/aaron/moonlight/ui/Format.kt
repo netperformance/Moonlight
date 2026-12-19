@@ -48,13 +48,22 @@ fun nightDay(startMs: Long): Calendar = Calendar.getInstance().apply {
     set(Calendar.MILLISECOND, 0)
 }
 
-/** "17. auf 18. Dezember" */
+/**
+ * "17. auf 18. Dezember" / "December 17–18". The word order is in strings.xml; the arguments are
+ * 1 = first day, 2 = second day, 3 = first date, 4 = second date, 5 = month of the second date.
+ */
 fun Resources.nightTitle(s: Session): String {
     val d = nightDay(s.startedAt)
     val next = (d.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 1) }
     val sameMonth = d.get(Calendar.MONTH) == next.get(Calendar.MONTH)
-    val first = if (sameMonth) pattern("d").format(d.time) + "." else pattern("dMMMM").format(d.time)
-    return getString(R.string.night_title, first, pattern("dMMMM").format(next.time))
+    return getString(
+        if (sameMonth) R.string.night_title_same_month else R.string.night_title,
+        pattern("d").format(d.time),
+        pattern("d").format(next.time),
+        pattern("dMMMM").format(d.time),
+        pattern("dMMMM").format(next.time),
+        SimpleDateFormat("LLLL", locale()).format(next.time)
+    )
 }
 
 fun nightDuration(s: Session) = (s.endedAt ?: System.currentTimeMillis()) - s.startedAt

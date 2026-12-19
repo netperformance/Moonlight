@@ -65,6 +65,8 @@ object ClipExport {
         return "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER"
     }
 
+    /** Only called on Android 10+ (see [needsLegacyPermission]) */
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
     private fun insert(ctx: Context, name: String, mime: String, write: (java.io.OutputStream) -> Unit) {
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)

@@ -42,6 +42,9 @@ object WhisperEngine {
         Log.i("WhisperEngine", "loaded $id in ${System.currentTimeMillis() - t0} ms, ${WhisperLib.systemInfo()}")
     }
 
+    /** Spoken language chosen in the settings ("de", "en" or "auto" = detect per clip) */
+    private fun language() = de.aaron.moonlight.data.AppLanguage.whisperCode(MoonlightApp.appContext)
+
     /** True while a model is in memory */
     val isLoaded: Boolean get() = ctx != 0L
 
@@ -50,7 +53,7 @@ object WhisperEngine {
         ensureLoaded()
         // Whisper needs at least 1 s; pad short clips with silence
         val input = if (audio.size < 17600) audio.copyOf(17600) else audio
-        return parse(String(WhisperLib.transcribe(ctx, input, "de", threads, FULL_AUDIO_CTX), Charsets.UTF_8))
+        return parse(String(WhisperLib.transcribe(ctx, input, language(), threads, FULL_AUDIO_CTX), Charsets.UTF_8))
     }
 
     /** Parses the JNI output "t0\tt1\tsum_p\tn\tno_speech\ttext" per segment */
@@ -90,7 +93,7 @@ object WhisperEngine {
             spans += pos.toLong() until (pos + c.size).toLong()
             pos += c.size + gap
         }
-        val raw = String(WhisperLib.transcribeTokens(ctx, audio, "de", threads), Charsets.UTF_8)
+        val raw = String(WhisperLib.transcribeTokens(ctx, audio, language(), threads), Charsets.UTF_8)
         val texts = Array(clips.size) { StringBuilder() }
         val pSum = DoubleArray(clips.size)
         val nTok = IntArray(clips.size)
@@ -144,7 +147,7 @@ object WhisperEngine {
             if (quickCtx == 0L) error("quick model could not be loaded")
         }
         val input = if (audio.size < 17600) audio.copyOf(17600) else audio
-        return parse(String(WhisperLib.transcribe(quickCtx, input, "de", threads, FULL_AUDIO_CTX), Charsets.UTF_8))
+        return parse(String(WhisperLib.transcribe(quickCtx, input, language(), threads, FULL_AUDIO_CTX), Charsets.UTF_8))
     }
 
     @Synchronized

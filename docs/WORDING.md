@@ -1,5 +1,9 @@
 # Wording
 
+Texte: Englisch in `app/src/main/res/values/strings.xml` (Standard für alle Sprachen ohne eigene
+Übersetzung), Deutsch in `values-de/strings.xml`. Beide Dateien haben dieselben Schlüssel.
+Sprachnamen („Deutsch“, „English“) stehen immer in ihrer eigenen Sprache.
+
 Begriffe, überall gleich verwendet:
 
 | Begriff | Bedeutung |
@@ -37,3 +41,30 @@ Begriffe, überall gleich verwendet:
 Ist eine Kategorie ausgeschaltet, erkennt die App sie weiterhin (damit z. B. Schnarchen nicht als
 Sprechen eingeordnet wird), speichert das Ereignis aber nicht. Enthält eine Aufnahme nur solche
 Ereignisse, wird auch die Tondatei gelöscht. Bereits gespeicherte Ereignisse werden nicht nachträglich gelöscht.
+
+## Begriffe Deutsch ↔ Englisch
+
+| Deutsch | English |
+|---|---|
+| Aufnahme / aufnehmen | Recording / record |
+| Nacht | Night |
+| Ereignis | Event |
+| Moment (gemerkt) | Moment (saved) |
+| Merken / Gemerkt | Save / Saved |
+| auswerten | analyze |
+| Text erkennen | transcribe |
+| Sprechen, Murmeln, Schnarchen, Husten, Niesen, Geräusch | Talking, Mumbling, Snoring, Coughing, Sneezing, Noise |
+| Rückblick | Review |
+| Für Profis | For experts |
+| Ab ins Traumland | Off to dreamland |
+
+## Neue Texte: Sprache (Version 0.0.5)
+
+| Schlüssel | Deutsch | English |
+|---|---|---|
+| `lang_app_title` | Sprache der App | App language |
+| `lang_system` | System | System |
+| `lang_speech_title` | Welche Sprache sprichst du im Schlaf? | Which language do you speak in your sleep? |
+| `lang_auto` | Automatisch | Automatic |
+| `lang_speech_hint` | Damit ich deine Worte richtig aufschreibe. „Automatisch“ erkennt die Sprache bei jeder Aufnahme neu – bei kurzen, genuschelten Sätzen ist das weniger zuverlässig. | So that I write down your words correctly. “Automatic” detects the language anew for every recording – that is less reliable for short, mumbled sentences. |
+| `model_text` | … Das mitgelieferte Modell versteht Deutsch, Englisch und viele weitere Sprachen. (war: „ist für Deutsch optimiert“) | … The included model understands German, English and many other languages. |

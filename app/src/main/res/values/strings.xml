@@ -1,262 +1,272 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Moonlight – Texte der Oberfläche (Deutsch, Standardsprache).
-  Weitere Sprachen: values-<sprache>/strings.xml mit denselben Schlüsseln anlegen.
+  Moonlight – UI texts in English (default for every language without its own translation).
+  German: values-de/strings.xml with the same keys. Wording rules: docs/WORDING.md
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Moonlight</string>
-    <!-- Locale used for dates/times so they match the language of these texts -->
-    <string name="format_locale" translatable="false">de-DE</string>
     <string name="author" translatable="false">Aaron Kreis</string>
     <string name="author_site" translatable="false">aaron.de</string>
     <string name="author_url" translatable="false">https://aaron.de</string>
+    <!-- Language names are always shown in their own language -->
+    <string name="lang_german" translatable="false">Deutsch</string>
+    <string name="lang_english" translatable="false">English</string>
+    <!-- Locale used for dates/times so they match the language of these texts -->
+    <string name="format_locale">en-US</string>
 
-    <!-- Kategorien -->
-    <string name="cat_speech">Sprechen</string>
-    <string name="cat_mumble">Murmeln</string>
-    <string name="cat_snore">Schnarchen</string>
-    <string name="cat_cough">Husten</string>
-    <string name="cat_sneeze">Niesen</string>
-    <string name="cat_other">Geräusch</string>
-    <string name="cat_speech_past">Gesprochen</string>
-    <string name="cat_mumble_past">Gemurmelt</string>
-    <string name="cat_snore_past">Geschnarcht</string>
-    <string name="cat_cough_past">Gehustet</string>
-    <string name="cat_sneeze_past">Geniest</string>
-    <string name="cat_other_past">Geräusch</string>
+    <!-- Categories -->
+    <string name="cat_speech">Talking</string>
+    <string name="cat_mumble">Mumbling</string>
+    <string name="cat_snore">Snoring</string>
+    <string name="cat_cough">Coughing</string>
+    <string name="cat_sneeze">Sneezing</string>
+    <string name="cat_other">Noise</string>
+    <string name="cat_speech_past">Talked</string>
+    <string name="cat_mumble_past">Mumbled</string>
+    <string name="cat_snore_past">Snored</string>
+    <string name="cat_cough_past">Coughed</string>
+    <string name="cat_sneeze_past">Sneezed</string>
+    <string name="cat_other_past">Noise</string>
 
     <!-- Navigation -->
-    <string name="tab_today">Heute</string>
-    <string name="tab_review">Rückblick</string>
-    <string name="tab_saved">Gemerkt</string>
-    <string name="cd_settings">Einstellungen</string>
-    <string name="cd_moon">Schlafender Mond auf einer Schaukel</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_review">Review</string>
+    <string name="tab_saved">Saved</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_moon">Sleeping moon on a swing</string>
 
-    <!-- Formatierung -->
-    <string name="time_uhr">%1$s Uhr</string>
-    <string name="duration_h_min">%1$d Std %2$d Min</string>
-    <string name="duration_min">%1$d Min</string>
-    <string name="night_title">%1$s auf %2$s</string>
+    <!-- Formatting -->
+    <string name="time_uhr">%1$s</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="duration_min">%1$d min</string>
+    <!-- 1 = first day, 2 = second day, 3 = first date, 4 = second date, 5 = month -->
+    <string name="night_title" tools:ignore="StringFormatCount">%3$s – %4$s</string>
+    <string name="night_title_same_month" tools:ignore="StringFormatCount">%5$s %1$s–%2$s</string>
     <plurals name="events">
-        <item quantity="one">1 Ereignis</item>
-        <item quantity="other">%d Ereignisse</item>
+        <item quantity="one">1 event</item>
+        <item quantity="other">%d events</item>
     </plurals>
-    <string name="seconds_short">%1$d Sek.</string>
-    <string name="quote">„%1$s“</string>
+    <string name="seconds_short">%1$d sec</string>
+    <string name="quote">“%1$s”</string>
     <string name="meta_dot">%1$s · %2$s</string>
     <string name="meta_event">%1$s · %2$s · %3$s</string>
 
-    <!-- Zusammenfassung in einfacher Sprache -->
-    <string name="summary_quiet">Es war eine ruhige Nacht.</string>
-    <string name="summary_spoke">%1$d× gesprochen</string>
-    <string name="summary_mumbled">%1$d× gemurmelt</string>
-    <string name="summary_snored_much">viel geschnarcht</string>
-    <string name="summary_snored_some">etwas geschnarcht</string>
-    <string name="summary_snored_little">kurz geschnarcht</string>
-    <string name="summary_coughed">%1$d× gehustet</string>
-    <string name="summary_sneezed">%1$d× geniest</string>
+    <!-- Summary in plain words -->
+    <string name="summary_quiet">It was a quiet night.</string>
+    <string name="summary_spoke">talked %1$d×</string>
+    <string name="summary_mumbled">mumbled %1$d×</string>
+    <string name="summary_snored_much">snored a lot</string>
+    <string name="summary_snored_some">snored a bit</string>
+    <string name="summary_snored_little">snored briefly</string>
+    <string name="summary_coughed">coughed %1$d×</string>
+    <string name="summary_sneezed">sneezed %1$d×</string>
     <plurals name="summary_noises">
-        <item quantity="one">1 Geräusch</item>
-        <item quantity="other">%d Geräusche</item>
+        <item quantity="one">1 noise</item>
+        <item quantity="other">%d noises</item>
     </plurals>
-    <string name="list_and">und</string>
+    <string name="list_and">and</string>
 
-    <!-- Heute -->
-    <string name="today_title">Gute Nacht und süße Träume</string>
-    <string name="today_text">Ich höre leise mit und erzähle dir morgen, was passiert ist.</string>
-    <string name="slide_start">Ab ins Traumland</string>
-    <string name="a11y_start">Aufnahme starten</string>
-    <string name="today_last_night">Letzte Nacht · %1$s</string>
-    <string name="today_last_summary">%1$s, %2$d gemerkt</string>
-    <string name="today_view">Ansehen</string>
-    <string name="today_private">Alles bleibt privat auf deinem Handy.</string>
-    <string name="mic_needed">Ich brauche das Mikrofon, um aufzunehmen.</string>
+    <!-- Today -->
+    <string name="today_title">Good night and sweet dreams</string>
+    <string name="today_text">I’ll listen quietly and tell you tomorrow what happened.</string>
+    <string name="slide_start">Off to dreamland</string>
+    <string name="a11y_start">Start recording</string>
+    <string name="today_last_night">Last night · %1$s</string>
+    <string name="today_last_summary">%1$s, %2$d saved</string>
+    <string name="today_view">View</string>
+    <string name="today_private">Everything stays private on your phone.</string>
+    <string name="mic_needed">I need the microphone to record.</string>
 
-    <!-- Aufnahme -->
-    <string name="rec_listening">Aufnahme läuft · seit %1$s</string>
-    <string name="rec_finishing">Ich werte gerade aus …</string>
-    <string name="rec_title">Schlaf gut</string>
-    <string name="rec_text">Leg das Handy einfach neben dich. Der Bildschirm wird gleich dunkel, damit er dich nicht stört.</string>
-    <string name="rec_none_yet">Noch keine Ereignisse</string>
+    <!-- Recording -->
+    <string name="rec_listening">Recording · since %1$s</string>
+    <string name="rec_finishing">Analyzing …</string>
+    <string name="rec_title">Sleep well</string>
+    <string name="rec_text">Just put your phone next to you. The screen will dim shortly so it won’t disturb you.</string>
+    <string name="rec_none_yet">No events yet</string>
     <plurals name="rec_so_far">
-        <item quantity="one">Bisher: 1 Ereignis</item>
-        <item quantity="other">Bisher: %d Ereignisse</item>
+        <item quantity="one">So far: 1 event</item>
+        <item quantity="other">So far: %d events</item>
     </plurals>
-    <string name="rec_analysing">Neue Aufnahmen werden ausgewertet …</string>
-    <string name="slide_stop">Aufnahme beenden</string>
-    <string name="rec_stop_hint">Zum Beenden nach links zurückschieben.</string>
-    <string name="analysis_progress">Auswertung %1$d von %2$d</string>
-    <string name="analysis_progress_phase">Auswertung %1$d von %2$d · %3$s</string>
-    <string name="phase_sounds">Geräusche werden eingeordnet</string>
-    <string name="phase_transcription">Text wird erkannt</string>
-    <string name="mic_unavailable">Das Mikrofon ist gerade nicht verfügbar.</string>
+    <string name="rec_analysing">Analyzing new recordings …</string>
+    <string name="slide_stop">Stop recording</string>
+    <string name="rec_stop_hint">Slide back to the left to stop.</string>
+    <string name="analysis_progress">Analyzing %1$d of %2$d</string>
+    <string name="analysis_progress_phase">Analyzing %1$d of %2$d · %3$s</string>
+    <string name="phase_sounds">Sorting sounds</string>
+    <string name="phase_transcription">Transcribing speech</string>
+    <string name="mic_unavailable">The microphone isn’t available right now.</string>
 
-    <!-- Benachrichtigung -->
-    <string name="notif_channel">Aufnahme</string>
-    <string name="notif_channel_desc">Wird angezeigt, solange Moonlight aufnimmt oder auswertet</string>
-    <string name="notif_recording">Moonlight nimmt auf</string>
-    <string name="notif_stop">Aufnahme beenden</string>
-    <string name="notif_analyzing">Moonlight wertet aus</string>
+    <!-- Notification -->
+    <string name="notif_channel">Recording</string>
+    <string name="notif_channel_desc">Shown while Moonlight is recording or analyzing</string>
+    <string name="notif_recording">Moonlight is recording</string>
+    <string name="notif_stop">Stop recording</string>
+    <string name="notif_analyzing">Moonlight is analyzing</string>
 
-    <!-- Vor dem Start / Zuverlässigkeit -->
-    <string name="check_battery_hint">Tipp: Häng dein Handy über Nacht ans Ladegerät.</string>
-    <string name="check_battery_low_title">Akku fast leer</string>
-    <string name="check_battery_low_text">Der Akku hat nur noch %1$d %%. Ohne Ladegerät hält er die Nacht wahrscheinlich nicht durch.</string>
-    <string name="check_storage_title">Wenig Speicherplatz</string>
-    <string name="check_storage_text">Auf deinem Handy sind nur noch %1$s GB frei. Für eine Nacht solltest du mindestens 1 GB frei haben.</string>
-    <string name="check_start_anyway">Trotzdem starten</string>
-    <string name="cancel">Abbrechen</string>
-    <string name="setup_card_title">Nachts zuverlässig aufnehmen</string>
-    <string name="setup_card_text">Damit dein Handy Moonlight nachts nicht beendet, sind einmalig ein paar Einstellungen nötig.</string>
-    <string name="setup_open">Einrichten</string>
-    <string name="setup_kicker">Einmalig einrichten</string>
-    <string name="setup_title">Nachts zuverlässig</string>
-    <string name="setup_step1_title">1. Akku-Optimierung ausschalten</string>
-    <string name="setup_step1_text">Erlaube Moonlight, im Hintergrund ohne Einschränkungen zu laufen.</string>
-    <string name="setup_step1_done">Erledigt ✓</string>
-    <string name="setup_step2_title">2. Autostart erlauben</string>
-    <string name="setup_step2_text">Bei Xiaomi, Redmi und POCO: Autostart für Moonlight einschalten. Bei anderen Handys unter „Akku“ → „Keine Einschränkungen“ wählen.</string>
-    <string name="setup_step3_title">3. In der Übersicht sperren (Xiaomi)</string>
-    <string name="setup_step3_text">Öffne die Übersicht der zuletzt genutzten Apps, halte Moonlight gedrückt und tippe auf das Schloss. So räumt das System die App nicht weg.</string>
-    <string name="setup_open_settings">Einstellung öffnen</string>
-    <string name="boot_title">Aufnahme durch Neustart beendet</string>
-    <string name="boot_text">Dein Handy wurde neu gestartet. Alles bis dahin ist gespeichert – tippe, um den Rückblick zu sehen.</string>
+    <!-- Before the start / reliability -->
+    <string name="check_battery_hint">Tip: keep your phone on the charger overnight.</string>
+    <string name="check_battery_low_title">Battery almost empty</string>
+    <string name="check_battery_low_text">The battery is only at %1$d %%. Without a charger it probably won’t last the night.</string>
+    <string name="check_storage_title">Low on storage</string>
+    <string name="check_storage_text">Only %1$s GB are free on your phone. For one night you should have at least 1 GB free.</string>
+    <string name="check_start_anyway">Start anyway</string>
+    <string name="cancel">Cancel</string>
+    <string name="setup_card_title">Record reliably at night</string>
+    <string name="setup_card_text">So that your phone doesn’t stop Moonlight during the night, a few settings are needed once.</string>
+    <string name="setup_open">Set up</string>
+    <string name="setup_kicker">One-time setup</string>
+    <string name="setup_title">Reliable at night</string>
+    <string name="setup_step1_title">1. Turn off battery optimization</string>
+    <string name="setup_step1_text">Allow Moonlight to run in the background without restrictions.</string>
+    <string name="setup_step1_done">Done ✓</string>
+    <string name="setup_step2_title">2. Allow autostart</string>
+    <string name="setup_step2_text">On Xiaomi, Redmi and POCO: turn on autostart for Moonlight. On other phones, choose “Battery” → “Unrestricted”.</string>
+    <string name="setup_step3_title">3. Lock it in recent apps (Xiaomi)</string>
+    <string name="setup_step3_text">Open the list of recently used apps, press and hold Moonlight and tap the lock. That way the system won’t close the app.</string>
+    <string name="setup_open_settings">Open setting</string>
+    <string name="boot_title">Recording ended by a restart</string>
+    <string name="boot_text">Your phone was restarted. Everything up to then is saved – tap to see the review.</string>
 
-    <!-- Rückblick -->
-    <string name="review_kicker">Letzte Nacht</string>
-    <string name="review_title">Rückblick</string>
-    <string name="review_empty_title">Noch keine Nacht aufgezeichnet</string>
-    <string name="review_empty_text">Schieb heute Abend auf „Ab ins Traumland“ – morgen früh findest du hier, was in der Nacht passiert ist.</string>
-    <string name="review_other_night">Andere Nacht</string>
+    <!-- Review -->
+    <string name="review_kicker">Last night</string>
+    <string name="review_title">Review</string>
+    <string name="review_empty_title">No night recorded yet</string>
+    <string name="review_empty_text">Tonight, slide “Off to dreamland” – tomorrow morning you’ll find here what happened during the night.</string>
+    <string name="review_other_night">Other night</string>
     <plurals name="review_pending">
-        <item quantity="one">1 Aufnahme wird noch ausgewertet …</item>
-        <item quantity="other">%d Aufnahmen werden noch ausgewertet …</item>
+        <item quantity="one">1 recording is still being analyzed …</item>
+        <item quantity="other">%d recordings are still being analyzed …</item>
     </plurals>
-    <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter „Nachts zuverlässig aufnehmen“ auf dem Heute-Bildschirm verhinderst du das.</string>
-    <string name="event_pending">Sprache wird noch ausgewertet …</string>
-    <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
+    <string name="review_interrupted">The recording ran from %1$s to %2$s and was then stopped by the phone. Tip: “Record reliably at night” on the Today screen prevents this.</string>
+    <string name="event_pending">Speech is still being analyzed …</string>
+    <string name="event_provisional">Preliminary text – the exact one follows shortly …</string>
     <plurals name="filter_all">
-        <item quantity="one">1 Ereignis</item>
-        <item quantity="other">Alle %d Ereignisse</item>
+        <item quantity="one">1 event</item>
+        <item quantity="other">All %d events</item>
     </plurals>
     <plurals name="filter_some">
-        <item quantity="one">%1$d von %2$d Ereignis</item>
-        <item quantity="other">%1$d von %2$d Ereignissen</item>
+        <item quantity="one">%1$d of %2$d event</item>
+        <item quantity="other">%1$d of %2$d events</item>
     </plurals>
     <string name="filter_button">Filter</string>
-    <string name="filter_reset">Zurücksetzen</string>
-    <string name="filter_title">Filtern und sortieren</string>
-    <string name="filter_what">Was anzeigen?</string>
-    <string name="filter_only_saved">Nur gemerkt</string>
-    <string name="filter_sort">Sortieren nach</string>
-    <string name="sort_time">Uhrzeit</string>
-    <string name="sort_length">Länge</string>
-    <string name="sort_newest">Neueste zuerst</string>
-    <string name="sort_oldest">Älteste zuerst</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_title">Filter and sort</string>
+    <string name="filter_what">What to show?</string>
+    <string name="filter_only_saved">Saved only</string>
+    <string name="filter_sort">Sort by</string>
+    <string name="sort_time">Time</string>
+    <string name="sort_length">Length</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
     <plurals name="saved_filter_all">
-        <item quantity="one">1 gemerkter Moment</item>
-        <item quantity="other">Alle %d gemerkten Momente</item>
+        <item quantity="one">1 saved moment</item>
+        <item quantity="other">All %d saved moments</item>
     </plurals>
     <plurals name="saved_filter_some">
-        <item quantity="one">%1$d von %2$d Moment</item>
-        <item quantity="other">%1$d von %2$d Momenten</item>
+        <item quantity="one">%1$d of %2$d moment</item>
+        <item quantity="other">%1$d of %2$d moments</item>
     </plurals>
-    <string name="sort_loudness">Lautstärke</string>
+    <string name="sort_loudness">Loudness</string>
     <plurals name="filter_show">
-        <item quantity="one">1 Ereignis anzeigen</item>
-        <item quantity="other">%d Ereignisse anzeigen</item>
+        <item quantity="one">Show 1 event</item>
+        <item quantity="other">Show %d events</item>
     </plurals>
-    <string name="filter_empty_title">Keine Ereignisse für diesen Filter</string>
-    <string name="filter_empty_reset">Filter zurücksetzen</string>
+    <string name="filter_empty_title">No events for this filter</string>
+    <string name="filter_empty_reset">Reset filter</string>
     <plurals name="cd_count">
-        <item quantity="one">%1$s, 1 Ereignis</item>
-        <item quantity="other">%1$s, %2$d Ereignisse</item>
+        <item quantity="one">%1$s, 1 event</item>
+        <item quantity="other">%1$s, %2$d events</item>
     </plurals>
-    <string name="review_quiet_title">Alles ruhig</string>
-    <string name="review_quiet_text">In dieser Nacht habe ich nichts Besonderes gehört.</string>
-    <string name="review_deleted">%1$s-Ereignis gelöscht</string>
-    <string name="undo">Rückgängig</string>
-    <string name="cd_play">Abspielen</string>
+    <string name="review_quiet_title">All quiet</string>
+    <string name="review_quiet_text">I didn’t hear anything special that night.</string>
+    <string name="review_deleted">%1$s event deleted</string>
+    <string name="undo">Undo</string>
+    <string name="cd_play">Play</string>
     <string name="cd_pause">Pause</string>
-    <string name="cd_save">Merken</string>
-    <string name="cd_unsave">Nicht mehr merken</string>
-    <string name="cd_delete">Löschen</string>
+    <string name="cd_save">Save</string>
+    <string name="cd_unsave">Remove from saved</string>
+    <string name="cd_delete">Delete</string>
 
-    <!-- Kalender -->
-    <string name="cal_kicker">Wähle eine Nacht</string>
-    <string name="cal_title">Deine Nächte</string>
-    <string name="cal_prev">Voriger Monat</string>
-    <string name="cal_next">Nächster Monat</string>
-    <string name="cal_little">wenig</string>
-    <string name="cal_much">viel los</string>
-    <string name="cal_saved">gemerkt</string>
+    <!-- Calendar -->
+    <string name="cal_kicker">Pick a night</string>
+    <string name="cal_title">Your nights</string>
+    <string name="cal_prev">Previous month</string>
+    <string name="cal_next">Next month</string>
+    <string name="cal_little">quiet</string>
+    <string name="cal_much">busy</string>
+    <string name="cal_saved">saved</string>
     <plurals name="cal_saved_moments">
-        <item quantity="one">%1$d× gesprochen, 1 Moment gemerkt</item>
-        <item quantity="other">%1$d× gesprochen, %2$d Momente gemerkt</item>
+        <item quantity="one">Talked %1$d×, 1 moment saved</item>
+        <item quantity="other">Talked %1$d×, %2$d moments saved</item>
     </plurals>
-    <string name="cal_open">Diese Nacht ansehen</string>
-    <string name="cal_nothing">In dieser Nacht wurde nichts aufgezeichnet.</string>
-    <string name="cal_weekdays">Mo,Di,Mi,Do,Fr,Sa,So</string>
+    <string name="cal_open">View this night</string>
+    <string name="cal_nothing">Nothing was recorded that night.</string>
+    <string name="cal_weekdays">Mo,Tu,We,Th,Fr,Sa,Su</string>
 
-    <!-- Gemerkt -->
-    <string name="saved_kicker">Deine Lieblingsmomente</string>
-    <string name="saved_title">Gemerkt</string>
-    <string name="saved_hint">Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch gelöscht werden.</string>
-    <string name="cd_download">Herunterladen</string>
-    <string name="cd_share">Teilen</string>
-    <string name="share_moment">Moment teilen</string>
-    <string name="saved_to">Gespeichert in %1$s</string>
-    <string name="save_failed">Speichern fehlgeschlagen: %1$s</string>
-    <string name="saved_empty_title">Noch nichts gemerkt</string>
-    <string name="saved_empty_text">Tippe im Rückblick auf das Herz, um einen Moment für immer aufzuheben.</string>
+    <!-- Saved -->
+    <string name="saved_kicker">Your favorite moments</string>
+    <string name="saved_title">Saved</string>
+    <string name="saved_hint">Saved moments are always kept, even when old nights are deleted automatically.</string>
+    <string name="cd_download">Download</string>
+    <string name="cd_share">Share</string>
+    <string name="share_moment">Share moment</string>
+    <string name="saved_to">Saved to %1$s</string>
+    <string name="save_failed">Saving failed: %1$s</string>
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_text">Tap the heart in the review to keep a moment forever.</string>
 
-    <!-- Einstellungen -->
-    <string name="settings_kicker">So soll ich zuhören</string>
-    <string name="settings_title">Einstellungen</string>
-    <string name="done">Fertig</string>
-    <string name="back">Zurück</string>
-    <string name="sens_title">Wie genau soll ich hinhören?</string>
-    <string name="sens_relaxed">Entspannt</string>
+    <!-- Settings -->
+    <string name="settings_kicker">How I should listen</string>
+    <string name="settings_title">Settings</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="sens_title">How closely should I listen?</string>
+    <string name="sens_relaxed">Relaxed</string>
     <string name="sens_normal">Normal</string>
-    <string name="sens_precise">Ganz genau</string>
-    <string name="sens_hint">„Ganz genau“ nimmt auch leises Flüstern auf, aber auch mehr Nebengeräusche.</string>
-    <string name="show_title">Was möchtest du aufzeichnen?</string>
-    <string name="show_speech">Sprechen &amp; Murmeln</string>
-    <string name="show_snore">Schnarchen</string>
-    <string name="show_cough">Husten &amp; Niesen</string>
-    <string name="record_hint">Ausgeschaltetes wird erkannt, aber nicht gespeichert. Bereits gespeicherte Ereignisse bleiben erhalten.</string>
-    <string name="cleanup_title">Alte Nächte automatisch löschen nach</string>
-    <string name="cleanup_7">7 Tagen</string>
-    <string name="cleanup_30">30 Tagen</string>
-    <string name="cleanup_never">Nie</string>
-    <string name="cleanup_hint">Gemerkte Momente werden nie gelöscht. Belegt: %1$s GB.</string>
-    <string name="pro_link">Für Profis: Erkennung und Hilfe</string>
-    <string name="license_footer">Moonlight · Version %1$s\n© 2026 Aaron Kreis (aaron.de) · Open Source unter Apache-2.0</string>
-    <string name="license_intro">Moonlight ist Open Source und steht unter der Apache License 2.0. Bei jeder Weitergabe müssen der Lizenztext und der Urheberhinweis erhalten bleiben.</string>
+    <string name="sens_precise">Very closely</string>
+    <string name="sens_hint">“Very closely” also records quiet whispering, but also more background noise.</string>
+    <string name="show_title">What do you want to record?</string>
+    <string name="show_speech">Talking &amp; mumbling</string>
+    <string name="show_snore">Snoring</string>
+    <string name="show_cough">Coughing &amp; sneezing</string>
+    <string name="record_hint">What is switched off is detected but not saved. Events that are already saved are kept.</string>
+    <string name="cleanup_title">Delete old nights automatically after</string>
+    <string name="cleanup_7">7 days</string>
+    <string name="cleanup_30">30 days</string>
+    <string name="cleanup_never">Never</string>
+    <string name="cleanup_hint">Saved moments are never deleted. In use: %1$s GB.</string>
+    <string name="lang_app_title">App language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_speech_title">Which language do you speak in your sleep?</string>
+    <string name="lang_auto">Automatic</string>
+    <string name="lang_speech_hint">So that I write down your words correctly. “Automatic” detects the language anew for every recording – that is less reliable for short, mumbled sentences.</string>
+    <string name="pro_link">For experts: detection and help</string>
+    <string name="license_footer">Moonlight · Version %1$s\n© 2026 Aaron Kreis (aaron.de) · Open source under Apache-2.0</string>
+    <string name="license_intro">Moonlight is open source under the Apache License 2.0. Whenever it is passed on, the license text and the copyright notice must be kept.</string>
 
-    <!-- Für Profis -->
-    <string name="pro_kicker">Für Profis</string>
-    <string name="pro_title">Erkennung &amp; Hilfe</string>
-    <string name="about_title">Über Moonlight</string>
+    <!-- For experts -->
+    <string name="pro_kicker">For experts</string>
+    <string name="pro_title">Detection &amp; help</string>
+    <string name="about_title">About Moonlight</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_by">von Aaron Kreis</string>
-    <string name="about_open_source">Moonlight ist Open Source. Alles läuft offline auf deinem Handy – es werden keine Daten verschickt.</string>
-    <string name="about_licenses">Open-Source-Lizenzen</string>
-    <string name="about_tech">Geräusche: YAMNet + EfficientAT mn40 (AudioSet)\nSprache: Whisper · %1$s</string>
-    <string name="diag_title">Diagnose exportieren</string>
-    <string name="diag_text">Alle Nächte (Aufnahmen + Analysedaten) als ZIP-Datei exportieren, z. B. um die Erkennung zu verbessern. „Exportieren“ speichert sie in Downloads/Moonlight, „Teilen“ öffnet das Teilen-Menü. Die Datei verlässt dein Handy nur, wenn du sie selbst weitergibst.</string>
-    <string name="diag_export">Exportieren</string>
-    <string name="diag_share">Teilen</string>
-    <string name="diag_packing">ZIP-Datei wird erstellt …</string>
-    <string name="diag_failed">Export fehlgeschlagen: %1$s</string>
-    <string name="diag_chooser">Diagnose-Datei teilen</string>
-    <string name="model_title">Eigenes Sprachmodell</string>
-    <string name="model_text">Nur für Experimente: ein anderes Whisper-Modell (ggml .bin) laden. Das mitgelieferte Modell ist für Deutsch optimiert.</string>
-    <string name="model_import">Modell importieren</string>
-    <string name="model_importing">Importiere …</string>
-    <string name="model_reset">Zurücksetzen</string>
-    <string name="model_invalid">Keine gültige ggml-Modelldatei</string>
-    <string name="model_imported">Modell importiert: %1$s (%2$d MB)</string>
-    <string name="model_failed">Import fehlgeschlagen: %1$s</string>
-    <string name="licenses_title">Open-Source-Lizenzen</string>
+    <string name="about_by">by Aaron Kreis</string>
+    <string name="about_open_source">Moonlight is open source. Everything runs offline on your phone – no data is sent anywhere.</string>
+    <string name="about_licenses">Open source licenses</string>
+    <string name="about_tech">Sounds: YAMNet + EfficientAT mn40 (AudioSet)\nSpeech: Whisper · %1$s</string>
+    <string name="diag_title">Export diagnostics</string>
+    <string name="diag_text">Export all nights (recordings + analysis data) as a ZIP file, e.g. to improve the detection. “Export” saves it to Downloads/Moonlight, “Share” opens the share menu. The file only leaves your phone if you pass it on yourself.</string>
+    <string name="diag_export">Export</string>
+    <string name="diag_share">Share</string>
+    <string name="diag_packing">Creating ZIP file …</string>
+    <string name="diag_failed">Export failed: %1$s</string>
+    <string name="diag_chooser">Share diagnostics file</string>
+    <string name="model_title">Custom speech model</string>
+    <string name="model_text">For experiments only: load a different Whisper model (ggml .bin). The included model understands German, English and many other languages.</string>
+    <string name="model_import">Import model</string>
+    <string name="model_importing">Importing …</string>
+    <string name="model_reset">Reset</string>
+    <string name="model_invalid">Not a valid ggml model file</string>
+    <string name="model_imported">Model imported: %1$s (%2$d MB)</string>
+    <string name="model_failed">Import failed: %1$s</string>
+    <string name="licenses_title">Open source licenses</string>
 </resources>

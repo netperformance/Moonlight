@@ -28,11 +28,19 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Rendert die Screens am PC (Robolectric) als PNG nach app/build/outputs/roborazzi */
+/** Renders the German screens on the PC (Robolectric) as PNG into app/build/outputs/roborazzi */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "de-rDE-w390dp-h844dp-xxhdpi")
-class ScreenshotTest {
+class ScreenshotTest : ScreenshotBase(english = false)
+
+/** The same screens in English (file names start with "en_") */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "en-rUS-w390dp-h844dp-xxhdpi")
+class ScreenshotEnTest : ScreenshotBase(english = true)
+
+abstract class ScreenshotBase(private val english: Boolean) {
     @get:Rule val rule = createComposeRule()
     private lateinit var sessions: List<Session>
 
@@ -45,7 +53,11 @@ class ScreenshotTest {
         }
         val start = cal.timeInMillis
         val s = SessionStore.create(10f)
-        val texts = listOf("Nein, die Katze soll draußen bleiben", null, "Ich hab doch die Schlüssel schon geholt", null, null, "Morgen fahren wir ans Meer")
+        val texts = if (english) {
+            listOf("No, the cat has to stay outside", null, "But I already got the keys", null, null, "Tomorrow we're going to the sea")
+        } else {
+            listOf("Nein, die Katze soll draußen bleiben", null, "Ich hab doch die Schlüssel schon geholt", null, null, "Morgen fahren wir ans Meer")
+        }
         val cats = listOf(
             Category.SPRECHEN, Category.SCHNARCHEN, Category.SPRECHEN, Category.MURMELN, Category.HUSTEN, Category.SPRECHEN,
             Category.MURMELN, Category.SCHNARCHEN, Category.NIESEN, Category.MURMELN, Category.HUSTEN
@@ -92,10 +104,11 @@ class ScreenshotTest {
                 }
             }
         }
-        rule.onRoot().captureRoboImage("build/outputs/roborazzi/$name.png")
+        rule.onRoot().captureRoboImage("build/outputs/roborazzi/${prefix}$name.png")
     }
 
     private val pad = PaddingValues(bottom = 96.dp)
+    private val prefix get() = if (english) "en_" else ""
 
     @Test fun heute() = shot("1_heute", bar = Tab.HEUTE) { Box(Modifier.padding(pad)) { TodayScreen(sessions.first(), {}, {}, {}) } }
 
@@ -119,7 +132,7 @@ class ScreenshotTest {
                 }
             }
         }
-        com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/3c_filter_blatt.png")
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/${prefix}3c_filter_blatt.png")
     }
 
     @Test fun kalender() = shot("4_kalender", bar = Tab.RUECKBLICK) { CalendarScreen(sessions, sessions.first().id, {}, {}, pad) }
@@ -130,7 +143,10 @@ class ScreenshotTest {
         FavoritesScreen(sessions, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), sort = ReviewSort.LENGTH))
     }
 
-    @Test fun einstellungen() = shot("6_einstellungen") { SettingsScreen({}, {}) }
+    // Taller screen so the whole settings page (incl. the language card) is on one image
+    @Config(qualifiers = "+h1500dp")
+    @Test
+    fun einstellungen() = shot("6_einstellungen") { SettingsScreen({}, {}) }
 
     @Test fun profi() = shot("7_profi") { ProScreen({}, {}) }
 

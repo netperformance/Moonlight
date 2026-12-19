@@ -44,18 +44,6 @@ object Analyzer {
     private var effAt: EfficientAt? = null
     private var detector: EventDetector? = null
 
-    /** Typical Whisper hallucinations on silence/noise (German) */
-    private val HALLUCINATIONS = listOf(
-        "untertitel",
-        "vielen dank fürs zuschauen",
-        "vielen dank für's zuschauen",
-        "amara.org",
-        "copyright",
-        "zdf",
-        "bis zum nächsten mal",
-        "abonnieren"
-    )
-
     // ---------------------------------------------------------------- public API
 
     /** Load all models in the background (call when recording starts). */
@@ -124,7 +112,7 @@ object Analyzer {
         val t0 = System.currentTimeMillis()
         val r = WhisperEngine.transcribeQuick(job.audio)
         Log.i(TRACE, "clip $index provisional text (${job.audio.size / 16} ms audio) in ${System.currentTimeMillis() - t0} ms")
-        val text = r.text.takeIf { it.isNotBlank() && !isHallucination(it) } ?: return
+        val text = r.text.takeIf { it.isNotBlank() && !Hallucination.matches(it) } ?: return
         SessionStore.updateEvent(sessionId, index, startOffsetMs) { if (it.pending) it.copy(provisionalText = text) else it }
     }
 
@@ -347,7 +335,7 @@ object Analyzer {
                     val hit = list.firstOrNull { it.first.event.startOffsetMs == e.startOffsetMs } ?: return@map e
                     val r = hit.second
                     val usable = r.text.isNotBlank() &&
-                        !isHallucination(r.text) &&
+                        !Hallucination.matches(r.text) &&
                         r.tokens >= det.minTokens &&
                         r.avgP >= det.minP &&
                         (e.clarity ?: 0f) >= det.minClarity
@@ -415,11 +403,5 @@ object Analyzer {
         val a = maxOf(0, (ev.startOffsetMs * 16).toInt() - pad)
         val b = minOf(x.size, (ev.endOffsetMs * 16).toInt() + pad)
         return Job(seg.index, ev, x.copyOfRange(a, b))
-    }
-
-    private fun isHallucination(t: String): Boolean {
-        val l = t.lowercase()
-        if (l.matches(Regex("[\\p{Punct}\\s♪*]*"))) return true
-        return HALLUCINATIONS.any { l.contains(it) } && l.length < 80
     }
 }

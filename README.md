@@ -23,6 +23,7 @@ Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
   speech is transcribed with Whisper.
 - Morning review with a plain-language summary, waveform playback, saving favourite moments,
   calendar of nights, automatic clean-up of old nights.
+- German and English (app texts and transcription; "Automatic" detects other spoken languages).
 - Diagnostics export (ZIP via the Android share sheet) – only if *you* share it.
 
 ## How recognition works

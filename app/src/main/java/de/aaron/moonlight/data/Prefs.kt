@@ -8,7 +8,23 @@ import android.content.Context
 import de.aaron.moonlight.MoonlightApp
 
 object Prefs {
-    private val sp get() = MoonlightApp.appContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    const val FILE = "settings"
+    const val KEY_APP_LANGUAGE = "app_language"
+    private val sp get() = MoonlightApp.appContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    /** App language on Android 8–12 ("" = like the phone); Android 13+ stores it in the system. */
+    var appLanguageTag: String
+        get() = sp.getString(KEY_APP_LANGUAGE, "") ?: ""
+        set(v) {
+            sp.edit().putString(KEY_APP_LANGUAGE, v).commit() // read again right away by the recreated activity
+        }
+
+    /** Spoken language for the transcription ("de", "en", "auto"); null = follow the app language */
+    var speechLanguage: String?
+        get() = sp.getString("speech_language", null)
+        set(v) {
+            sp.edit().putString("speech_language", v).apply()
+        }
 
     var sensitivityDb: Float
         get() = sp.getFloat("sensitivity", 10f)

@@ -4,6 +4,7 @@
  */
 package de.aaron.moonlight.ui
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -55,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.aaron.moonlight.R
 import de.aaron.moonlight.analysis.WhisperEngine
 import de.aaron.moonlight.audio.RecorderState
+import de.aaron.moonlight.data.AppLanguage
 import de.aaron.moonlight.data.ClipExport
 import de.aaron.moonlight.data.DiagnoseExport
 import de.aaron.moonlight.data.Prefs
@@ -176,6 +178,7 @@ fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit, onLicenses: () -> Unit
                 color = Dusk.TextSoft
             )
         }
+        LanguageCard()
         LinkRow(stringResource(R.string.pro_link), onPro)
         // License / author note – tap opens "Open-Source-Lizenzen"
         Text(
@@ -185,6 +188,39 @@ fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit, onLicenses: () -> Unit
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onLicenses).padding(vertical = 12.dp)
         )
+    }
+}
+
+/** App language (texts) and spoken language (transcription) */
+@Composable
+private fun LanguageCard() {
+    val ctx = LocalContext.current
+    val app = remember { AppLanguage.app(ctx) }
+    var speech by remember { mutableStateOf(AppLanguage.speech(ctx)) }
+    val appOptions = listOf(AppLanguage.App.SYSTEM, AppLanguage.App.GERMAN, AppLanguage.App.ENGLISH)
+    val speechOptions = listOf(AppLanguage.Speech.GERMAN, AppLanguage.Speech.ENGLISH, AppLanguage.Speech.AUTO)
+    DuskCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.lang_app_title), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(10.dp))
+        Segmented(
+            listOf(stringResource(R.string.lang_system), stringResource(R.string.lang_german), stringResource(R.string.lang_english)),
+            appOptions.indexOf(app)
+        ) { i ->
+            val activity = ctx as? Activity
+            if (activity != null && appOptions[i] != app) AppLanguage.setApp(activity, appOptions[i])
+        }
+        Spacer(Modifier.height(18.dp))
+        Text(stringResource(R.string.lang_speech_title), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(10.dp))
+        Segmented(
+            listOf(stringResource(R.string.lang_german), stringResource(R.string.lang_english), stringResource(R.string.lang_auto)),
+            speechOptions.indexOf(speech)
+        ) { i ->
+            speech = speechOptions[i]
+            AppLanguage.setSpeech(speechOptions[i])
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.lang_speech_hint), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
     }
 }
 

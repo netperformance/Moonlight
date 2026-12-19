@@ -41,6 +41,8 @@ class RecorderService : Service() {
     private var segCount = 0
     private val main = Handler(Looper.getMainLooper())
 
+    override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(de.aaron.moonlight.data.AppLanguage.wrap(newBase))
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
