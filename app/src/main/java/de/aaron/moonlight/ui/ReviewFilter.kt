@@ -9,7 +9,7 @@ import de.aaron.moonlight.data.Event
 import de.aaron.moonlight.data.Segment
 
 /** Sort order of the review list */
-enum class ReviewSort { TIME, LENGTH, LOUDNESS }
+enum class ReviewSort { TIME, NEWEST, LENGTH, LOUDNESS }
 
 /**
  * Filter of the review list. Kept for the app session (also when switching nights), reset on restart.
@@ -23,17 +23,25 @@ data class ReviewFilter(
     /** Number of active filter criteria (for the badge on the Filter button; sorting excluded) */
     val activeCount: Int get() = (if (categories.isEmpty()) 0 else 1) + (if (onlySaved) 1 else 0)
 
-    val isDefault: Boolean get() = this == ReviewFilter()
+    /** True when nothing deviates from [default] (each screen has its own default sort) */
+    fun isDefault(default: ReviewFilter = ReviewFilter()): Boolean = this == default
 
-    fun apply(events: List<Pair<Segment, Event>>): List<Pair<Segment, Event>> {
-        val kept = events.filter { (_, e) ->
-            (categories.isEmpty() || e.category in categories) &&
-                (!onlySaved || e.favorite)
+    val isDefault: Boolean get() = isDefault()
+
+    fun apply(events: List<Pair<Segment, Event>>): List<Pair<Segment, Event>> = applyTo(events, { it.first }, { it.second })
+
+    /** Filters and sorts any list whose items carry a segment and an event. */
+    fun <T> applyTo(items: List<T>, seg: (T) -> Segment, ev: (T) -> Event): List<T> {
+        val kept = items.filter {
+            val e = ev(it)
+            (categories.isEmpty() || e.category in categories) && (!onlySaved || e.favorite)
         }
+        val start = { t: T -> seg(t).startMs + ev(t).startOffsetMs }
         return when (sort) {
-            ReviewSort.TIME -> kept.sortedBy { it.first.startMs + it.second.startOffsetMs }
-            ReviewSort.LENGTH -> kept.sortedByDescending { it.second.endOffsetMs - it.second.startOffsetMs }
-            ReviewSort.LOUDNESS -> kept.sortedByDescending { it.second.levelDb ?: -100f }
+            ReviewSort.TIME -> kept.sortedBy(start)
+            ReviewSort.NEWEST -> kept.sortedByDescending(start)
+            ReviewSort.LENGTH -> kept.sortedByDescending { ev(it).endOffsetMs - ev(it).startOffsetMs }
+            ReviewSort.LOUDNESS -> kept.sortedByDescending { ev(it).levelDb ?: -100f }
         }
     }
 }

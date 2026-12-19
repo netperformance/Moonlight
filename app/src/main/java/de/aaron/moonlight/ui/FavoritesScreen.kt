@@ -12,7 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,8 +44,25 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** Default of the "Gemerkt" filter: newest moments first */
+val SAVED_DEFAULT = ReviewFilter(sort = ReviewSort.NEWEST)
+
+private val SAVED_SORTS = listOf(
+    ReviewSort.NEWEST to R.string.sort_newest,
+    ReviewSort.TIME to R.string.sort_oldest,
+    ReviewSort.LENGTH to R.string.sort_length,
+    ReviewSort.LOUDNESS to R.string.sort_loudness
+)
+
 @Composable
-fun FavoritesScreen(sessions: List<Session>, onMore: () -> Unit, contentPadding: PaddingValues) {
+fun FavoritesScreen(
+    sessions: List<Session>,
+    onMore: () -> Unit,
+    contentPadding: PaddingValues,
+    filter: ReviewFilter = ReviewFilter(),
+    onFilter: (ReviewFilter) -> Unit = {}
+) {
+    var showFilter by remember { mutableStateOf(false) }
     val player = rememberClipPlayer()
     val res = LocalContext.current.resources
     var message by remember { mutableStateOf<String?>(null) }
@@ -56,10 +72,11 @@ fun FavoritesScreen(sessions: List<Session>, onMore: () -> Unit, contentPadding:
             message = null
         }
     }
-    val groups = sessions.mapNotNull { s ->
-        val fav = s.visibleEvents().filter { it.second.favorite }
-        if (fav.isEmpty()) null else s to fav
-    }
+    // all saved moments (only enabled categories), as (night, segment, event)
+    val all = sessions.flatMap { s -> shownEvents(s).filter { it.second.favorite }.map { Triple(s, it.first, it.second) } }
+    val listed = filter.applyTo(all, { it.second }, { it.third })
+    // by date: grouped per night; by length/loudness: one flat list with the date in the meta line
+    val byDate = filter.sort == ReviewSort.NEWEST || filter.sort == ReviewSort.TIME
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize(),
@@ -68,21 +85,54 @@ fun FavoritesScreen(sessions: List<Session>, onMore: () -> Unit, contentPadding:
         ) {
             item { ScreenHeader(stringResource(R.string.saved_kicker), stringResource(R.string.saved_title), onMore) }
             item { Text(stringResource(R.string.saved_hint), style = MaterialTheme.typography.bodyMedium, color = Dusk.TextSoft) }
-            if (groups.isEmpty()) item { EmptyState(stringResource(R.string.saved_empty_title), stringResource(R.string.saved_empty_text)) }
-            groups.forEach { (s, evs) ->
-                item(key = "h_${s.id}") {
-                    Text(res.nightTitle(s), style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp), modifier = Modifier.padding(top = 6.dp))
+            if (all.isEmpty()) {
+                item { EmptyState(stringResource(R.string.saved_empty_title), stringResource(R.string.saved_empty_text)) }
+            } else {
+                item {
+                    FilterBar(
+                        listed.size,
+                        all.size,
+                        filter,
+                        onOpen = { showFilter = true },
+                        onReset = { onFilter(SAVED_DEFAULT) },
+                        default = SAVED_DEFAULT,
+                        allText = R.plurals.saved_filter_all,
+                        someText = R.plurals.saved_filter_some
+                    )
                 }
-                items(evs, key = { "${s.id}_${it.first.index}_${it.second.startOffsetMs}" }) { (seg, e) ->
+                if (listed.isEmpty()) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(stringResource(R.string.filter_empty_title), style = MaterialTheme.typography.titleMedium)
+                            Spacer(Modifier.height(10.dp))
+                            WhitePill(stringResource(R.string.filter_empty_reset)) { onFilter(SAVED_DEFAULT) }
+                        }
+                    }
+                }
+            }
+            var lastNight: String? = null
+            listed.forEach { (s, seg, e) ->
+                if (byDate && s.id != lastNight) {
+                    lastNight = s.id
+                    item(key = "h_${s.id}") {
+                        Text(res.nightTitle(s), style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp), modifier = Modifier.padding(top = 6.dp))
+                    }
+                }
+                item(key = "${s.id}_${seg.index}_${e.startOffsetMs}") {
+                    val time = res.clockUhr(seg.startMs + e.startOffsetMs)
+                    val meta = if (byDate) time else res.nightTitle(s) + " · " + time
                     EventCard(
                         s.id, seg, e, seg.startMs + e.startOffsetMs, player, "${s.id}/${seg.index}/${e.startOffsetMs}",
                         onFavorite = { SessionStore.updateEvent(s.id, seg.index, e.startOffsetMs) { it.copy(favorite = false) } },
                         onDelete = null,
-                        metaOverride = stringResource(R.string.meta_dot, stringResource(e.category.pastTense), res.clockUhr(seg.startMs + e.startOffsetMs)),
+                        metaOverride = stringResource(R.string.meta_dot, stringResource(e.category.pastTense), meta),
                         headerActions = { MomentActions(s.id, seg, e) { message = it } }
                     )
                 }
             }
+        }
+        if (showFilter) {
+            FilterSheet(all.map { it.second to it.third }, filter, onFilter, showSavedToggle = false, sorts = SAVED_SORTS) { showFilter = false }
         }
         message?.let {
             Text(

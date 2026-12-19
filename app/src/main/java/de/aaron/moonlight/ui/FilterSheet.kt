@@ -85,20 +85,29 @@ private fun SheetChip(label: String, selected: Boolean, dot: Color? = null, coun
 
 /** "Alle 9 Ereignisse" / "5 von 9 Ereignissen" + Filter button (+ reset when active). */
 @Composable
-fun FilterBar(shown: Int, total: Int, filter: ReviewFilter, onOpen: () -> Unit, onReset: () -> Unit) {
+fun FilterBar(
+    shown: Int,
+    total: Int,
+    filter: ReviewFilter,
+    onOpen: () -> Unit,
+    onReset: () -> Unit,
+    default: ReviewFilter = ReviewFilter(),
+    allText: Int = R.plurals.filter_all,
+    someText: Int = R.plurals.filter_some
+) {
     val res = LocalContext.current.resources
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (filter.isDefault || shown == total && filter.activeCount == 0) {
-                res.getQuantityString(R.plurals.filter_all, total, total)
+            if (filter.activeCount == 0) {
+                res.getQuantityString(allText, total, total)
             } else {
-                res.getQuantityString(R.plurals.filter_some, total, shown, total)
+                res.getQuantityString(someText, total, shown, total)
             },
             style = MaterialTheme.typography.titleSmall,
             color = Dusk.TextSoft,
             modifier = Modifier.weight(1f)
         )
-        if (!filter.isDefault) {
+        if (!filter.isDefault(default)) {
             Box(Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(22.dp)).clickable(onClick = onReset).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
                 Text(stringResource(R.string.filter_reset), style = MaterialTheme.typography.labelLarge, color = Dusk.Text)
             }
@@ -120,7 +129,14 @@ fun FilterBar(shown: Int, total: Int, filter: ReviewFilter, onOpen: () -> Unit, 
 /** Bottom sheet "Filtern und sortieren"; changes apply live, the button just closes it. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun FilterSheet(events: List<Pair<Segment, Event>>, filter: ReviewFilter, onChange: (ReviewFilter) -> Unit, onDismiss: () -> Unit) {
+fun FilterSheet(
+    events: List<Pair<Segment, Event>>,
+    filter: ReviewFilter,
+    onChange: (ReviewFilter) -> Unit,
+    showSavedToggle: Boolean = true,
+    sorts: List<Pair<ReviewSort, Int>> = listOf(ReviewSort.TIME to R.string.sort_time, ReviewSort.LENGTH to R.string.sort_length, ReviewSort.LOUDNESS to R.string.sort_loudness),
+    onDismiss: () -> Unit
+) {
     val res = LocalContext.current.resources
     val counts = events.groupingBy { it.second.category }.eachCount()
     val shown = filter.apply(events).size
@@ -142,10 +158,13 @@ fun FilterSheet(events: List<Pair<Segment, Event>>, filter: ReviewFilter, onChan
                     }
                 }
             }
-            SheetChip(stringResource(R.string.filter_only_saved), filter.onlySaved, icon = Icons.Filled.Favorite) { onChange(filter.copy(onlySaved = !filter.onlySaved)) }
+            // "Gemerkt" shows only saved moments anyway – no toggle there
+            if (showSavedToggle) {
+                SheetChip(stringResource(R.string.filter_only_saved), filter.onlySaved, icon = Icons.Filled.Favorite) { onChange(filter.copy(onlySaved = !filter.onlySaved)) }
+            }
             Text(stringResource(R.string.filter_sort), style = MaterialTheme.typography.titleSmall, color = SheetInk, modifier = Modifier.padding(top = 6.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(ReviewSort.TIME to R.string.sort_time, ReviewSort.LENGTH to R.string.sort_length, ReviewSort.LOUDNESS to R.string.sort_loudness).forEach { (s, l) ->
+                sorts.forEach { (s, l) ->
                     SheetChip(stringResource(l), filter.sort == s) { onChange(filter.copy(sort = s)) }
                 }
             }

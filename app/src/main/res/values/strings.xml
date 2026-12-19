@@ -151,6 +151,16 @@
     <string name="filter_sort">Sortieren nach</string>
     <string name="sort_time">Uhrzeit</string>
     <string name="sort_length">Länge</string>
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
+    <plurals name="saved_filter_all">
+        <item quantity="one">1 gemerkter Moment</item>
+        <item quantity="other">Alle %d gemerkten Momente</item>
+    </plurals>
+    <plurals name="saved_filter_some">
+        <item quantity="one">%1$d von %2$d Moment</item>
+        <item quantity="other">%1$d von %2$d Momenten</item>
+    </plurals>
     <string name="sort_loudness">Lautstärke</string>
     <plurals name="filter_show">
         <item quantity="one">1 Ereignis anzeigen</item>

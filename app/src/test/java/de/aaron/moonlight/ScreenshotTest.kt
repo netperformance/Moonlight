@@ -115,7 +115,7 @@ class ScreenshotTest {
         rule.setContent {
             MoonlightTheme {
                 DuskBackground {
-                    FilterSheet(shownEvents(sessions.first()), ReviewFilter(categories = setOf(Category.SPRECHEN, Category.MURMELN)), {}, {})
+                    FilterSheet(shownEvents(sessions.first()), ReviewFilter(categories = setOf(Category.SPRECHEN, Category.MURMELN)), {}, onDismiss = {})
                 }
             }
         }
@@ -125,6 +125,10 @@ class ScreenshotTest {
     @Test fun kalender() = shot("4_kalender", bar = Tab.RUECKBLICK) { CalendarScreen(sessions, sessions.first().id, {}, {}, pad) }
 
     @Test fun gemerkt() = shot("5_gemerkt", bar = Tab.GEMERKT) { FavoritesScreen(sessions, {}, pad) }
+
+    @Test fun gemerktGefiltert() = shot("5b_gemerkt_filter", bar = Tab.GEMERKT) {
+        FavoritesScreen(sessions, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), sort = ReviewSort.LENGTH))
+    }
 
     @Test fun einstellungen() = shot("6_einstellungen") { SettingsScreen({}, {}) }
 

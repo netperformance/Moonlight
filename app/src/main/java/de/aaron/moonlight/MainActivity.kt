@@ -68,6 +68,7 @@ private fun App() {
     var nightId by rememberSaveable { mutableStateOf<String?>(null) }
     // Review filter: kept while the app runs (also when switching nights), reset on restart
     var reviewFilter by remember { mutableStateOf(de.aaron.moonlight.ui.ReviewFilter()) }
+    var savedFilter by remember { mutableStateOf(de.aaron.moonlight.ui.SAVED_DEFAULT) }
     var prefsVersion by remember { mutableIntStateOf(0) } // Neuzeichnen nach Einstellungen
     val finished = sessions.filter { it.endedAt != null }
 
@@ -199,7 +200,13 @@ private fun App() {
                         onMore = { screen = "einstellungen" },
                         contentPadding = barPad
                     )
-                    "gemerkt" -> FavoritesScreen(sessions, onMore = { screen = "einstellungen" }, contentPadding = barPad)
+                    "gemerkt" -> FavoritesScreen(
+                        sessions,
+                        onMore = { screen = "einstellungen" },
+                        contentPadding = barPad,
+                        filter = savedFilter,
+                        onFilter = { savedFilter = it }
+                    )
                     "einstellungen" -> SettingsScreen(onDone = {
                         prefsVersion++
                         screen = "heute"
