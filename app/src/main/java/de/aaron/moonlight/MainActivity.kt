@@ -199,7 +199,7 @@ private fun App() {
                     "einstellungen" -> SettingsScreen(onDone = {
                         prefsVersion++
                         screen = "heute"
-                    }, onPro = { screen = "profi" })
+                    }, onPro = { screen = "profi" }, onLicenses = { screen = "lizenzen" })
                     "profi" -> ProScreen(onBack = { screen = "einstellungen" }, onLicenses = { screen = "lizenzen" })
                     "lizenzen" -> LicensesScreen(onBack = { screen = "profi" })
                     "zuverlaessig" -> ReliabilityScreen(onBack = { screen = "heute" })

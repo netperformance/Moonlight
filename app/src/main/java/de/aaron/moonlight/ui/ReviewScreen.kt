@@ -138,7 +138,8 @@ fun EventCard(
     playKey: String,
     onFavorite: () -> Unit,
     onDelete: (() -> Unit)?,
-    metaOverride: String? = null
+    metaOverride: String? = null,
+    headerActions: (@Composable () -> Unit)? = null
 ) {
     val playing = player.playingKey == playKey
     val res = LocalContext.current.resources
@@ -146,7 +147,13 @@ fun EventCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(e.category.color))
             Spacer(Modifier.width(8.dp))
-            Text(metaOverride ?: stringResource(R.string.meta_event, stringResource(e.category.label), res.clockUhr(timeMs), res.secs(e)), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+            Text(
+                metaOverride ?: stringResource(R.string.meta_event, stringResource(e.category.label), res.clockUhr(timeMs), res.secs(e)),
+                style = MaterialTheme.typography.bodySmall,
+                color = Dusk.TextSoft,
+                modifier = Modifier.weight(1f)
+            )
+            headerActions?.invoke()
         }
         if (e.pending) {
             Spacer(Modifier.height(6.dp))

@@ -116,7 +116,9 @@ private fun LinkRow(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit) {
+fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit, onLicenses: () -> Unit = {}) {
+    val ctx = LocalContext.current
+    val version = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?" }
     var level by remember { mutableIntStateOf(LEVELS.indexOfFirst { it.second == Prefs.sensitivityDb }.takeIf { it >= 0 } ?: 1) }
     var speech by remember { mutableStateOf(Prefs.showSpeech) }
     var snore by remember { mutableStateOf(Prefs.showSnore) }
@@ -172,6 +174,14 @@ fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit) {
             )
         }
         LinkRow(stringResource(R.string.pro_link), onPro)
+        // License / author note – tap opens "Open-Source-Lizenzen"
+        Text(
+            stringResource(R.string.license_footer, version),
+            style = MaterialTheme.typography.bodySmall,
+            color = Dusk.TextSoft,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onLicenses).padding(vertical = 12.dp)
+        )
     }
 }
 

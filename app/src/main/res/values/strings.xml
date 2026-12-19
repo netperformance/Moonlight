@@ -164,6 +164,11 @@
     <string name="saved_kicker">Deine Lieblingsmomente</string>
     <string name="saved_title">Gemerkt</string>
     <string name="saved_hint">Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch aufgeräumt werden.</string>
+    <string name="cd_download">Herunterladen</string>
+    <string name="cd_share">Teilen</string>
+    <string name="share_moment">Moment teilen</string>
+    <string name="saved_to">Gespeichert in %1$s</string>
+    <string name="save_failed">Speichern fehlgeschlagen: %1$s</string>
     <string name="saved_empty_title">Noch nichts gemerkt</string>
     <string name="saved_empty_text">Tippe im Rückblick auf das Herz, um einen Moment für immer aufzuheben.</string>
 
@@ -187,6 +192,8 @@
     <string name="cleanup_never">Nie</string>
     <string name="cleanup_hint">Gemerkte Momente bleiben immer. Gerade belegt: %1$s GB.</string>
     <string name="pro_link">Für Profis: Erkennung und Hilfe</string>
+    <string name="license_footer">Moonlight · Version %1$s\n© 2026 Aaron Kreis (aaron.de) · Open Source unter Apache-2.0</string>
+    <string name="license_intro">Moonlight ist Open Source und steht unter der Apache License 2.0. Bei jeder Weitergabe müssen der Lizenztext und der Urheberhinweis erhalten bleiben.</string>
 
     <!-- Für Profis -->
     <string name="pro_kicker">Für Profis</string>

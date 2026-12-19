@@ -14,6 +14,10 @@
     <!-- Reliable nights: ask to be exempt from battery optimisation, detect restarts -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only Android 8/9: saving a moment to Downloads (Android 10+ uses MediaStore without permission) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
         android:name=".MoonlightApp"

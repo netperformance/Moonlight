@@ -45,7 +45,8 @@ fun LicensesScreen(onBack: () -> Unit) {
             })
         }
         item {
-            Text("Copyright 2026 Aaron Kreis (aaron.de)", style = MaterialTheme.typography.bodyMedium, color = Dusk.TextSoft)
+            Text("Copyright 2026 Aaron Kreis (aaron.de)", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.license_intro), style = MaterialTheme.typography.bodyMedium, color = Dusk.TextSoft)
         }
         items(COMPONENTS) { (name, author, license) ->
             DuskCard(Modifier.fillMaxWidth()) {
