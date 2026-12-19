@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.5] – unreleased
+## [0.0.5] – 2026-12-19
 ### Added
 - Language settings: app language (System / Deutsch / English, also in Android's per-app language
   settings on Android 13+) and the language spoken in your sleep for the transcription
