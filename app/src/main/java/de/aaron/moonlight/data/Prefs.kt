@@ -28,8 +28,13 @@ object Prefs {
         set(v) {
             sp.edit().putBoolean("show_speech", v).apply()
         }
+
+    /**
+     * Snoring is still detected (so it is not mistaken for speech or noise) but hidden by default;
+     * the user can switch it on in the settings. An explicitly saved value is kept.
+     */
     var showSnore: Boolean
-        get() = sp.getBoolean("show_snore", true)
+        get() = sp.getBoolean("show_snore", false)
         set(v) {
             sp.edit().putBoolean("show_snore", v).apply()
         }
