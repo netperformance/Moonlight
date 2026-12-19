@@ -43,6 +43,13 @@ class LiveCountTest {
         assertEquals(1, s.countShown(de.aaron.moonlight.data.Prefs::isShown))
     }
 
+    @Test fun exportFileNameIsReadableAndSafe() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val ms = java.util.Calendar.getInstance().apply { set(2026, 11, 19, 11, 59, 0) }.timeInMillis
+        assertEquals("Moonlight_2026-12-19_1159_Gesprochen", de.aaron.moonlight.data.ClipExport.baseName(ctx, ms, Category.SPRECHEN))
+        assertEquals("Moonlight_2026-12-19_1159_Geräusch", de.aaron.moonlight.data.ClipExport.baseName(ctx, ms, Category.SONSTIGES))
+    }
+
     @Test fun friendlyGermanTexts() {
         assertEquals("Noch keine Ereignisse", liveCountText(res, 0))
         assertEquals("Bisher: 1 Ereignis", liveCountText(res, 1))
