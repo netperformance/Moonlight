@@ -50,7 +50,11 @@ object WhisperEngine {
         ensureLoaded()
         // Whisper needs at least 1 s; pad short clips with silence
         val input = if (audio.size < 17600) audio.copyOf(17600) else audio
-        val raw = String(WhisperLib.transcribe(ctx, input, "de", threads, FULL_AUDIO_CTX), Charsets.UTF_8)
+        return parse(String(WhisperLib.transcribe(ctx, input, "de", threads, FULL_AUDIO_CTX), Charsets.UTF_8))
+    }
+
+    /** Parses the JNI output "t0\tt1\tsum_p\tn\tno_speech\ttext" per segment */
+    private fun parse(raw: String): WhisperResult {
         var psum = 0.0
         var n = 0
         var nsp = 0f
@@ -121,8 +125,32 @@ object WhisperEngine {
      */
     private const val FULL_AUDIO_CTX = 0
 
+    // ---- quick provisional transcription with the small model (used only right after "stop") ----
+
+    /** Small, ~4–5× faster model for a provisional text; optional asset */
+    const val QUICK_ASSET = "ggml-small-q5_1.bin"
+    private var quickCtx = 0L
+
+    /** True if the small model is bundled */
+    val hasQuickModel: Boolean by lazy {
+        runCatching { MoonlightApp.appContext.assets.openFd(QUICK_ASSET).close() }.isSuccess
+    }
+
+    /** Provisional text for [audio] with the small model (measured 4.2 s per event on a Dimensity 9400). */
+    @Synchronized
+    fun transcribeQuick(audio: FloatArray, threads: Int = CpuInfo.performanceCores): WhisperResult {
+        if (quickCtx == 0L) {
+            quickCtx = WhisperLib.initContextFromAsset(MoonlightApp.appContext.assets, QUICK_ASSET)
+            if (quickCtx == 0L) error("quick model could not be loaded")
+        }
+        val input = if (audio.size < 17600) audio.copyOf(17600) else audio
+        return parse(String(WhisperLib.transcribe(quickCtx, input, "de", threads, FULL_AUDIO_CTX), Charsets.UTF_8))
+    }
+
     @Synchronized
     fun release() {
+        if (quickCtx != 0L) WhisperLib.freeContext(quickCtx)
+        quickCtx = 0L
         if (ctx != 0L) WhisperLib.freeContext(ctx)
         ctx = 0L
         loaded = null

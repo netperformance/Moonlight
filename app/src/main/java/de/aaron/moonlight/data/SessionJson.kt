@@ -53,6 +53,7 @@ object SessionJson {
                                                 put("hidden", e.hidden)
                                                 put("clarity", e.clarity?.toDouble() ?: JSONObject.NULL)
                                                 put("pending", e.pending)
+                                                put("provisionalText", e.provisionalText ?: JSONObject.NULL)
                                                 e.peaks?.let { p -> put("peaks", JSONArray(p.map { v -> (v * 100).toInt() })) }
                                             }
                                         )
@@ -97,6 +98,7 @@ object SessionJson {
                             favorite = e.optBoolean("favorite"), hidden = e.optBoolean("hidden"),
                             clarity = if (e.isNull("clarity")) null else e.optDouble("clarity").toFloat(),
                             pending = e.optBoolean("pending"),
+                            provisionalText = if (e.isNull("provisionalText")) null else e.optString("provisionalText"),
                             peaks = e.optJSONArray("peaks")?.let { a -> List(a.length()) { i -> a.getInt(i) / 100f } }
                         )
                     }

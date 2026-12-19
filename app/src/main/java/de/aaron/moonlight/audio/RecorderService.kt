@@ -116,6 +116,7 @@ class RecorderService : Service() {
         SessionStore.update(id) { it.copy(endedAt = System.currentTimeMillis(), lastAliveMs = System.currentTimeMillis()) }
         RecorderState.set { it.copy(recording = false, finishing = true, inSegment = false) }
         updateNotification()
+        Analyzer.onStop(id)
         // The review is available immediately; whatever is still queued (normally only the last
         // segment) finishes in the background, then the service stops itself.
         Analyzer.whenDrained {

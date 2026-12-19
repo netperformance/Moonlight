@@ -134,6 +134,7 @@
     </plurals>
     <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter Einstellungen → „Nachts zuverlässig aufnehmen“ verhinderst du das.</string>
     <string name="event_pending">Sprache wird noch ausgewertet …</string>
+    <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
     <string name="review_quiet_title">Alles ruhig</string>
     <string name="review_quiet_text">In dieser Nacht habe ich nichts Besonderes gehört.</string>
     <string name="review_deleted">%1$s-Ereignis gelöscht</string>

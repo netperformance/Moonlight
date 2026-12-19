@@ -19,6 +19,8 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 - Release signing reads credentials from `keystore/keystore.properties` or environment variables; no secrets in git.
 - JNI bridge hardened against null/invalid arguments.
 ### Added
+- Provisional text after "stop": the small Whisper model shows a first text in ~5 s, the accurate
+  large-v3-turbo text replaces it (~20 s on a Dimensity 9400). Whisper now uses all cores ≥ 60 % of the max clock.
 - Continuous analysis during the night: warm models, two-stage priority queue, catch-up batching,
   review opens immediately after stop, persistent resume after app kills.
 - Analysed clips are compressed to AAC (.m4a, ≈ 8× smaller); waveform stored in session.json.

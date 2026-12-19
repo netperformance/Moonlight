@@ -29,27 +29,31 @@ very last speech event is still being transcribed (shown as "Sprache wird noch a
 | Time zone / DST | All times are stored as UTC epoch milliseconds and formatted in the current zone; a DST switch at night does not reorder or lose events. |
 | Atomic writes | `session.json` is written to a temp file and renamed; WAV files are written in one go after the segment is complete. |
 
-## Numbers
-PC (Ryzen-class CPU, 8 threads), Whisper large-v3-turbo q5_0, full 30-s context:
-- one short speech event: **~8 s**; 12 events bundled: 24.9 s instead of 96 s.
-- shortening Whisper's encoder context (`audio_ctx`) to the clip length: 1.1–1.9× faster but 22–99 % of
-  words change → **rejected** (quality first).
-- EfficientAT mn40 per 3-s window: ~100 ms (4 threads).
+## Measured on the phone (POCO, Dimensity 9400 / MT6991, Android 17, 11 GB RAM)
+Native test programs run via adb from `/data/local/tmp` (no APK), removed afterwards.
 
-Phone: measurement tools are prepared (`whisper-cli`/`whisper-bench` and an ONNX Runtime benchmark,
-cross-compiled for arm64) and run from `/data/local/tmp` via adb – **pending, phone was not connected**.
-
-Projection with `tools/eval/night_sim.py` (single worker, 8 h, 25 % of events contain speech, worst case:
-speech in the last seconds before stop):
-
-| Whisper per event on the phone | Max. backlog during the night | Wait after stop for the *last* event |
+| Step | Time | Peak RAM |
 |---|---|---|
-| 15 s | ~1 min | ~16 s |
-| 30 s | ~1 min | ~31 s |
-| 60 s | ~2.5 min | ~61 s |
+| Load Whisper large-v3-turbo q5_0 | 0.55 s | |
+| Whisper turbo, one speech event (30-s window), 4 threads | 29 s | |
+| Whisper turbo, 8 threads (**used**: all cores ≥ 60 % of max clock) | **19.3 s** | 730 MB |
+| Same with `armv8.6-a+i8mm` build | 19.5 s (no gain) | |
+| Same on the GPU (Vulkan, Mali-G925) | 60 s (3× slower → rejected) | |
+| Whisper small q5_1, 8 threads (provisional text) | **4.2 s** | |
+| EfficientAT mn40, one 3-s window (ONNX Runtime, 4 threads) | 90 ms (load 0.6 s) | 490 MB |
+| Stage 1 for a typical 9-s segment (YAMNet + EfficientAT + features) | ≈ 1 s | |
 
-Sound categories of all events are ready within ~1–2 s after stop in every case; only the text of the
-last speech event may still follow.
+Projection with `tools/eval/night_sim.py` using these numbers (8 h, 25 % of events with speech):
+
+| Sound share | Clips per night | Max. backlog during the night | Last speech event after stop |
+|---|---|---|---|
+| 5 % | ~170 | 0.4 min | 21 s |
+| 20 % | ~625 | 0.6 min | 21 s |
+
+Because the accurate text of a speech event spoken right before "stop" needs ~20 s, **0.0.4 shows a
+provisional text after ~5 s**: on stop, open speech events of that night are first transcribed by the
+small model (bundled, 190 MB) and shown as "Vorläufiger Text …"; the large-v3-turbo text replaces it
+~20 s later. All sound categories are visible ~1 s after stop.
 
 ## Storage per night
 Segments are recorded as WAV (16 kHz mono, 32 KB/s) because the analysis needs PCM. As soon as a
@@ -68,16 +72,12 @@ The AAC encoder (MediaCodec + MediaMuxer) is not covered by JVM tests and must b
 Recording loop ≈ 1–2 %/h; analysis depends on how much is spoken (Whisper uses the big cores).
 Expected 10–25 % for a night without charger. Measurement: `adb shell dumpsys batterystats` over a night.
 
-## If the phone needs more than ~10 s for the last speech event
-Options, in this order:
-1. **Provisional text:** on "stop", transcribe the last open speech event with the small model
-   (ggml-small, ~3–4× faster) immediately and show it; the large-v3-turbo text replaces it a few seconds later.
-2. **Transcribe while the sleeper is still talking:** start Whisper on the first seconds of a long
-   speech segment before it ends (streaming), so only the tail is left at the end.
-3. GPU backend for whisper.cpp (Vulkan/OpenCL) if it is stable on the device.
+## Further ideas
+- Transcribe long speech segments while they are still running (streaming), so only the tail is left.
+- NPU (MediaTek APU) for the Whisper encoder – would need a converted model; not evaluated.
 
 ## Open / risks
-- Phone measurements (load time, real-time factor, RAM peak via `dumpsys meminfo`).
-- RAM: Whisper turbo (~0.8 GB) + EfficientAT (~0.3 GB) + LiteRT; fine on 8–16 GB phones, may be
-  killed on 4 GB phones → then load Whisper only when needed.
-- GPU/NPU backends (Vulkan/OpenCL for whisper.cpp, NNAPI/GPU delegate) not yet evaluated.
+- RAM ≈ 1.3 GB for all models; fine on 8–16 GB phones, may be killed on 4 GB phones → then load
+  Whisper only when needed.
+- Battery over a whole night not measured yet (`adb shell dumpsys batterystats`).
+- The full app (APK) has not run on the phone with these changes yet.

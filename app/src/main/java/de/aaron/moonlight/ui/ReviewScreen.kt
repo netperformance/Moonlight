@@ -157,7 +157,14 @@ fun EventCard(
         }
         if (e.pending) {
             Spacer(Modifier.height(6.dp))
-            Text(stringResource(R.string.event_pending), style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic), color = Dusk.TextSoft)
+            e.provisionalText?.let {
+                Text(stringResource(R.string.quote, it), style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic, fontSize = 16.sp), color = Dusk.TextSoft)
+            }
+            Text(
+                stringResource(if (e.provisionalText != null) R.string.event_provisional else R.string.event_pending),
+                style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
+                color = Dusk.TextSoft
+            )
         }
         e.text?.let {
             Spacer(Modifier.height(6.dp))

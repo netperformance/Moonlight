@@ -96,8 +96,38 @@ object Analyzer {
     /** Re-run missing analysis of one night (button in the review). */
     fun enqueueMissing(sessionId: String) = resumePending()
 
+    /** Nights that were just stopped: their last speech events get a quick provisional text. */
+    private val stopping = java.util.Collections.synchronizedSet(HashSet<String>())
+
+    /**
+     * Called when the recording stops. Open speech events of this night first get a provisional
+     * text from the small model (~4–5 s); the accurate large-v3-turbo text replaces it (~20 s).
+     */
+    fun onStop(sessionId: String) {
+        if (!WhisperEngine.hasQuickModel) return
+        stopping += sessionId
+        SessionStore.load(sessionId)?.segments?.forEach { seg ->
+            seg.events.filter { it.pending && it.provisionalText == null }.forEach { enqueueProvisional(sessionId, seg.index, it.startOffsetMs) }
+        }
+    }
+
+    private fun enqueueProvisional(sessionId: String, index: Int, startOffsetMs: Long) =
+        work.submit(WorkQueue.Kind.PROVISIONAL, "p/$sessionId/$index/$startOffsetMs") { provisional(sessionId, index, startOffsetMs) }
+
+    private fun provisional(sessionId: String, index: Int, startOffsetMs: Long) {
+        val seg = SessionStore.load(sessionId)?.segments?.firstOrNull { it.index == index } ?: return
+        val ev = seg.events.firstOrNull { it.startOffsetMs == startOffsetMs && it.pending && it.provisionalText == null } ?: return
+        val job = loadJob(sessionId, seg, ev) ?: return
+        val t0 = System.currentTimeMillis()
+        val r = WhisperEngine.transcribeQuick(job.audio)
+        Log.i(TAG, "provisional text in ${System.currentTimeMillis() - t0} ms: '${r.text}'")
+        val text = r.text.takeIf { it.isNotBlank() && !isHallucination(it) } ?: return
+        SessionStore.updateEvent(sessionId, index, startOffsetMs) { if (it.pending) it.copy(provisionalText = text) else it }
+    }
+
     /** Runs [block] once all work of higher priority is done; then frees the models. */
     fun whenDrained(block: () -> Unit) = work.submit(WorkQueue.Kind.CALLBACK, "drain/${work.nextSeq()}") {
+        stopping.clear()
         releaseModels()
         block()
     }
@@ -213,7 +243,10 @@ object Analyzer {
             )
         }
         refreshLiveCount(sessionId)
-        events.filter { it.pending }.forEach { enqueueTranscription(sessionId, index, it.startOffsetMs) }
+        events.filter { it.pending }.forEach {
+            if (sessionId in stopping) enqueueProvisional(sessionId, index, it.startOffsetMs)
+            enqueueTranscription(sessionId, index, it.startOffsetMs)
+        }
         if (events.none { it.pending }) enqueueCompression(sessionId, index)
     }
 

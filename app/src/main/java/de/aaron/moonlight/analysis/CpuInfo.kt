@@ -16,8 +16,9 @@ object CpuInfo {
     }
 
     /**
-     * Number of "performance" cores (max frequency within 25 % of the fastest core).
-     * Using only these avoids the slow efficiency cores dragging matrix multiplications down.
+     * Number of cores worth using for inference: max frequency at least 60 % of the fastest core.
+     * Measured on a Dimensity 9400 (1×3.73 + 3×3.3 + 4×2.4 GHz): Whisper turbo 19 s with all
+     * 8 cores vs. 29 s with the 4 fastest – but true efficiency cores (< 60 %) are left out.
      */
     val performanceCores: Int by lazy {
         val f = maxFreqs
@@ -25,7 +26,7 @@ object CpuInfo {
             (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(2)
         } else {
             val top = f.max()
-            f.count { it >= top * 0.75 }.coerceIn(2, 8)
+            f.count { it >= top * 0.6 }.coerceIn(2, 8)
         }
     }
 }

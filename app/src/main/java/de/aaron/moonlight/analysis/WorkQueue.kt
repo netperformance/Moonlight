@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicLong
  * Lower [Kind] ordinal runs first; equal kinds run in submission order; a key is queued at most once.
  */
 class WorkQueue(name: String, private val onChange: () -> Unit = {}, private val onError: (String, Throwable) -> Unit = { _, _ -> }) {
-    enum class Kind { WARMUP, CLASSIFY, TRANSCRIBE, COMPRESS, CALLBACK }
+    enum class Kind { WARMUP, CLASSIFY, PROVISIONAL, TRANSCRIBE, COMPRESS, CALLBACK }
 
     private class Task(val kind: Kind, val seq: Long, val key: String, val run: () -> Unit) : Comparable<Task> {
         override fun compareTo(other: Task) = compareValuesBy(this, other, { it.kind.ordinal }, { it.seq })
