@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.6] – unreleased
+## [0.0.6] – 2026-12-19
 ### Fixed
 - "Ab ins Traumland" snapped back after the first night: a new night was refused until the previous
   night was completely analysed (several minutes). A night can now always be started; the older
