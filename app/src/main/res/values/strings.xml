@@ -132,7 +132,7 @@
         <item quantity="one">1 Aufnahme wird noch ausgewertet …</item>
         <item quantity="other">%d Aufnahmen werden noch ausgewertet …</item>
     </plurals>
-    <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter Einstellungen → „Nachts zuverlässig aufnehmen“ verhinderst du das.</string>
+    <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter „Nachts zuverlässig aufnehmen“ auf dem Heute-Bildschirm verhinderst du das.</string>
     <string name="event_pending">Sprache wird noch ausgewertet …</string>
     <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
     <string name="review_quiet_title">Alles ruhig</string>
@@ -206,11 +206,12 @@
     <string name="about_licenses">Open-Source-Lizenzen</string>
     <string name="about_tech">Geräusche: YAMNet + EfficientAT mn40 (AudioSet)\nSprache: Whisper · %1$s</string>
     <string name="diag_title">Diagnose exportieren</string>
-    <string name="diag_text">Alle Nächte (Aufnahmen + Analysedaten) als ZIP teilen, um die Erkennung zu verbessern. Die Datei verlässt dein Handy nur, wenn du sie selbst teilst.</string>
-    <string name="diag_share">Diagnose teilen</string>
+    <string name="diag_text">Alle Nächte (Aufnahmen + Analysedaten) als ZIP-Datei exportieren, z. B. um die Erkennung zu verbessern. „Exportieren“ speichert sie in Downloads/Moonlight, „Teilen“ öffnet das Teilen-Menü. Die Datei verlässt dein Handy nur, wenn du sie selbst weitergibst.</string>
+    <string name="diag_export">Exportieren</string>
+    <string name="diag_share">Teilen</string>
     <string name="diag_packing">Packe ZIP …</string>
     <string name="diag_failed">Export fehlgeschlagen: %1$s</string>
-    <string name="diag_chooser">Diagnose teilen</string>
+    <string name="diag_chooser">Diagnose-Datei teilen</string>
     <string name="model_title">Eigenes Sprachmodell</string>
     <string name="model_text">Nur für Experimente: ein anderes Whisper-Modell (ggml .bin) laden. Das mitgelieferte Modell ist für Deutsch optimiert.</string>
     <string name="model_import">Modell importieren</string>

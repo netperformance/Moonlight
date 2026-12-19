@@ -53,6 +53,18 @@ object ClipExport {
         return "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER"
     }
 
+    /** Copies any file to Downloads/Moonlight; returns the displayed folder */
+    fun saveToDownloads(ctx: Context, file: File, mime: String): String {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            insert(ctx, file.name, mime) { out -> file.inputStream().use { it.copyTo(out) } }
+        } else {
+            @Suppress("DEPRECATION")
+            val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), FOLDER).apply { mkdirs() }
+            file.copyTo(File(dir, file.name), overwrite = true)
+        }
+        return "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER"
+    }
+
     private fun insert(ctx: Context, name: String, mime: String, write: (java.io.OutputStream) -> Unit) {
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)

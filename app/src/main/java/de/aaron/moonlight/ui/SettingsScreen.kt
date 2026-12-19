@@ -55,6 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.aaron.moonlight.R
 import de.aaron.moonlight.analysis.WhisperEngine
 import de.aaron.moonlight.audio.RecorderState
+import de.aaron.moonlight.data.ClipExport
 import de.aaron.moonlight.data.DiagnoseExport
 import de.aaron.moonlight.data.Prefs
 import de.aaron.moonlight.data.SessionStore
@@ -239,14 +240,38 @@ fun ProScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.diag_text), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
             Spacer(Modifier.height(10.dp))
-            WhitePill(stringResource(if (exporting) R.string.diag_packing else R.string.diag_share)) {
-                if (exporting) return@WhitePill
-                exporting = true
-                scope.launch {
-                    val zip = withContext(Dispatchers.IO) { runCatching { DiagnoseExport.buildZip(ctx, emptyList()) } }
-                    exporting = false
-                    zip.onSuccess { DiagnoseExport.share(ctx, it) }
-                        .onFailure { Toast.makeText(ctx, ctx.getString(R.string.diag_failed, it.message ?: ""), Toast.LENGTH_LONG).show() }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Export = save the ZIP to Downloads/Moonlight; Share = Android share sheet
+                for (share in listOf(false, true)) {
+                    WhitePill(
+                        stringResource(
+                            if (exporting) {
+                                R.string.diag_packing
+                            } else if (share) {
+                                R.string.diag_share
+                            } else {
+                                R.string.diag_export
+                            }
+                        )
+                    ) {
+                        if (exporting) return@WhitePill
+                        exporting = true
+                        scope.launch {
+                            val r = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val zip = DiagnoseExport.buildZip(ctx, emptyList())
+                                    // Android 8/9 would need a storage permission: use the share sheet there
+                                    val save = !share && !ClipExport.needsLegacyPermission
+                                    val msg = if (save) ctx.getString(R.string.saved_to, ClipExport.saveToDownloads(ctx, zip, "application/zip")) else null
+                                    msg to zip
+                                }
+                            }
+                            exporting = false
+                            r.onSuccess { (msg, zip) ->
+                                if (msg == null) DiagnoseExport.share(ctx, zip) else Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()
+                            }.onFailure { Toast.makeText(ctx, ctx.getString(R.string.diag_failed, it.message ?: ""), Toast.LENGTH_LONG).show() }
+                        }
+                    }
                 }
             }
         }
