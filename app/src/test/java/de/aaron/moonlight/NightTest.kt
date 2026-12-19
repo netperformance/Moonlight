@@ -8,6 +8,8 @@ import androidx.test.core.app.ApplicationProvider
 import de.aaron.moonlight.audio.NightLifecycle
 import de.aaron.moonlight.ui.eventsAndDuration
 import de.aaron.moonlight.ui.lastNightLabel
+import de.aaron.moonlight.ui.nightHeadline
+import de.aaron.moonlight.ui.nightSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -57,5 +59,23 @@ class NightTest {
         assertEquals(8, de.aaron.moonlight.analysis.CpuInfo.threadsFor((0..7).toSet(), d9400))
         assertEquals(4, de.aaron.moonlight.analysis.CpuInfo.threadsFor(setOf(0, 1, 2, 3), d9400))
         assertEquals(setOf(0, 1, 2, 3, 6), de.aaron.moonlight.analysis.CpuInfo.parseCpuList("0-3,6"))
+    }
+
+    /** Regression (0.0.6): "Es war eine ruhige Nacht" was shown while clips were still being analysed. */
+    @Test fun nightIsNotCalledQuietWhileClipsAreStillAnalysed() {
+        val t = 1_797_700_000_000L
+        val waiting = de.aaron.moonlight.data.Session(
+            id = "n",
+            startedAt = t,
+            endedAt = t + 40_000,
+            sensitivityDb = 10f,
+            segments = listOf(de.aaron.moonlight.data.Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false))
+        )
+        assertEquals("Wird ausgewertet …", res.nightHeadline(waiting, 0))
+        assertEquals("Deine Aufnahmen werden gerade ausgewertet und sind gleich da.", res.nightSummary(waiting, emptyList()))
+        // analysed and really nothing found: now it is a quiet night
+        val done = waiting.copy(segments = waiting.segments.map { it.copy(analyzed = true) })
+        assertEquals("0 Ereignisse", res.nightHeadline(done, 0))
+        assertEquals("Es war eine ruhige Nacht.", res.nightSummary(done, emptyList()))
     }
 }

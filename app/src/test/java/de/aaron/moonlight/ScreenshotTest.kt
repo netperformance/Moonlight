@@ -122,6 +122,16 @@ abstract class ScreenshotBase(private val english: Boolean) {
         ReviewScreen(sessions.first(), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlySaved = true))
     }
 
+    /** A short night right after "stop": nothing sorted yet, one clip still being analysed */
+    @Test fun rueckblickAuswertung() = shot("3d_rueckblick_auswertung", bar = Tab.RUECKBLICK) {
+        val t = sessions.first().startedAt
+        val waiting = sessions.first().copy(
+            endedAt = t + 40_000,
+            segments = listOf(Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false), Segment(2, "seg_2.wav", t + 25_000, 9_000, analyzed = false))
+        )
+        ReviewScreen(waiting, {}, {}, pad)
+    }
+
     @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
     @Test
     fun filterBlatt() {

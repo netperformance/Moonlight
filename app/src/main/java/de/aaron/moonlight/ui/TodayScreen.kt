@@ -77,7 +77,14 @@ fun TodayScreen(last: Session?, onStart: () -> Unit, onReview: () -> Unit, onMor
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(res.lastNightLabel(nightDuration(last)), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
-                        Text(stringResource(R.string.today_last_summary, res.eventsWord(ev.size), last.favoriteCount), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            if (stillAnalysing(last, ev.size)) {
+                                stringResource(R.string.review_analysing_title)
+                            } else {
+                                stringResource(R.string.today_last_summary, res.eventsWord(ev.size), last.favoriteCount)
+                            },
+                            style = MaterialTheme.typography.titleMedium
+                        )
                     }
                     Text(stringResource(R.string.today_view), style = MaterialTheme.typography.labelLarge)
                     Icon(Icons.Filled.ChevronRight, null)

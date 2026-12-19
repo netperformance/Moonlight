@@ -2,6 +2,14 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
+## [0.0.7] – unreleased
+### Fixed
+- While clips were still being analysed, the review said "Es war eine ruhige Nacht" / "Alles ruhig".
+  Now it says "Wird ausgewertet … – Deine Aufnahmen werden gerade ausgewertet und sind gleich da." and
+  shows a calm placeholder per clip ("02:14 Uhr · wird ausgewertet …") that turns into the events as
+  soon as they are ready. Same on the Today tile and in the calendar. "Quiet night" only appears when
+  everything is analysed and nothing was found.
+
 ## [0.0.6] – 2026-12-19
 ### Fixed
 - "Ab ins Traumland" snapped back after the first night: a new night was refused until the previous

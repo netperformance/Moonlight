@@ -68,3 +68,14 @@ Ereignisse, wird auch die Tondatei gelöscht. Bereits gespeicherte Ereignisse we
 | `lang_auto` | Automatisch | Automatic |
 | `lang_speech_hint` | Damit ich deine Worte richtig aufschreibe. „Automatisch“ erkennt die Sprache bei jeder Aufnahme neu – bei kurzen, genuschelten Sätzen ist das weniger zuverlässig. | So that I write down your words correctly. “Automatic” detects the language anew for every recording – that is less reliable for short, mumbled sentences. |
 | `model_text` | … Das mitgelieferte Modell versteht Deutsch, Englisch und viele weitere Sprachen. (war: „ist für Deutsch optimiert“) | … The included model understands German, English and many other languages. |
+
+## Neue Texte: Auswertung läuft noch (Version 0.0.7)
+
+Regel: „Es war eine ruhige Nacht“ / „Alles ruhig“ erscheint nur, wenn **alle** Aufnahmen
+ausgewertet sind und nichts gefunden wurde. Vorher sagt die App, dass ausgewertet wird.
+
+| Schlüssel | Deutsch | English |
+|---|---|---|
+| `review_analysing_title` | Wird ausgewertet … | Analyzing … |
+| `review_analysing_text` | Deine Aufnahmen werden gerade ausgewertet und sind gleich da. | Your recordings are being analyzed right now and will be here shortly. |
+| `clip_analysing` | 02:14 Uhr · wird ausgewertet … | 2:14 AM · being analyzed … |

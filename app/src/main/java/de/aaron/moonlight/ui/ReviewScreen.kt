@@ -4,6 +4,7 @@
  */
 package de.aaron.moonlight.ui
 
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -83,11 +84,12 @@ fun ReviewScreen(
                         WhitePill(stringResource(R.string.review_other_night), Icons.Filled.CalendarMonth, onClick = onCalendar)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(res.eventsAndDuration(ev.size, nightDuration(session)), style = MaterialTheme.typography.headlineSmall)
+                    Text(res.nightHeadline(session, ev.size), style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(4.dp))
-                    Text(res.plainSummary(ev.map { it.second }), style = MaterialTheme.typography.bodyLarge, color = Dusk.TextSoft)
+                    Text(res.nightSummary(session, ev.map { it.second }), style = MaterialTheme.typography.bodyLarge, color = Dusk.TextSoft)
                     val pending = session.pendingWork
-                    if (pending > 0) Text(res.getQuantityString(R.plurals.review_pending, pending, pending), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+                    // the count adds nothing while the whole night is still "wird ausgewertet"
+                    if (pending > 0 && !stillAnalysing(session, ev.size)) Text(res.getQuantityString(R.plurals.review_pending, pending, pending), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
                 }
             }
             if (session.interrupted) {
@@ -97,9 +99,10 @@ fun ReviewScreen(
                     }
                 }
             }
-            if (ev.isEmpty()) {
+            val unsorted = unsortedClips(session)
+            if (ev.isEmpty() && unsorted.isEmpty()) {
                 item { EmptyState(stringResource(R.string.review_quiet_title), stringResource(R.string.review_quiet_text)) }
-            } else {
+            } else if (ev.isNotEmpty()) {
                 item { FilterBar(listed.size, ev.size, filter, onOpen = { showFilter = true }, onReset = { onFilter(ReviewFilter()) }) }
                 if (listed.isEmpty()) {
                     item {
@@ -128,6 +131,11 @@ fun ReviewScreen(
                     }
                 )
             }
+            // Clips that are still being sorted: one calm placeholder each, replaced by the
+            // real events as soon as the analysis has finished (the list reloads on every change)
+            if (session != null) {
+                items(unsortedClips(session), key = { "pending_${it.index}" }) { seg -> PendingClipCard(seg.startMs) }
+            }
         }
         if (showFilter && session != null) {
             FilterSheet(shownEvents(session), filter, onFilter) { showFilter = false }
@@ -151,6 +159,41 @@ fun ReviewScreen(
             }
         }
     }
+}
+
+/** Placeholder for a clip that is still being analysed: "02:14 Uhr · wird ausgewertet …" */
+@Composable
+private fun PendingClipCard(timeMs: Long) {
+    val res = LocalContext.current.resources
+    val alpha = gentlePulse()
+    DuskCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).clip(CircleShape).background(Color.White.copy(alpha = alpha)))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.clip_analysing, res.clockUhr(timeMs)), style = MaterialTheme.typography.bodyMedium, color = Dusk.TextSoft)
+        }
+    }
+}
+
+/** Slow breathing alpha for "in progress" dots; constant when the user turned animations off. */
+@Composable
+private fun gentlePulse(): Float {
+    val ctx = LocalContext.current
+    val animationsOff = remember {
+        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    if (animationsOff) return 0.7f
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "pulse")
+    val a by t.animateFloat(
+        0.35f,
+        0.9f,
+        androidx.compose.animation.core.infiniteRepeatable(
+            androidx.compose.animation.core.tween<Float>(1400),
+            androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "alpha"
+    )
+    return a
 }
 
 @Composable

@@ -68,6 +68,23 @@ fun Resources.nightTitle(s: Session): String {
 
 fun nightDuration(s: Session) = (s.endedAt ?: System.currentTimeMillis()) - s.startedAt
 
+/** Clips of a night whose sounds are not sorted yet: their events are still to come. */
+fun unsortedClips(s: Session): List<Segment> = s.segments.filter { !it.analyzed }
+
+/**
+ * True while a night cannot be called quiet yet: nothing found so far, but clips are still waiting
+ * for the analysis. Then the app must say "wird ausgewertet", never "ruhige Nacht".
+ */
+fun stillAnalysing(s: Session, events: Int): Boolean = events == 0 && unsortedClips(s).isNotEmpty()
+
+/** Headline of a night: "2 Ereignisse · 7 Std 12 Min", or "Wird ausgewertet …" while nothing is sorted yet */
+fun Resources.nightHeadline(s: Session, events: Int): String =
+    if (stillAnalysing(s, events)) getString(R.string.review_analysing_title) else eventsAndDuration(events, nightDuration(s))
+
+/** Plain-words summary, or "Deine Aufnahmen werden gerade ausgewertet …" while nothing is sorted yet */
+fun Resources.nightSummary(s: Session, events: List<Event>): String =
+    if (stillAnalysing(s, events.size)) getString(R.string.review_analysing_text) else plainSummary(events)
+
 /** Durations under a minute are not shown: "0 Min" reads as if nothing had been recorded. */
 fun showsDuration(ms: Long) = ms >= 60_000
 

@@ -132,6 +132,9 @@
         <item quantity="other">%d Aufnahmen werden noch ausgewertet …</item>
     </plurals>
     <string name="review_interrupted">Die Aufnahme lief von %1$s bis %2$s und wurde dann vom Handy beendet. Tipp: Unter „Nachts zuverlässig aufnehmen“ auf dem Heute-Bildschirm verhinderst du das.</string>
+    <string name="review_analysing_title">Wird ausgewertet …</string>
+    <string name="review_analysing_text">Deine Aufnahmen werden gerade ausgewertet und sind gleich da.</string>
+    <string name="clip_analysing">%1$s · wird ausgewertet …</string>
     <string name="event_pending">Sprache wird noch ausgewertet …</string>
     <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
     <plurals name="filter_all">

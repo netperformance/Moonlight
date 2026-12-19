@@ -138,6 +138,9 @@
         <item quantity="other">%d recordings are still being analyzed …</item>
     </plurals>
     <string name="review_interrupted">The recording ran from %1$s to %2$s and was then stopped by the phone. Tip: “Record reliably at night” on the Today screen prevents this.</string>
+    <string name="review_analysing_title">Analyzing …</string>
+    <string name="review_analysing_text">Your recordings are being analyzed right now and will be here shortly.</string>
+    <string name="clip_analysing">%1$s · being analyzed …</string>
     <string name="event_pending">Speech is still being analyzed …</string>
     <string name="event_provisional">Preliminary text – the exact one follows shortly …</string>
     <plurals name="filter_all">
