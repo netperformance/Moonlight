@@ -10,8 +10,9 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 ### Changed
 - Sound fusion model retrained only on freely licensed audio (FSD50K/Freesound CC0 + CC BY, MLS);
   ESC-50 (non-commercial) removed. Benchmark: 91.3 % macro on the free test set.
-- Snoring is hidden by default (still detected so it is not mistaken for speech); switch it on in
-  Settings → "Was möchtest du sehen?".
+- Settings "Was möchtest du aufzeichnen?": switched-off categories are still detected (so snoring is
+  not mistaken for speech) but not stored; clips containing only such events are deleted. Snoring is
+  off by default. Wording reviewed throughout the app (docs/WORDING.md).
 - Live event counter on the recording screen and in the notification.
 - Project renamed from "SleepTalk" to **Moonlight** (code namespace `de.aaron.moonlight`).
 - All UI texts moved to `strings.xml` (ready for translations).

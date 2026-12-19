@@ -1,0 +1,39 @@
+# Wording
+
+Begriffe, überall gleich verwendet:
+
+| Begriff | Bedeutung |
+|---|---|
+| **Aufnahme / aufnehmen / aufzeichnen** | Das Mikrofon nimmt auf (die ganze Nacht) bzw. ein einzelner aufgenommener Clip |
+| **Nacht** | Eine Aufnahme vom Start („Ab ins Traumland“) bis „Aufnahme beenden“ |
+| **Ereignis** | Etwas, das die App in einer Aufnahme erkannt hat (Sprechen, Murmeln, Schnarchen, Husten, Niesen, Geräusch) |
+| **Moment** | Ein gemerktes Ereignis (Herz) |
+| **auswerten** | Erkennen und einordnen (Geräusche) bzw. Sprache in Text umwandeln |
+| **löschen** | Endgültig entfernen (statt „aufräumen“) |
+
+## Geänderte Texte (Version 0.0.5)
+
+| Schlüssel | Alt | Neu |
+|---|---|---|
+| `show_title` | Was möchtest du sehen? | Was möchtest du aufzeichnen? |
+| `sens_hint` | „Ganz genau“ findet auch leises Flüstern, meldet aber mehr Geräusche. | „Ganz genau“ nimmt auch leises Flüstern auf, aber auch mehr Nebengeräusche. |
+| `rec_listening` | Ich höre zu · seit %1$s | Aufnahme läuft · seit %1$s |
+| `rec_analysing` | wird ausgewertet … | Neue Aufnahmen werden ausgewertet … |
+| `phase_transcription` | Sprache | Text wird erkannt |
+| `phase_sounds` | Geräusche | Geräusche werden eingeordnet |
+| `notif_channel_desc` | Läuft während der Nachtaufnahme | Wird angezeigt, solange Moonlight aufnimmt oder auswertet |
+| `notif_recording` | Moonlight hört zu | Moonlight nimmt auf |
+| `notif_stop` | Stopp | Aufnahme beenden |
+| `mic_needed` | Ich brauche das Mikrofon, um zuzuhören. | Ich brauche das Mikrofon, um aufzunehmen. |
+| `setup_card_text` | Damit dein Handy Moonlight nachts nicht beendet, sind einmalig zwei Einstellungen nötig. | Damit dein Handy Moonlight nachts nicht beendet, sind einmalig ein paar Einstellungen nötig. |
+| `filter_what` | Was zeigen? | Was anzeigen? |
+| `cleanup_title` | Alte Nächte aufräumen nach | Alte Nächte automatisch löschen nach |
+| `cleanup_hint` | Gemerkte Momente bleiben immer. Gerade belegt: %1$s GB. | Gemerkte Momente werden nie gelöscht. Belegt: %1$s GB. |
+| `saved_hint` | Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch aufgeräumt werden. | Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch gelöscht werden. |
+| `diag_packing` | Packe ZIP … | ZIP-Datei wird erstellt … |
+| `record_hint` | – (neu) | Ausgeschaltetes wird erkannt, aber nicht gespeichert. Bereits gespeicherte Ereignisse bleiben erhalten. |
+
+## Verhalten zu „Was möchtest du aufzeichnen?“
+Ist eine Kategorie ausgeschaltet, erkennt die App sie weiterhin (damit z. B. Schnarchen nicht als
+Sprechen eingeordnet wird), speichert das Ereignis aber nicht. Enthält eine Aufnahme nur solche
+Ereignisse, wird auch die Tondatei gelöscht. Bereits gespeicherte Ereignisse werden nicht nachträglich gelöscht.

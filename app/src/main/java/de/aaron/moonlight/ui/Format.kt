@@ -10,7 +10,6 @@ import de.aaron.moonlight.audio.AnalysisPhase
 import de.aaron.moonlight.audio.LiveStatus
 import de.aaron.moonlight.data.Category
 import de.aaron.moonlight.data.Event
-import de.aaron.moonlight.data.Prefs
 import de.aaron.moonlight.data.Segment
 import de.aaron.moonlight.data.Session
 import java.text.DateFormat
@@ -60,8 +59,8 @@ fun Resources.nightTitle(s: Session): String {
 
 fun nightDuration(s: Session) = (s.endedAt ?: System.currentTimeMillis()) - s.startedAt
 
-/** Visible events, filtered by the category switches in the settings */
-fun shownEvents(s: Session): List<Pair<Segment, Event>> = s.visibleEvents().filter { Prefs.isShown(it.second.category) }
+/** Events of a night that were not deleted by the user */
+fun shownEvents(s: Session): List<Pair<Segment, Event>> = s.visibleEvents()
 
 fun Resources.eventsWord(n: Int): String = getQuantityString(R.plurals.events, n, n)
 

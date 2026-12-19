@@ -121,9 +121,9 @@ fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit, onLicenses: () -> Unit
     val ctx = LocalContext.current
     val version = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?" }
     var level by remember { mutableIntStateOf(LEVELS.indexOfFirst { it.second == Prefs.sensitivityDb }.takeIf { it >= 0 } ?: 1) }
-    var speech by remember { mutableStateOf(Prefs.showSpeech) }
-    var snore by remember { mutableStateOf(Prefs.showSnore) }
-    var cough by remember { mutableStateOf(Prefs.showCough) }
+    var speech by remember { mutableStateOf(Prefs.recordSpeech) }
+    var snore by remember { mutableStateOf(Prefs.recordSnore) }
+    var cough by remember { mutableStateOf(Prefs.recordCough) }
     var clean by remember { mutableIntStateOf(CLEANUP.indexOfFirst { it.second == Prefs.cleanupDays }.takeIf { it >= 0 } ?: 1) }
     var used by remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) { used = withContext(Dispatchers.IO) { SessionStore.usedBytes() } }
@@ -149,16 +149,18 @@ fun SettingsScreen(onDone: () -> Unit, onPro: () -> Unit, onLicenses: () -> Unit
             Text(stringResource(R.string.show_title), style = MaterialTheme.typography.titleMedium)
             ToggleRow(R.string.show_speech, speech) {
                 speech = it
-                Prefs.showSpeech = it
+                Prefs.recordSpeech = it
             }
             ToggleRow(R.string.show_snore, snore) {
                 snore = it
-                Prefs.showSnore = it
+                Prefs.recordSnore = it
             }
             ToggleRow(R.string.show_cough, cough) {
                 cough = it
-                Prefs.showCough = it
+                Prefs.recordCough = it
             }
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.record_hint), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
         }
         DuskCard(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.cleanup_title), style = MaterialTheme.typography.titleMedium)

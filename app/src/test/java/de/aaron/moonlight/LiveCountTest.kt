@@ -35,12 +35,12 @@ class LiveCountTest {
         assertEquals(1, s.countShown { it != Category.SCHNARCHEN })
     }
 
-    @Test fun snoringIsHiddenByDefaultOtherCategoriesShown() {
-        assertEquals(false, de.aaron.moonlight.data.Prefs.isShown(Category.SCHNARCHEN))
-        assertEquals(true, de.aaron.moonlight.data.Prefs.isShown(Category.SPRECHEN))
-        assertEquals(true, de.aaron.moonlight.data.Prefs.isShown(Category.HUSTEN))
+    @Test fun snoringIsNotRecordedByDefault() {
+        assertEquals(false, de.aaron.moonlight.data.Prefs.isRecorded(Category.SCHNARCHEN))
+        assertEquals(true, de.aaron.moonlight.data.Prefs.isRecorded(Category.SPRECHEN))
+        assertEquals(true, de.aaron.moonlight.data.Prefs.isRecorded(Category.HUSTEN))
         val s = session(Category.SPRECHEN, Category.SCHNARCHEN, Category.SCHNARCHEN)
-        assertEquals(1, s.countShown(de.aaron.moonlight.data.Prefs::isShown))
+        assertEquals(1, s.countShown(de.aaron.moonlight.data.Prefs::isRecorded))
     }
 
     @Test fun exportFileNameIsReadableAndSafe() {

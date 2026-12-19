@@ -70,10 +70,10 @@
     <string name="today_last_summary">%1$s, %2$d gemerkt</string>
     <string name="today_view">Ansehen</string>
     <string name="today_private">Alles bleibt privat auf deinem Handy.</string>
-    <string name="mic_needed">Ich brauche das Mikrofon, um zuzuhören.</string>
+    <string name="mic_needed">Ich brauche das Mikrofon, um aufzunehmen.</string>
 
     <!-- Aufnahme -->
-    <string name="rec_listening">Ich höre zu · seit %1$s</string>
+    <string name="rec_listening">Aufnahme läuft · seit %1$s</string>
     <string name="rec_finishing">Ich werte gerade aus …</string>
     <string name="rec_title">Schlaf gut</string>
     <string name="rec_text">Leg das Handy einfach neben dich. Der Bildschirm wird gleich dunkel, damit er dich nicht stört.</string>
@@ -82,20 +82,20 @@
         <item quantity="one">Bisher: 1 Ereignis</item>
         <item quantity="other">Bisher: %d Ereignisse</item>
     </plurals>
-    <string name="rec_analysing">wird ausgewertet …</string>
+    <string name="rec_analysing">Neue Aufnahmen werden ausgewertet …</string>
     <string name="slide_stop">Aufnahme beenden</string>
     <string name="rec_stop_hint">Zum Beenden nach links zurückschieben.</string>
     <string name="analysis_progress">Auswertung %1$d von %2$d</string>
     <string name="analysis_progress_phase">Auswertung %1$d von %2$d · %3$s</string>
-    <string name="phase_sounds">Geräusche</string>
-    <string name="phase_transcription">Sprache</string>
+    <string name="phase_sounds">Geräusche werden eingeordnet</string>
+    <string name="phase_transcription">Text wird erkannt</string>
     <string name="mic_unavailable">Das Mikrofon ist gerade nicht verfügbar.</string>
 
     <!-- Benachrichtigung -->
     <string name="notif_channel">Aufnahme</string>
-    <string name="notif_channel_desc">Läuft während der Nachtaufnahme</string>
-    <string name="notif_recording">Moonlight hört zu</string>
-    <string name="notif_stop">Stopp</string>
+    <string name="notif_channel_desc">Wird angezeigt, solange Moonlight aufnimmt oder auswertet</string>
+    <string name="notif_recording">Moonlight nimmt auf</string>
+    <string name="notif_stop">Aufnahme beenden</string>
     <string name="notif_analyzing">Moonlight wertet aus</string>
 
     <!-- Vor dem Start / Zuverlässigkeit -->
@@ -107,7 +107,7 @@
     <string name="check_start_anyway">Trotzdem starten</string>
     <string name="cancel">Abbrechen</string>
     <string name="setup_card_title">Nachts zuverlässig aufnehmen</string>
-    <string name="setup_card_text">Damit dein Handy Moonlight nachts nicht beendet, sind einmalig zwei Einstellungen nötig.</string>
+    <string name="setup_card_text">Damit dein Handy Moonlight nachts nicht beendet, sind einmalig ein paar Einstellungen nötig.</string>
     <string name="setup_open">Einrichten</string>
     <string name="setup_kicker">Einmalig einrichten</string>
     <string name="setup_title">Nachts zuverlässig</string>
@@ -146,7 +146,7 @@
     <string name="filter_button">Filter</string>
     <string name="filter_reset">Zurücksetzen</string>
     <string name="filter_title">Filtern und sortieren</string>
-    <string name="filter_what">Was zeigen?</string>
+    <string name="filter_what">Was anzeigen?</string>
     <string name="filter_only_saved">Nur gemerkt</string>
     <string name="filter_sort">Sortieren nach</string>
     <string name="sort_time">Uhrzeit</string>
@@ -201,7 +201,7 @@
     <!-- Gemerkt -->
     <string name="saved_kicker">Deine Lieblingsmomente</string>
     <string name="saved_title">Gemerkt</string>
-    <string name="saved_hint">Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch aufgeräumt werden.</string>
+    <string name="saved_hint">Gemerkte Momente bleiben immer erhalten, auch wenn alte Nächte automatisch gelöscht werden.</string>
     <string name="cd_download">Herunterladen</string>
     <string name="cd_share">Teilen</string>
     <string name="share_moment">Moment teilen</string>
@@ -219,16 +219,17 @@
     <string name="sens_relaxed">Entspannt</string>
     <string name="sens_normal">Normal</string>
     <string name="sens_precise">Ganz genau</string>
-    <string name="sens_hint">„Ganz genau“ findet auch leises Flüstern, meldet aber mehr Geräusche.</string>
-    <string name="show_title">Was möchtest du sehen?</string>
+    <string name="sens_hint">„Ganz genau“ nimmt auch leises Flüstern auf, aber auch mehr Nebengeräusche.</string>
+    <string name="show_title">Was möchtest du aufzeichnen?</string>
     <string name="show_speech">Sprechen &amp; Murmeln</string>
     <string name="show_snore">Schnarchen</string>
     <string name="show_cough">Husten &amp; Niesen</string>
-    <string name="cleanup_title">Alte Nächte aufräumen nach</string>
+    <string name="record_hint">Ausgeschaltetes wird erkannt, aber nicht gespeichert. Bereits gespeicherte Ereignisse bleiben erhalten.</string>
+    <string name="cleanup_title">Alte Nächte automatisch löschen nach</string>
     <string name="cleanup_7">7 Tagen</string>
     <string name="cleanup_30">30 Tagen</string>
     <string name="cleanup_never">Nie</string>
-    <string name="cleanup_hint">Gemerkte Momente bleiben immer. Gerade belegt: %1$s GB.</string>
+    <string name="cleanup_hint">Gemerkte Momente werden nie gelöscht. Belegt: %1$s GB.</string>
     <string name="pro_link">Für Profis: Erkennung und Hilfe</string>
     <string name="license_footer">Moonlight · Version %1$s\n© 2026 Aaron Kreis (aaron.de) · Open Source unter Apache-2.0</string>
     <string name="license_intro">Moonlight ist Open Source und steht unter der Apache License 2.0. Bei jeder Weitergabe müssen der Lizenztext und der Urheberhinweis erhalten bleiben.</string>
@@ -246,7 +247,7 @@
     <string name="diag_text">Alle Nächte (Aufnahmen + Analysedaten) als ZIP-Datei exportieren, z. B. um die Erkennung zu verbessern. „Exportieren“ speichert sie in Downloads/Moonlight, „Teilen“ öffnet das Teilen-Menü. Die Datei verlässt dein Handy nur, wenn du sie selbst weitergibst.</string>
     <string name="diag_export">Exportieren</string>
     <string name="diag_share">Teilen</string>
-    <string name="diag_packing">Packe ZIP …</string>
+    <string name="diag_packing">ZIP-Datei wird erstellt …</string>
     <string name="diag_failed">Export fehlgeschlagen: %1$s</string>
     <string name="diag_chooser">Diagnose-Datei teilen</string>
     <string name="model_title">Eigenes Sprachmodell</string>

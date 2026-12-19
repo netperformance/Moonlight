@@ -92,8 +92,8 @@ data class Session(
         segments.flatMap { s -> s.events.filter { !it.hidden }.map { s to it } }
             .sortedBy { it.first.startMs + it.second.startOffsetMs }
 
-    /** Number of visible events whose category passes [isShown] (live counter, review) */
-    fun countShown(isShown: (Category) -> Boolean): Int = visibleEvents().count { isShown(it.second.category) }
+    /** Number of visible events whose category passes [filter] */
+    fun countShown(filter: (Category) -> Boolean): Int = visibleEvents().count { filter(it.second.category) }
 
     val favoriteCount get() = segments.sumOf { s -> s.events.count { it.favorite && !it.hidden } }
 }

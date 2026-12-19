@@ -23,22 +23,19 @@ object Prefs {
             sp.edit().putString("model_path", v).apply()
         }
 
-    var showSpeech: Boolean
+    var recordSpeech: Boolean
         get() = sp.getBoolean("show_speech", true)
         set(v) {
             sp.edit().putBoolean("show_speech", v).apply()
         }
 
-    /**
-     * Snoring is still detected (so it is not mistaken for speech or noise) but hidden by default;
-     * the user can switch it on in the settings. An explicitly saved value is kept.
-     */
-    var showSnore: Boolean
+    /** Snoring is not recorded by default (switch on in the settings); a saved choice is kept. */
+    var recordSnore: Boolean
         get() = sp.getBoolean("show_snore", false)
         set(v) {
             sp.edit().putBoolean("show_snore", v).apply()
         }
-    var showCough: Boolean
+    var recordCough: Boolean
         get() = sp.getBoolean("show_cough", true)
         set(v) {
             sp.edit().putBoolean("show_cough", v).apply()
@@ -51,10 +48,15 @@ object Prefs {
             sp.edit().putInt("cleanup_days", v).apply()
         }
 
-    fun isShown(c: Category) = when (c) {
-        Category.SPRECHEN, Category.MURMELN -> showSpeech
-        Category.SCHNARCHEN -> showSnore
-        Category.HUSTEN, Category.NIESEN -> showCough
+    /**
+     * Whether events of this category are recorded (stored). Switched-off categories are still
+     * detected – so snoring is not mistaken for speech – but the event and, if nothing else is in
+     * the clip, its audio are discarded. Already stored events are never deleted by this.
+     */
+    fun isRecorded(c: Category) = when (c) {
+        Category.SPRECHEN, Category.MURMELN -> recordSpeech
+        Category.SCHNARCHEN -> recordSnore
+        Category.HUSTEN, Category.NIESEN -> recordCough
         Category.SONSTIGES -> true
     }
 }

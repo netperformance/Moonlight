@@ -146,7 +146,7 @@ object Analyzer {
     /** Updates the live event counter if [sessionId] is the night being recorded. */
     private fun refreshLiveCount(sessionId: String) {
         if (RecorderState.status.value.sessionId != sessionId) return
-        val n = SessionStore.load(sessionId)?.countShown(de.aaron.moonlight.data.Prefs::isShown) ?: return
+        val n = SessionStore.load(sessionId)?.visibleEvents()?.size ?: return
         RecorderState.set { it.copy(events = n) }
     }
 
@@ -232,8 +232,18 @@ object Analyzer {
                 )
             }
         )
+        // Categories switched off under "Was möchtest du aufzeichnen?" are detected but not stored
+        val recorded = merged.filter { de.aaron.moonlight.data.Prefs.isRecorded(it.category) }
+        if (merged.isNotEmpty() && recorded.isEmpty()) {
+            file.delete()
+            SessionStore.updateSegment(sessionId, index) {
+                it.copy(analyzed = true, category = null, events = emptyList(), file = "", windows = null, analyzeMs = System.currentTimeMillis() - t0)
+            }
+            Log.i(TAG, "segment $index discarded: only categories that are not recorded")
+            return
+        }
         // Waveform + loudness are stored now, so the UI never has to decode the (later compressed) clip
-        val events = merged.map {
+        val events = recorded.map {
             it.copy(peaks = Waveform.peaks(x, it.startOffsetMs, it.endOffsetMs), levelDb = Waveform.levelDb(x, it.startOffsetMs, it.endOffsetMs))
         }
         SessionStore.updateSegment(sessionId, index) {
