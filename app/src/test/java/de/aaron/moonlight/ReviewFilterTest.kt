@@ -35,7 +35,6 @@ class ReviewFilterTest {
     }
 
     @Test fun quickFiltersAndSorting() {
-        assertEquals(listOf(1), ReviewFilter(onlyText = true).apply(all).map { it.first.index })
         assertEquals(listOf(3), ReviewFilter(onlySaved = true).apply(all).map { it.first.index })
         assertEquals(listOf(2, 4, 1, 3), ReviewFilter(sort = ReviewSort.LENGTH).apply(all).map { it.first.index })
         assertEquals(listOf(3, 2, 1, 4), ReviewFilter(sort = ReviewSort.LOUDNESS).apply(all).map { it.first.index })

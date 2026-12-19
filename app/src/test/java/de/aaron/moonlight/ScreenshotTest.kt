@@ -106,7 +106,7 @@ class ScreenshotTest {
     @Test fun rueckblick() = shot("3_rueckblick", bar = Tab.RUECKBLICK) { ReviewScreen(sessions.first(), {}, {}, pad) }
 
     @Test fun rueckblickGefiltert() = shot("3b_rueckblick_filter", bar = Tab.RUECKBLICK) {
-        ReviewScreen(sessions.first(), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlyText = true))
+        ReviewScreen(sessions.first(), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlySaved = true))
     }
 
     @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
