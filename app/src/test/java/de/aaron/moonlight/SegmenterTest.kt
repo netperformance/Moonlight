@@ -65,4 +65,19 @@ class SegmenterTest {
         val full = ShortArray(1600) { if (it % 2 == 0) Short.MAX_VALUE else Short.MIN_VALUE }
         assertEquals(0f, Segmenter.frameDb(full), 0.01f)
     }
+
+    /** Regression (0.0.4 on the phone): a lasting louder background kept the clip open until stop. */
+    @Test fun lastingBackgroundNoiseStillEndsClips() {
+        feed(50, 0.0) // quiet room
+        feed(5, 8000.0) // someone speaks
+        feed(600, 1200.0) // a fan starts and keeps running (far above the old floor)
+        assertTrue("a clip must be finished during the noise, not only at stop", segments.isNotEmpty())
+    }
+
+    @Test fun continuousSoundIsSplitAtLeastEvery30Seconds() {
+        feed(50, 0.0)
+        feed(Segmenter.MAX_SEGMENT_MS / FRAME_MS * 3, 8000.0) // 90 s of sound
+        assertTrue(segments.size >= 3)
+        segments.forEach { assertTrue(it.first.size <= (Segmenter.MAX_SEGMENT_MS + Segmenter.PRE_ROLL_MS) * 16) }
+    }
 }

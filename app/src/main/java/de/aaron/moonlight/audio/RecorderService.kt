@@ -170,6 +170,7 @@ class RecorderService : Service() {
             val name = "seg_$idx.wav"
             WavIO.write(File(SessionStore.dir(id), name), pcm)
             SessionStore.addSegment(id, Segment(idx, name, startMs, pcm.size * 1000L / Segmenter.SAMPLE_RATE))
+            Log.i(Analyzer.TRACE, "clip $idx recorded: ${pcm.size / 16} ms -> queued for analysis (backlog ${Analyzer.backlog})")
             Analyzer.enqueue(id, idx)
             RecorderState.set { it.copy(segments = segCount) }
             main.post { updateNotification() }

@@ -36,6 +36,9 @@ import java.io.File
 object Analyzer {
     private const val TAG = "Analyzer"
 
+    /** One tag that follows each clip: recorded -> classified -> transcribed -> compressed (adb logcat -s MoonlightClip) */
+    const val TRACE = "MoonlightClip"
+
     private val work = WorkQueue("Moonlight-Analysis", onChange = { publish() }, onError = { key, e -> Log.e(TAG, "task $key failed", e) })
     private var yamnet: Yamnet? = null
     private var effAt: EfficientAt? = null
@@ -120,7 +123,7 @@ object Analyzer {
         val job = loadJob(sessionId, seg, ev) ?: return
         val t0 = System.currentTimeMillis()
         val r = WhisperEngine.transcribeQuick(job.audio)
-        Log.i(TAG, "provisional text in ${System.currentTimeMillis() - t0} ms: '${r.text}'")
+        Log.i(TRACE, "clip $index provisional text (${job.audio.size / 16} ms audio) in ${System.currentTimeMillis() - t0} ms")
         val text = r.text.takeIf { it.isNotBlank() && !isHallucination(it) } ?: return
         SessionStore.updateEvent(sessionId, index, startOffsetMs) { if (it.pending) it.copy(provisionalText = text) else it }
     }
@@ -148,6 +151,7 @@ object Analyzer {
         if (RecorderState.status.value.sessionId != sessionId) return
         val n = SessionStore.load(sessionId)?.visibleEvents()?.size ?: return
         RecorderState.set { it.copy(events = n) }
+        Log.i(TRACE, "live counter = $n")
     }
 
     private fun publish() {
@@ -239,7 +243,7 @@ object Analyzer {
             SessionStore.updateSegment(sessionId, index) {
                 it.copy(analyzed = true, category = null, events = emptyList(), file = "", windows = null, analyzeMs = System.currentTimeMillis() - t0)
             }
-            Log.i(TAG, "segment $index discarded: only categories that are not recorded")
+            Log.i(TRACE, "clip $index classified in ${System.currentTimeMillis() - t0} ms: only categories not recorded -> discarded")
             return
         }
         // Waveform + loudness are stored now, so the UI never has to decode the (later compressed) clip
@@ -256,6 +260,7 @@ object Analyzer {
                 error = null
             )
         }
+        Log.i(TRACE, "clip $index classified in ${System.currentTimeMillis() - t0} ms: ${events.joinToString { "${it.category}@${it.startOffsetMs}" }.ifEmpty { "no events" }}")
         refreshLiveCount(sessionId)
         events.filter { it.pending }.forEach {
             if (sessionId in stopping) enqueueProvisional(sessionId, index, it.startOffsetMs)
@@ -331,7 +336,7 @@ object Analyzer {
             WhisperEngine.transcribeBatch(jobs.map { it.audio }, whisperThreads())
         }
         val ms = System.currentTimeMillis() - t0
-        Log.i(TAG, "Whisper: ${jobs.size} event(s) in $ms ms")
+        Log.i(TRACE, "clip $index transcribed: ${jobs.size} event(s) in $ms ms")
         jobs.map { it.segIndex }.distinct().forEach { segIndex ->
             // compressed after all of its speech events are done (see below)
             pendingCompress += sessionId to segIndex
@@ -393,6 +398,7 @@ object Analyzer {
         try {
             de.aaron.moonlight.audio.AacEncoder.encode(WavIO.readPcm16(wav), WavIO.SAMPLE_RATE, m4a)
             SessionStore.updateSegment(sessionId, index) { it.copy(file = m4a.name) }
+            Log.i(TRACE, "clip $index compressed: ${wav.length() / 1024} KB -> ${m4a.length() / 1024} KB")
             wav.delete()
         } catch (e: Throwable) {
             Log.w(TAG, "compression failed, keeping WAV: ${seg.file}", e)

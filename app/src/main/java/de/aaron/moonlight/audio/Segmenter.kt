@@ -54,7 +54,13 @@ class Segmenter(
         levelDb = db
         if (floorDb.isNaN()) floorDb = db
         val loud = db > floorDb + sensitivityDb()
-        if (!loud) floorDb = if (db < floorDb) floorDb * 0.9f + db * 0.1f else floorDb * 0.995f + db * 0.005f
+        floorDb = when {
+            db < floorDb -> floorDb * 0.9f + db * 0.1f // quieter: follow quickly
+            !loud -> floorDb * 0.995f + db * 0.005f // quiet frame: slow EMA (~20 s)
+            // Loud frame: drift up very slowly (~100 s). Without this a lasting new background noise
+            // (fan, rain, heating) kept every frame "loud", so a clip never ended during the night.
+            else -> floorDb * 0.999f + db * 0.001f
+        }
 
         if (!active) {
             ring.addLast(frame)
@@ -126,7 +132,9 @@ class Segmenter(
         const val PRE_ROLL_MS = 2000
         const val TRIGGER_FRAMES = 2
         const val END_QUIET_MS = 3000
-        const val MAX_SEGMENT_MS = 60_000
+
+        /** Long sounds are split so the analysis (and the live counter) never waits longer than this */
+        const val MAX_SEGMENT_MS = 30_000
 
         /** Minimum loud part. Deliberately 0.3 s so that short coughs/sneezes are kept. */
         const val MIN_ACTIVE_MS = 300L
