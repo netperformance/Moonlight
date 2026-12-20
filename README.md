@@ -64,12 +64,9 @@ Open the file on your Android phone and allow installing from this source when a
 - **Automatic detection** – sounds are cut out automatically (adaptive noise floor) and sorted into
   *talking, mumbling, snoring, coughing, sneezing* or *noise* while you sleep.
 - **Speech to text** – what you say in your sleep is transcribed with Whisper large-v3-turbo.
-- **Ready when you wake up** – the app analyses during the night; in the morning everything is done within seconds.
 - **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), the
   newest event on top, each with time, length, waveform and playback. Save it with the heart, delete
   it with the bin (with undo).
-- **One night, all recordings** – started twice? Every recording of the night appears in the same
-  review (“2 recordings: 11:04 PM–6:16 AM, 6:31–7:06 AM”).
 - **Filter and sort** – by category, saved moments only, newest/oldest first, length or loudness.
 - **Calendar of your nights** – see at a glance which nights were busy.
 - **Saved moments** – kept forever, even when old nights are deleted; download, share or delete them.
@@ -77,9 +74,6 @@ Open the file on your Android phone and allow installing from this source when a
   switched off; switched-off categories are detected but not stored.
 - **German and English** – app texts and speech recognition, set separately
   (“Which language do you speak in your sleep?” – German, English or Automatic).
-- **Built for whole nights** – survives app kills and restarts, handles heat, low battery and little
-  storage, tells you when the phone ended a recording, and deletes old nights automatically
-  (7 / 30 days / never).
 
 ## Screenshots
 

@@ -65,12 +65,9 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
   Grundrauschen) und schon während du schläfst eingeordnet: *Sprechen, Murmeln, Schnarchen, Husten,
   Niesen* oder *Geräusch*.
 - **Sprache als Text** – was du im Schlaf sagst, schreibt Whisper large-v3-turbo auf.
-- **Fertig, wenn du aufwachst** – die App wertet schon nachts aus; morgens ist alles nach wenigen Sekunden fertig.
 - **Rückblick am Morgen** – eine Zusammenfassung in einfachen Worten („3× gesprochen, 3× gemurmelt,
   kurz geschnarcht …“), das Neueste oben, jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum
   Anhören. Mit dem Herz merken, mit dem Mülleimer löschen (mit Rückgängig).
-- **Eine Nacht, alle Aufnahmen** – zweimal gestartet? Alle Aufnahmen der Nacht stehen im selben
-  Rückblick („2 Aufnahmen: 23:04–06:16, 06:31–07:06“).
 - **Filtern und sortieren** – nach Kategorie, nur gemerkte, neueste/älteste zuerst, Länge oder Lautstärke.
 - **Kalender deiner Nächte** – auf einen Blick sehen, in welchen Nächten viel los war.
 - **Gemerkte Momente** – bleiben für immer, auch wenn alte Nächte gelöscht werden; herunterladen,
@@ -79,9 +76,6 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
   lassen sich ausschalten; Ausgeschaltetes wird erkannt, aber nicht gespeichert.
 - **Deutsch und Englisch** – App-Texte und Spracherkennung, getrennt einstellbar
   („Welche Sprache sprichst du im Schlaf?“ – Deutsch, English oder Automatisch).
-- **Für ganze Nächte gebaut** – übersteht, wenn das System die App beendet oder das Handy neu startet,
-  berücksichtigt Hitze, schwachen Akku und wenig Speicher, sagt dir, wenn das Handy eine Aufnahme
-  beendet hat, und löscht alte Nächte automatisch (7 / 30 Tage / nie).
 
 ## Screenshots
 
