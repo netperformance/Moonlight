@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.7] – unreleased
+## [0.0.7] – 2026-12-20
 ### Fixed
 - Sorting a new clip waited behind a running Whisper transcription (up to a minute on the efficiency
   cores). Analysis now runs on two independent workers: sounds are sorted and counted at once while
