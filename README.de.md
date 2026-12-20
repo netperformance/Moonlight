@@ -48,7 +48,7 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
 - [Funktionen](#funktionen)
 - [Screenshots](#screenshots)
 - [Datenschutz](#datenschutz)
-- [So funktioniert es](#so-funktioniert-es)
+- [So funktioniert es](#so-funktioniert-es) · [Verwendete Modelle](#verwendete-modelle)
 - [Erkennungsqualität](#erkennungsqualität)
 - [Voraussetzungen](#voraussetzungen)
 - [Installation](#installation)
@@ -149,12 +149,14 @@ flowchart LR
 5. **Speicherung** – jede Nacht ist ein Ordner mit `session.json` und den Clips; ausgewertete Clips
    werden zu AAC komprimiert (etwa 8× kleiner).
 
-| Schritt | Modell | Laufzeit |
-|---|---|---|
-| Geräusche, feine Zeitauflösung | YAMNet (AudioSet, 521 Klassen) | LiteRT |
-| Geräusche, hohe Genauigkeit | EfficientAT `mn40_as_ext` (AudioSet mAP 0,487) | ONNX Runtime |
-| Ereignis-Fusion | Logistische Regression (38 Merkmale) | Kotlin |
-| Sprache als Text | Whisper large-v3-turbo q8_0 (vorläufiger Text: small q5_1) | whisper.cpp (JNI) |
+### Verwendete Modelle
+
+| Schritt | Modell | Herkunft | Lizenz | Laufzeit |
+|---|---|---|---|---|
+| Sprache als Text | Whisper large-v3-turbo q8_0 (vorläufiger Text: small q5_1) | [OpenAI](https://github.com/openai/whisper), ggml von [whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) | MIT | whisper.cpp (JNI) |
+| Geräusche, feine Zeitauflösung | YAMNet (AudioSet, 521 Klassen) | [Google](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) | Apache-2.0 | LiteRT |
+| Geräusche, hohe Genauigkeit | EfficientAT `mn40_as_ext` (AudioSet mAP 0,487) | [JKU Linz](https://github.com/fschmid56/EfficientAT) (Schmid, Koutini, Widmer) | MIT | ONNX Runtime |
+| Ereignis-Fusion | Logistische Regression (38 Merkmale), trainiert mit CC0-/CC-BY-Aufnahmen | dieses Projekt | Apache-2.0 | Kotlin |
 
 Mehr dazu (auf Englisch): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 

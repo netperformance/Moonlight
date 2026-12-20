@@ -48,7 +48,7 @@ Open the file on your Android phone and allow installing from this source when a
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Privacy](#privacy)
-- [How it works](#how-it-works)
+- [How it works](#how-it-works) · [Models](#models)
 - [Recognition quality](#recognition-quality)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -141,12 +141,14 @@ flowchart LR
 5. **Storage** – each night is a folder with `session.json` and the clips; analysed clips are
    compressed to AAC (about 8× smaller).
 
-| Step | Model | Runtime |
-|---|---|---|
-| Sound tagging, fine timing | YAMNet (AudioSet, 521 classes) | LiteRT |
-| Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487) | ONNX Runtime |
-| Event fusion | Logistic regression (38 features) | Kotlin |
-| Speech to text | Whisper large-v3-turbo q8_0 (preliminary text: small q5_1) | whisper.cpp (JNI) |
+### Models
+
+| Step | Model | Source | License | Runtime |
+|---|---|---|---|---|
+| Speech to text | Whisper large-v3-turbo q8_0 (preliminary text: small q5_1) | [OpenAI](https://github.com/openai/whisper), ggml by [whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) | MIT | whisper.cpp (JNI) |
+| Sound tagging, fine timing | YAMNet (AudioSet, 521 classes) | [Google](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) | Apache-2.0 | LiteRT |
+| Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487) | [JKU Linz](https://github.com/fschmid56/EfficientAT) (Schmid, Koutini, Widmer) | MIT | ONNX Runtime |
+| Event fusion | Logistic regression (38 features), trained on CC0 / CC BY audio | this project | Apache-2.0 | Kotlin |
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 
