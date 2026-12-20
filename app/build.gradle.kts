@@ -38,8 +38,8 @@ android {
         applicationId = "de.aaron.moonlight"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.0.8"
+        versionCode = 9
+        versionName = "0.0.9"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {

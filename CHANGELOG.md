@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.9] – unreleased
+## [0.0.9] – 2026-12-20
 ### Changed
 - Review: newest events on top (was oldest first), across all recordings of a night; clips still
   being analysed appear at the very top. "Gemerkt" uses the same order and the same sort options
