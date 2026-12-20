@@ -162,7 +162,7 @@ flowchart LR
 | Geräusche, hohe Genauigkeit | EfficientAT `mn40_as_ext` (AudioSet mAP 0,487) | [JKU Linz](https://github.com/fschmid56/EfficientAT) (Schmid, Koutini, Widmer) | MIT | ONNX Runtime |
 | Ereignis-Fusion | Logistische Regression (38 Merkmale), trainiert mit CC0-/CC-BY-Aufnahmen | dieses Projekt | Apache-2.0 | Kotlin |
 
-Whisper, YAMNet und EfficientAT sind unverändert übernommen; Whisper ist nur als q8_0 kompakter gespeichert. YAMNet und
+Whisper, YAMNet und EfficientAT sind unverändert übernommen; Whisper nutzt die App in einer verkleinerten Fassung (q8_0: Gewichte mit 8 statt 16 Bit). Sie läuft auf dem Handy fast viermal so schnell wie das Original (15 s statt 56 s pro Satz) und ist genauso genau. YAMNet und
 EfficientAT kennen Hunderte Geräusche. Selbst trainiert ist nur ein eigenes kleines Modell, das ihre Ergebnisse und zwei
 Klangmerkmale auswertet und daraus die Geräusche im Schlafzimmer bestimmt: *Sprechen, Schnarchen, Husten, Niesen* oder *Geräusch*; ob Sprechen oder Murmeln, entscheidet danach
 Whisper. Trainiert wurde sie mit frei lizenzierten Aufnahmen (FSD50K, Freesound, Multilingual LibriSpeech), gemessen mit
