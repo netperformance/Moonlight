@@ -110,16 +110,16 @@ abstract class ScreenshotBase(private val english: Boolean) {
     private val pad = PaddingValues(bottom = 96.dp)
     private val prefix get() = if (english) "en_" else ""
 
-    @Test fun heute() = shot("1_heute", bar = Tab.HEUTE) { Box(Modifier.padding(pad)) { TodayScreen(sessions.first(), {}, {}, {}) } }
+    @Test fun heute() = shot("1_heute", bar = Tab.HEUTE) { Box(Modifier.padding(pad)) { TodayScreen(Night(listOf(sessions.first())), {}, {}, {}) } }
 
     @Test fun aufnahme() = shot("2_aufnahme", dim = true) {
         RecordingScreen(LiveStatus(recording = true, startedAt = sessions.first().startedAt, segments = 3), 3) {}
     }
 
-    @Test fun rueckblick() = shot("3_rueckblick", bar = Tab.RUECKBLICK) { ReviewScreen(sessions.first(), {}, {}, pad) }
+    @Test fun rueckblick() = shot("3_rueckblick", bar = Tab.RUECKBLICK) { ReviewScreen(Night(listOf(sessions.first())), {}, {}, pad) }
 
     @Test fun rueckblickGefiltert() = shot("3b_rueckblick_filter", bar = Tab.RUECKBLICK) {
-        ReviewScreen(sessions.first(), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlySaved = true))
+        ReviewScreen(Night(listOf(sessions.first())), {}, {}, pad, filter = ReviewFilter(categories = setOf(Category.SPRECHEN), onlySaved = true))
     }
 
     /** A short night right after "stop": nothing sorted yet, one clip still being analysed */
@@ -129,7 +129,7 @@ abstract class ScreenshotBase(private val english: Boolean) {
             endedAt = t + 40_000,
             segments = listOf(Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false), Segment(2, "seg_2.wav", t + 25_000, 9_000, analyzed = false))
         )
-        ReviewScreen(waiting, {}, {}, pad)
+        ReviewScreen(Night(listOf(waiting)), {}, {}, pad)
     }
 
     @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)

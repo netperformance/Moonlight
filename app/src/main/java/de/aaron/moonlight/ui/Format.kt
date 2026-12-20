@@ -10,6 +10,7 @@ import de.aaron.moonlight.audio.AnalysisPhase
 import de.aaron.moonlight.audio.LiveStatus
 import de.aaron.moonlight.data.Category
 import de.aaron.moonlight.data.Event
+import de.aaron.moonlight.data.Night
 import de.aaron.moonlight.data.Segment
 import de.aaron.moonlight.data.Session
 import java.text.DateFormat
@@ -39,21 +40,18 @@ fun Resources.hoursMin(ms: Long): String {
 }
 
 /** Calendar day a night belongs to (a start before noon counts to the previous day). */
-fun nightDay(startMs: Long): Calendar = Calendar.getInstance().apply {
-    timeInMillis = startMs
-    if (get(Calendar.HOUR_OF_DAY) < 12) add(Calendar.DAY_OF_MONTH, -1)
-    set(Calendar.HOUR_OF_DAY, 12)
-    set(Calendar.MINUTE, 0)
-    set(Calendar.SECOND, 0)
-    set(Calendar.MILLISECOND, 0)
-}
+fun nightDay(startMs: Long): Calendar = Night.dayOf(startMs)
 
 /**
  * "17. auf 18. Dezember" / "December 17–18". The word order is in strings.xml; the arguments are
  * 1 = first day, 2 = second day, 3 = first date, 4 = second date, 5 = month of the second date.
  */
-fun Resources.nightTitle(s: Session): String {
-    val d = nightDay(s.startedAt)
+fun Resources.nightTitle(s: Session): String = nightTitle(s.startedAt)
+
+fun Resources.nightTitle(n: Night): String = nightTitle(n.startedAt)
+
+fun Resources.nightTitle(startedAt: Long): String {
+    val d = nightDay(startedAt)
     val next = (d.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 1) }
     val sameMonth = d.get(Calendar.MONTH) == next.get(Calendar.MONTH)
     return getString(
@@ -68,22 +66,28 @@ fun Resources.nightTitle(s: Session): String {
 
 fun nightDuration(s: Session) = (s.endedAt ?: System.currentTimeMillis()) - s.startedAt
 
-/** Clips of a night whose sounds are not sorted yet: their events are still to come. */
-fun unsortedClips(s: Session): List<Segment> = s.segments.filter { !it.analyzed }
-
-/**
- * True while a night cannot be called quiet yet: nothing found so far, but clips are still waiting
- * for the analysis. Then the app must say "wird ausgewertet", never "ruhige Nacht".
+/*
+ * While clips are still waiting for the analysis and nothing was found yet, a night must say
+ * "wird ausgewertet", never "ruhige Nacht".
  */
-fun stillAnalysing(s: Session, events: Int): Boolean = events == 0 && unsortedClips(s).isNotEmpty()
 
-/** Headline of a night: "2 Ereignisse · 7 Std 12 Min", or "Wird ausgewertet …" while nothing is sorted yet */
-fun Resources.nightHeadline(s: Session, events: Int): String =
-    if (stillAnalysing(s, events)) getString(R.string.review_analysing_title) else eventsAndDuration(events, nightDuration(s))
+/** Nothing found so far, but clips of this night are still waiting for the analysis */
+fun stillAnalysing(n: Night, events: Int): Boolean = events == 0 && n.unsortedClips().isNotEmpty()
+
+/** "2 Ereignisse · 7 Std 12 Min", or "Wird ausgewertet …" while nothing is sorted yet */
+fun Resources.nightHeadline(n: Night, events: Int): String =
+    if (stillAnalysing(n, events)) getString(R.string.review_analysing_title) else eventsAndDuration(events, n.recordedMs)
 
 /** Plain-words summary, or "Deine Aufnahmen werden gerade ausgewertet …" while nothing is sorted yet */
-fun Resources.nightSummary(s: Session, events: List<Event>): String =
-    if (stillAnalysing(s, events.size)) getString(R.string.review_analysing_text) else plainSummary(events)
+fun Resources.nightSummary(n: Night, events: List<Event>): String =
+    if (stillAnalysing(n, events.size)) getString(R.string.review_analysing_text) else plainSummary(events)
+
+/** "3 Aufnahmen: 23:04–02:13, 03:40–06:55, 07:01–07:30"; null for a night with a single recording */
+fun Resources.recordingsLine(n: Night): String? {
+    if (n.sessions.size < 2) return null
+    val spans = n.sessions.joinToString(", ") { s -> clock(s.startedAt) + "–" + (s.endedAt?.let { clock(it) } ?: "…") }
+    return getQuantityString(R.plurals.night_recordings, n.sessions.size, n.sessions.size, spans)
+}
 
 /** Durations under a minute are not shown: "0 Min" reads as if nothing had been recorded. */
 fun showsDuration(ms: Long) = ms >= 60_000

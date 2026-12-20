@@ -79,3 +79,11 @@ ausgewertet sind und nichts gefunden wurde. Vorher sagt die App, dass ausgewerte
 | `review_analysing_title` | Wird ausgewertet … | Analyzing … |
 | `review_analysing_text` | Deine Aufnahmen werden gerade ausgewertet und sind gleich da. | Your recordings are being analyzed right now and will be here shortly. |
 | `clip_analysing` | 02:14 Uhr · wird ausgewertet … | 2:14 AM · being analyzed … |
+
+## Neue Texte: mehrere Aufnahmen in einer Nacht (Version 0.0.8)
+
+Eine **Nacht** umfasst alle Aufnahmen, die am selben Schlaf-Tag (12 bis 12 Uhr) gestartet wurden.
+
+| Schlüssel | Deutsch | English |
+|---|---|---|
+| `night_recordings` | 3 Aufnahmen: 23:04–02:13, 03:40–06:55, … | 3 recordings: 11:04 PM–2:13 AM, … |

@@ -74,6 +74,8 @@ private fun App() {
     var savedFilter by remember { mutableStateOf(de.aaron.moonlight.ui.SAVED_DEFAULT) }
     var prefsVersion by remember { mutableIntStateOf(0) } // Neuzeichnen nach Einstellungen
     val finished = sessions.filter { it.endedAt != null }
+    // A night = all recordings started on the same sleep day (starting twice must not hide the first)
+    val nights = remember(sessions) { de.aaron.moonlight.data.Night.group(finished) }
 
     val perms = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
         if (res[Manifest.permission.RECORD_AUDIO] == true) {
@@ -175,18 +177,18 @@ private fun App() {
                 when (screen) {
                     "heute" -> Box(Modifier.padding(barPad)) {
                         TodayScreen(
-                            finished.firstOrNull(),
+                            nights.firstOrNull(),
                             onStart = ::start,
                             onSetup = { screen = "zuverlaessig" },
                             onReview = {
-                                nightId = finished.firstOrNull()?.id
+                                nightId = nights.firstOrNull()?.id
                                 screen = "rueckblick"
                             },
                             onMore = { screen = "einstellungen" }
                         )
                     }
                     "rueckblick" -> ReviewScreen(
-                        finished.firstOrNull { it.id == nightId } ?: finished.firstOrNull(),
+                        nights.firstOrNull { it.contains(nightId) } ?: nights.firstOrNull(),
                         onCalendar = { screen = "kalender" },
                         onMore = { screen = "einstellungen" },
                         contentPadding = barPad,

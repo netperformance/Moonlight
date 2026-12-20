@@ -135,6 +135,10 @@
     <string name="review_analysing_title">Wird ausgewertet …</string>
     <string name="review_analysing_text">Deine Aufnahmen werden gerade ausgewertet und sind gleich da.</string>
     <string name="clip_analysing">%1$s · wird ausgewertet …</string>
+    <plurals name="night_recordings">
+        <item quantity="one">%1$d Aufnahme: %2$s</item>
+        <item quantity="other">%1$d Aufnahmen: %2$s</item>
+    </plurals>
     <string name="event_pending">Sprache wird noch ausgewertet …</string>
     <string name="event_provisional">Vorläufiger Text – der genaue folgt gleich …</string>
     <plurals name="filter_all">

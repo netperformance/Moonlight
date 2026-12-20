@@ -6,10 +6,16 @@ package de.aaron.moonlight
 
 import androidx.test.core.app.ApplicationProvider
 import de.aaron.moonlight.audio.NightLifecycle
+import de.aaron.moonlight.data.Category
+import de.aaron.moonlight.data.Event
+import de.aaron.moonlight.data.Night
+import de.aaron.moonlight.data.Segment
+import de.aaron.moonlight.data.Session
 import de.aaron.moonlight.ui.eventsAndDuration
 import de.aaron.moonlight.ui.lastNightLabel
 import de.aaron.moonlight.ui.nightHeadline
 import de.aaron.moonlight.ui.nightSummary
+import de.aaron.moonlight.ui.recordingsLine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -64,18 +70,55 @@ class NightTest {
     /** Regression (0.0.6): "Es war eine ruhige Nacht" was shown while clips were still being analysed. */
     @Test fun nightIsNotCalledQuietWhileClipsAreStillAnalysed() {
         val t = 1_797_700_000_000L
-        val waiting = de.aaron.moonlight.data.Session(
+        val waiting = Session(
             id = "n",
             startedAt = t,
             endedAt = t + 40_000,
             sensitivityDb = 10f,
-            segments = listOf(de.aaron.moonlight.data.Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false))
+            segments = listOf(Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false))
         )
-        assertEquals("Wird ausgewertet …", res.nightHeadline(waiting, 0))
-        assertEquals("Deine Aufnahmen werden gerade ausgewertet und sind gleich da.", res.nightSummary(waiting, emptyList()))
+        assertEquals("Wird ausgewertet …", res.nightHeadline(Night(listOf(waiting)), 0))
+        assertEquals("Deine Aufnahmen werden gerade ausgewertet und sind gleich da.", res.nightSummary(Night(listOf(waiting)), emptyList()))
         // analysed and really nothing found: now it is a quiet night
         val done = waiting.copy(segments = waiting.segments.map { it.copy(analyzed = true) })
-        assertEquals("0 Ereignisse", res.nightHeadline(done, 0))
-        assertEquals("Es war eine ruhige Nacht.", res.nightSummary(done, emptyList()))
+        assertEquals("0 Ereignisse", res.nightHeadline(Night(listOf(done)), 0))
+        assertEquals("Es war eine ruhige Nacht.", res.nightSummary(Night(listOf(done)), emptyList()))
+    }
+
+    private fun at(day: Int, hour: Int, minute: Int): Long =
+        java.util.Calendar.getInstance().apply { set(2026, 11, day, hour, minute, 0) }.timeInMillis
+
+    /** One recording (start → stop) with one talking event and optionally a clip still waiting */
+    private fun recording(start: Long, minutes: Int, waiting: Boolean = false) = Session(
+        id = start.toString(),
+        startedAt = start,
+        endedAt = start + minutes * 60_000L,
+        sensitivityDb = 10f,
+        segments = listOf(Segment(1, "seg_1.wav", start + 10_000, 9_000, analyzed = true, events = listOf(Event(1_000, 3_000, Category.SPRECHEN, .9f)))) +
+            if (waiting) listOf(Segment(2, "seg_2.wav", start + 60_000, 9_000, analyzed = false)) else emptyList()
+    )
+
+    /** Regression (0.0.7): starting five times in one night showed only the last recording. */
+    @Test fun fiveRecordingsInOneNightAreOneNightWithAllEvents() {
+        val five = (0 until 5).map { i -> recording(at(19, 23, 0) + i * 20 * 60_000L, minutes = 10, waiting = i < 4) }
+        val nights = Night.group(five.shuffled())
+        assertEquals(1, nights.size)
+        val night = nights.single()
+        assertEquals(5, night.events().size) // every recording's event is visible
+        assertEquals(4, night.unsortedClips().size) // earlier recordings still being analysed show up too
+        assertEquals(50 * 60_000L, night.recordedMs) // recorded time, gaps between recordings excluded
+        assertEquals(five.first().id, night.id)
+        assertTrue(five.all { night.contains(it.id) })
+        assertEquals(night.events().sortedBy { it.timeMs }, night.events())
+        assertEquals("5 Aufnahmen: 23:00–23:10, 23:20–23:30, 23:40–23:50, 00:00–00:10, 00:20–00:30", res.recordingsLine(night))
+    }
+
+    @Test fun nightsAreSplitAtNoon() {
+        val evening = recording(at(19, 22, 0), 60)
+        val earlyMorning = recording(at(20, 5, 0), 60) // same night as the evening before
+        val nextEvening = recording(at(20, 21, 0), 60) // after noon: the next night
+        val nights = Night.group(listOf(evening, earlyMorning, nextEvening))
+        assertEquals(listOf(listOf(nextEvening), listOf(evening, earlyMorning)), nights.map { it.sessions })
+        assertEquals(null, res.recordingsLine(nights.first()))
     }
 }

@@ -2,6 +2,14 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
+## [0.0.8] – unreleased
+### Fixed
+- Several recordings in one night (start → stop → start …) showed only the newest one; earlier
+  recordings disappeared from the review once their analysis finished. No data was lost – each
+  recording is its own folder – but the review, Today tile and calendar now show a **night** as all
+  recordings started on the same sleep day (noon to noon): events merged chronologically, duration =
+  recorded time, and a line "3 Aufnahmen: 23:04–02:13, …". Saved moments are grouped per night.
+
 ## [0.0.7] – 2026-12-20
 ### Fixed
 - Sorting a new clip waited behind a running Whisper transcription (up to a minute on the efficiency

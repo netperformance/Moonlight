@@ -32,10 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.aaron.moonlight.R
 import de.aaron.moonlight.data.Category
+import de.aaron.moonlight.data.Night
 import de.aaron.moonlight.data.Session
 import java.util.Calendar
 
-private fun dayKey(c: Calendar) = c.get(Calendar.YEAR) * 10000 + c.get(Calendar.MONTH) * 100 + c.get(Calendar.DAY_OF_MONTH)
+private fun dayKey(c: Calendar) = c.get(Calendar.YEAR) * 10000 + c.get(Calendar.MONTH) * 100 + c.get(Calendar.DAY_OF_MONTH) // same key as Night.dayKey
 
 @Composable
 fun CalendarScreen(sessions: List<Session>, selectedId: String?, onOpen: (String) -> Unit, onMore: () -> Unit, contentPadding: PaddingValues) {
@@ -105,9 +106,9 @@ fun CalendarScreen(sessions: List<Session>, selectedId: String?, onOpen: (String
                 }
             }
         }
-        val night = selDay?.let { byDay[it]?.firstOrNull() }
+        val night = selDay?.let { k -> byDay[k]?.let { Night(it.sortedBy { s -> s.startedAt }) } }
         if (night != null) {
-            val ev = shownEvents(night)
+            val ev = night.events().map { it.segment to it.event }
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color.White).padding(18.dp)) {
                 Text(res.nightTitle(night), color = Dusk.NightButton, style = MaterialTheme.typography.titleSmall)
                 Text(res.nightHeadline(night, ev.size), color = Dusk.ButtonText, style = MaterialTheme.typography.headlineSmall)

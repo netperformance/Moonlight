@@ -141,6 +141,10 @@
     <string name="review_analysing_title">Analyzing …</string>
     <string name="review_analysing_text">Your recordings are being analyzed right now and will be here shortly.</string>
     <string name="clip_analysing">%1$s · being analyzed …</string>
+    <plurals name="night_recordings">
+        <item quantity="one">%1$d recording: %2$s</item>
+        <item quantity="other">%1$d recordings: %2$s</item>
+    </plurals>
     <string name="event_pending">Speech is still being analyzed …</string>
     <string name="event_provisional">Preliminary text – the exact one follows shortly …</string>
     <plurals name="filter_all">

@@ -30,10 +30,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import de.aaron.moonlight.R
 import de.aaron.moonlight.data.DeviceChecks
-import de.aaron.moonlight.data.Session
+import de.aaron.moonlight.data.Night
 
 @Composable
-fun TodayScreen(last: Session?, onStart: () -> Unit, onReview: () -> Unit, onMore: () -> Unit, onSetup: () -> Unit = {}) {
+fun TodayScreen(last: Night?, onStart: () -> Unit, onReview: () -> Unit, onMore: () -> Unit, onSetup: () -> Unit = {}) {
     val res = LocalContext.current.resources
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
@@ -72,11 +72,11 @@ fun TodayScreen(last: Session?, onStart: () -> Unit, onReview: () -> Unit, onMor
             }
         }
         if (last != null) {
-            val ev = shownEvents(last)
+            val ev = last.events()
             DuskCard(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).clickable(onClick = onReview)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(res.lastNightLabel(nightDuration(last)), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+                        Text(res.lastNightLabel(last.recordedMs), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
                         Text(
                             if (stillAnalysing(last, ev.size)) {
                                 stringResource(R.string.review_analysing_title)

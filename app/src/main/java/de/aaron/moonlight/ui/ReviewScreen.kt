@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.aaron.moonlight.R
 import de.aaron.moonlight.data.Event
+import de.aaron.moonlight.data.Night
 import de.aaron.moonlight.data.Segment
 import de.aaron.moonlight.data.Session
 import de.aaron.moonlight.data.SessionStore
@@ -41,7 +42,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun ReviewScreen(
-    session: Session?,
+    night: Night?,
     onCalendar: () -> Unit,
     onMore: () -> Unit,
     contentPadding: PaddingValues,
@@ -71,35 +72,35 @@ fun ReviewScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item { ScreenHeader(stringResource(R.string.review_kicker), stringResource(R.string.review_title), onMore) }
-            if (session == null) {
+            if (night == null) {
                 item { EmptyState(stringResource(R.string.review_empty_title), stringResource(R.string.review_empty_text)) }
                 return@LazyColumn
             }
-            val ev = shownEvents(session)
-            val listed = filter.apply(ev)
+            val all = night.events()
+            val ev = all.map { it.segment to it.event }
+            val listed = filter.applyTo(all, { it.segment }, { it.event })
             item {
                 DuskCard(Modifier.fillMaxWidth(), light = true) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(res.nightTitle(session), style = MaterialTheme.typography.titleSmall, color = Dusk.TextSoft, modifier = Modifier.weight(1f))
+                        Text(res.nightTitle(night), style = MaterialTheme.typography.titleSmall, color = Dusk.TextSoft, modifier = Modifier.weight(1f))
                         WhitePill(stringResource(R.string.review_other_night), Icons.Filled.CalendarMonth, onClick = onCalendar)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(res.nightHeadline(session, ev.size), style = MaterialTheme.typography.headlineSmall)
+                    Text(res.nightHeadline(night, ev.size), style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(4.dp))
-                    Text(res.nightSummary(session, ev.map { it.second }), style = MaterialTheme.typography.bodyLarge, color = Dusk.TextSoft)
-                    val pending = session.pendingWork
+                    Text(res.nightSummary(night, ev.map { it.second }), style = MaterialTheme.typography.bodyLarge, color = Dusk.TextSoft)
+                    res.recordingsLine(night)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft, modifier = Modifier.padding(top = 4.dp)) }
+                    val pending = night.pendingWork
                     // the count adds nothing while the whole night is still "wird ausgewertet"
-                    if (pending > 0 && !stillAnalysing(session, ev.size)) Text(res.getQuantityString(R.plurals.review_pending, pending, pending), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+                    if (pending > 0 && !stillAnalysing(night, ev.size)) Text(res.getQuantityString(R.plurals.review_pending, pending, pending), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
                 }
             }
-            if (session.interrupted) {
-                item {
-                    DuskCard(Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.review_interrupted, clock(session.startedAt), clock(session.endedAt ?: session.startedAt)), style = MaterialTheme.typography.bodyMedium)
-                    }
+            items(night.interrupted, key = { "interrupted_${it.id}" }) { s ->
+                DuskCard(Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.review_interrupted, clock(s.startedAt), clock(s.endedAt ?: s.startedAt)), style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            val unsorted = unsortedClips(session)
+            val unsorted = night.unsortedClips()
             if (ev.isEmpty() && unsorted.isEmpty()) {
                 item { EmptyState(stringResource(R.string.review_quiet_title), stringResource(R.string.review_quiet_text)) }
             } else if (ev.isNotEmpty()) {
@@ -114,13 +115,14 @@ fun ReviewScreen(
                     }
                 }
             }
-            items(listed, key = { "${it.first.index}_${it.second.startOffsetMs}" }) { (seg, e) ->
-                val key = "${session.id}/${seg.index}/${e.startOffsetMs}"
+            items(listed, key = { it.key }) { item ->
+                val (session, seg, e) = item
+                val key = item.key
                 EventCard(
                     session.id,
                     seg,
                     e,
-                    timeMs = seg.startMs + e.startOffsetMs,
+                    timeMs = item.timeMs,
                     player = player,
                     playKey = key,
                     onFavorite = { SessionStore.updateEvent(session.id, seg.index, e.startOffsetMs) { it.copy(favorite = !it.favorite) } },
@@ -133,12 +135,12 @@ fun ReviewScreen(
             }
             // Clips that are still being sorted: one calm placeholder each, replaced by the
             // real events as soon as the analysis has finished (the list reloads on every change)
-            if (session != null) {
-                items(unsortedClips(session), key = { "pending_${it.index}" }) { seg -> PendingClipCard(seg.startMs) }
+            if (night != null) {
+                items(night.unsortedClips(), key = { (s, seg) -> "pending_${s.id}_${seg.index}" }) { (_, seg) -> PendingClipCard(seg.startMs) }
             }
         }
-        if (showFilter && session != null) {
-            FilterSheet(shownEvents(session), filter, onFilter) { showFilter = false }
+        if (showFilter && night != null) {
+            FilterSheet(night.events().map { it.segment to it.event }, filter, onFilter) { showFilter = false }
         }
         undo?.let { (s, seg, e) ->
             Row(

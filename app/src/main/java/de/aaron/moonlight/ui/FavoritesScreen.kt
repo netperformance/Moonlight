@@ -112,9 +112,10 @@ fun FavoritesScreen(
             }
             var lastNight: String? = null
             listed.forEach { (s, seg, e) ->
-                if (byDate && s.id != lastNight) {
-                    lastNight = s.id
-                    item(key = "h_${s.id}") {
+                val nightKey = de.aaron.moonlight.data.Night.dayKey(s.startedAt).toString()
+                if (byDate && nightKey != lastNight) {
+                    lastNight = nightKey
+                    item(key = "h_$nightKey") {
                         Text(res.nightTitle(s), style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp), modifier = Modifier.padding(top = 6.dp))
                     }
                 }
