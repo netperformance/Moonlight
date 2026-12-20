@@ -52,7 +52,7 @@ class LiveCountTest {
     }
 
     @Test fun friendlyGermanTexts() {
-        assertEquals("Noch keine Ereignisse", liveCountText(res, 0))
+        assertEquals(null, liveCountText(res, 0)) // no "Noch keine Ereignisse" (Aaron, 0.0.7)
         assertEquals("Bisher: 1 Ereignis", liveCountText(res, 1))
         assertEquals("Bisher: 7 Ereignisse", liveCountText(res, 7))
     }
@@ -60,7 +60,7 @@ class LiveCountTest {
     @Config(qualifiers = "en-rUS")
     @Test
     fun friendlyEnglishTexts() {
-        assertEquals("No events yet", liveCountText(res, 0))
+        assertEquals(null, liveCountText(res, 0))
         assertEquals("So far: 1 event", liveCountText(res, 1))
         assertEquals("So far: 7 events", liveCountText(res, 7))
         assertEquals("December 17–18", res.nightTitle(night(2026, 11, 17)))
@@ -76,5 +76,11 @@ class LiveCountTest {
     private fun night(y: Int, m: Int, d: Int): Session {
         val t = java.util.Calendar.getInstance().apply { set(y, m, d, 23, 0, 0) }.timeInMillis
         return Session(id = "n", startedAt = t, endedAt = t + 8 * 3_600_000L, sensitivityDb = 10f, segments = emptyList())
+    }
+
+    @Test fun liveActivityOnlyAboutThisRecording() {
+        assertEquals("Ich höre gerade etwas …", de.aaron.moonlight.ui.liveActivityText(res, hearing = true, sorting = true))
+        assertEquals("Wird ausgewertet …", de.aaron.moonlight.ui.liveActivityText(res, hearing = false, sorting = true))
+        assertEquals(null, de.aaron.moonlight.ui.liveActivityText(res, hearing = false, sorting = false))
     }
 }

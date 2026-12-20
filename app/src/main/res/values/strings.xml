@@ -82,12 +82,11 @@
     <string name="rec_finishing">Analyzing …</string>
     <string name="rec_title">Sleep well</string>
     <string name="rec_text">Just put your phone next to you. The screen will dim shortly so it won’t disturb you.</string>
-    <string name="rec_none_yet">No events yet</string>
     <plurals name="rec_so_far">
         <item quantity="one">So far: 1 event</item>
         <item quantity="other">So far: %d events</item>
     </plurals>
-    <string name="rec_analysing">Analyzing new recordings …</string>
+    <string name="rec_hearing">I’m hearing something …</string>
     <string name="slide_stop">Stop recording</string>
     <string name="rec_stop_hint">Slide back to the left to stop.</string>
     <string name="analysis_progress">Analyzing %1$d of %2$d</string>

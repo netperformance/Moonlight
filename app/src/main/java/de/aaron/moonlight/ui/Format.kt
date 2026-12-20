@@ -144,6 +144,18 @@ fun analysisText(res: Resources, st: LiveStatus): String? {
     return res.getString(R.string.analysis_progress_phase, n, st.analysisTotal, phase)
 }
 
-/** "Noch keine Ereignisse" / "Bisher: 1 Ereignis" / "Bisher: 5 Ereignisse" */
-fun liveCountText(res: Resources, n: Int): String =
-    if (n == 0) res.getString(R.string.rec_none_yet) else res.getQuantityString(R.plurals.rec_so_far, n, n)
+/** "Bisher: 1 Ereignis" / "Bisher: 5 Ereignisse"; nothing before the first event */
+fun liveCountText(res: Resources, n: Int): String? =
+    if (n == 0) null else res.getQuantityString(R.plurals.rec_so_far, n, n)
+
+/**
+ * What is happening right now during a recording – only about *this* recording:
+ * "Ich höre gerade etwas …" while a sound is being recorded (the clip ends after 3 s of quiet),
+ * then "Wird ausgewertet …" until its events are sorted and counted. Null when nothing happens.
+ * (Older work still in the queue, e.g. texts of an earlier recording, is not mentioned here.)
+ */
+fun liveActivityText(res: Resources, hearing: Boolean, sorting: Boolean): String? = when {
+    hearing -> res.getString(R.string.rec_hearing)
+    sorting -> res.getString(R.string.review_analysing_title)
+    else -> null
+}

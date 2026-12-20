@@ -150,8 +150,11 @@ private fun App() {
         if (live) {
             // live: the analysis updates RecorderState.events after every classified/transcribed clip;
             // the session file is the fallback (e.g. after the activity was recreated)
-            val n = maxOf(st.events, sessions.firstOrNull { it.id == st.sessionId }?.let { shownEvents(it).size } ?: 0)
-            Box(Modifier.fillMaxSize().safeDrawingPadding()) { RecordingScreen(st, n) { RecorderService.stop(ctx) } }
+            val current = sessions.firstOrNull { it.id == st.sessionId }
+            val n = maxOf(st.events, current?.let { shownEvents(it).size } ?: 0)
+            // only clips of *this* recording count as "wird ausgewertet" (not older work in the queue)
+            val sorting = current?.segments?.any { !it.analyzed } == true
+            Box(Modifier.fillMaxSize().safeDrawingPadding()) { RecordingScreen(st, n, sorting) { RecorderService.stop(ctx) } }
             return@DuskBackground
         }
         key(prefsVersion) {

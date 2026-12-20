@@ -28,7 +28,7 @@ import de.aaron.moonlight.audio.LiveStatus
 import kotlinx.coroutines.delay
 
 @Composable
-fun RecordingScreen(st: LiveStatus, eventsSoFar: Int, onStop: () -> Unit) {
+fun RecordingScreen(st: LiveStatus, eventsSoFar: Int, sortingClips: Boolean = false, onStop: () -> Unit) {
     val activity = LocalContext.current as? Activity
     val res = LocalContext.current.resources
     var lastTouch by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -84,9 +84,11 @@ fun RecordingScreen(st: LiveStatus, eventsSoFar: Int, onStop: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(10.dp))
-        Text(liveCountText(res, eventsSoFar), style = MaterialTheme.typography.titleSmall, color = Dusk.Text)
-        if (st.recording && st.analysisTotal > st.analysisDone) {
-            Text(stringResource(R.string.rec_analysing), style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+        liveCountText(res, eventsSoFar)?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = Dusk.Text) }
+        if (st.recording) {
+            liveActivityText(res, hearing = st.inSegment, sorting = sortingClips)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)
+            }
         }
         analysisText(res, st)?.takeIf { st.finishing }?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = Dusk.TextSoft)

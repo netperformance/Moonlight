@@ -87,3 +87,11 @@ Eine **Nacht** umfasst alle Aufnahmen, die am selben Schlaf-Tag (12 bis 12 Uhr) 
 | Schlüssel | Deutsch | English |
 |---|---|---|
 | `night_recordings` | 3 Aufnahmen: 23:04–02:13, 03:40–06:55, … | 3 recordings: 11:04 PM–2:13 AM, … |
+
+## Aufnahme-Bildschirm (Version 0.0.8)
+
+| Schlüssel | Alt | Neu (Deutsch) | English |
+|---|---|---|---|
+| `rec_none_yet` | Noch keine Ereignisse | *(entfällt – vor dem ersten Ereignis steht nichts)* | – |
+| `rec_analysing` | Neue Aufnahmen werden ausgewertet … | *(entfällt)* → `review_analysing_title` „Wird ausgewertet …“, nur für die laufende Aufnahme | Analyzing … |
+| `rec_hearing` | – | Ich höre gerade etwas … | I’m hearing something … |

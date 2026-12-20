@@ -76,12 +76,11 @@
     <string name="rec_finishing">Ich werte gerade aus …</string>
     <string name="rec_title">Schlaf gut</string>
     <string name="rec_text">Leg das Handy einfach neben dich. Der Bildschirm wird gleich dunkel, damit er dich nicht stört.</string>
-    <string name="rec_none_yet">Noch keine Ereignisse</string>
     <plurals name="rec_so_far">
         <item quantity="one">Bisher: 1 Ereignis</item>
         <item quantity="other">Bisher: %d Ereignisse</item>
     </plurals>
-    <string name="rec_analysing">Neue Aufnahmen werden ausgewertet …</string>
+    <string name="rec_hearing">Ich höre gerade etwas …</string>
     <string name="slide_stop">Aufnahme beenden</string>
     <string name="rec_stop_hint">Zum Beenden nach links zurückschieben.</string>
     <string name="analysis_progress">Auswertung %1$d von %2$d</string>

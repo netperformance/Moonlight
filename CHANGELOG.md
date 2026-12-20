@@ -4,6 +4,11 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 
 ## [0.0.8] – unreleased
 ### Fixed
+- Recording screen: no more "Noch keine Ereignisse". Before the first event the counter is hidden;
+  while a sound is being recorded it says "Ich höre gerade etwas …" (a clip only ends after 3 s of
+  quiet, so the counter cannot move while you are still talking), then "Wird ausgewertet …" until the
+  clip is sorted and counted. "Neue Aufnahmen werden ausgewertet …" was also shown for leftover work
+  of earlier recordings – it now only refers to the current recording.
 - After a clip had played to the end, its button kept showing "pause" instead of "play". Playback
   only ended at the exact event end (+0.5 s padding); when the file ended earlier the player stopped
   silently and the button never switched back. Now the end of the file or a stopped player also ends

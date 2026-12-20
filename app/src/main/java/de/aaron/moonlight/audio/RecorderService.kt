@@ -265,7 +265,7 @@ class RecorderService : Service() {
             .setCategory(Notification.CATEGORY_SERVICE)
         if (running || st.recording) {
             b.setContentTitle(getString(R.string.notif_recording))
-                .setContentText(liveCountText(resources, st.events))
+                .setContentText(liveCountText(resources, st.events)) // nothing before the first event
                 .setUsesChronometer(true).setWhen(startedAt).setShowWhen(true)
                 .addAction(Notification.Action.Builder(null, getString(R.string.notif_stop), stop).build())
         } else {
