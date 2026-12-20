@@ -30,6 +30,14 @@ the device unless you share them yourself.
 
 Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
 
+### Download
+<p>
+  <a href="https://github.com/netperformance/Moonlight/releases/download/v0.0.9/Moonlight-0.0.9.apk"><img alt="Download Moonlight 0.0.9 (APK)" src="https://img.shields.io/badge/Download-Moonlight%200.0.9%20APK-7a4f8e?style=for-the-badge"></a>
+</p>
+
+**[Moonlight-0.0.9.apk](https://github.com/netperformance/Moonlight/releases/download/v0.0.9/Moonlight-0.0.9.apk)** (≈ 1.4 GB, all models included) · newer versions: [Releases](https://github.com/netperformance/Moonlight/releases).
+Open the file on your Android phone and allow installing from this source when asked – see [Installation](#installation).
+
 <p align="center">
   <img src="docs/screens/en/1_heute.png" width="230" alt="Today screen">
   <img src="docs/screens/en/3_rueckblick.png" width="230" alt="Review of the night">
