@@ -44,10 +44,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Default of the "Gemerkt" filter: newest moments first */
-val SAVED_DEFAULT = ReviewFilter(sort = ReviewSort.NEWEST)
+/** Default of the "Gemerkt" filter: newest moments first, like the review */
+val SAVED_DEFAULT = ReviewFilter()
 
-private val SAVED_SORTS = listOf(
+/** Sort orders offered in the review and in "Gemerkt" (first = default) */
+val SORTS = listOf(
     ReviewSort.NEWEST to R.string.sort_newest,
     ReviewSort.TIME to R.string.sort_oldest,
     ReviewSort.LENGTH to R.string.sort_length,
@@ -133,7 +134,7 @@ fun FavoritesScreen(
             }
         }
         if (showFilter) {
-            FilterSheet(all.map { it.second to it.third }, filter, onFilter, showSavedToggle = false, sorts = SAVED_SORTS) { showFilter = false }
+            FilterSheet(all.map { it.second to it.third }, filter, onFilter, showSavedToggle = false, sorts = SORTS) { showFilter = false }
         }
         message?.let {
             Text(

@@ -134,7 +134,7 @@ fun FilterSheet(
     filter: ReviewFilter,
     onChange: (ReviewFilter) -> Unit,
     showSavedToggle: Boolean = true,
-    sorts: List<Pair<ReviewSort, Int>> = listOf(ReviewSort.TIME to R.string.sort_time, ReviewSort.LENGTH to R.string.sort_length, ReviewSort.LOUDNESS to R.string.sort_loudness),
+    sorts: List<Pair<ReviewSort, Int>> = SORTS,
     onDismiss: () -> Unit
 ) {
     val res = LocalContext.current.resources

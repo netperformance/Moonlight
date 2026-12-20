@@ -18,7 +18,8 @@ enum class ReviewSort { TIME, NEWEST, LENGTH, LOUDNESS }
 data class ReviewFilter(
     val categories: Set<Category> = emptySet(),
     val onlySaved: Boolean = false,
-    val sort: ReviewSort = ReviewSort.TIME
+    // Newest first, everywhere: what just happened is what you want to see (Aaron, 0.0.8)
+    val sort: ReviewSort = ReviewSort.NEWEST
 ) {
     /** Number of active filter criteria (for the badge on the Filter button; sorting excluded) */
     val activeCount: Int get() = (if (categories.isEmpty()) 0 else 1) + (if (onlySaved) 1 else 0)

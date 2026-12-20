@@ -2,6 +2,12 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
+## [0.0.9] – unreleased
+### Changed
+- Review: newest events on top (was oldest first), across all recordings of a night; clips still
+  being analysed appear at the very top. "Gemerkt" uses the same order and the same sort options
+  (Neueste zuerst / Älteste zuerst / Länge / Lautstärke).
+
 ## [0.0.8] – 2026-12-20
 ### Fixed
 - Recording screen: no more "Noch keine Ereignisse". Before the first event the counter is hidden;

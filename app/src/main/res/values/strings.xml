@@ -160,7 +160,6 @@
     <string name="filter_what">What to show?</string>
     <string name="filter_only_saved">Saved only</string>
     <string name="filter_sort">Sort by</string>
-    <string name="sort_time">Time</string>
     <string name="sort_length">Length</string>
     <string name="sort_newest">Newest first</string>
     <string name="sort_oldest">Oldest first</string>

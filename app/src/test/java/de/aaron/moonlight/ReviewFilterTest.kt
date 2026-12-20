@@ -23,14 +23,16 @@ class ReviewFilterTest {
         ev(4, Category.SPRECHEN, 3000, -40f)
     )
 
-    @Test fun defaultShowsAllByTime() {
-        assertEquals(listOf(1, 2, 3, 4), ReviewFilter().apply(all).map { it.first.index })
+    /** Newest on top by default (Aaron: oldest on top "ist doch unlogisch") */
+    @Test fun defaultShowsAllNewestFirst() {
+        assertEquals(listOf(4, 3, 2, 1), ReviewFilter().apply(all).map { it.first.index })
+        assertEquals(listOf(1, 2, 3, 4), ReviewFilter(sort = ReviewSort.TIME).apply(all).map { it.first.index })
         assertEquals(0, ReviewFilter().activeCount)
     }
 
     @Test fun categoriesAreMultiSelect() {
         val f = ReviewFilter(categories = setOf(Category.SPRECHEN, Category.HUSTEN))
-        assertEquals(listOf(1, 3, 4), f.apply(all).map { it.first.index })
+        assertEquals(listOf(4, 3, 1), f.apply(all).map { it.first.index })
         assertEquals(1, f.activeCount)
     }
 

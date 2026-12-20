@@ -115,6 +115,9 @@ fun ReviewScreen(
                     }
                 }
             }
+            // Clips that are still being sorted: one calm placeholder each, replaced by the real
+            // events as soon as the analysis has finished. Newest first: on top, above the events.
+            if (filter.sort == ReviewSort.NEWEST) pendingClips(night)
             items(listed, key = { it.key }) { item ->
                 val (session, seg, e) = item
                 val key = item.key
@@ -133,11 +136,8 @@ fun ReviewScreen(
                     }
                 )
             }
-            // Clips that are still being sorted: one calm placeholder each, replaced by the
-            // real events as soon as the analysis has finished (the list reloads on every change)
-            if (night != null) {
-                items(night.unsortedClips(), key = { (s, seg) -> "pending_${s.id}_${seg.index}" }) { (_, seg) -> PendingClipCard(seg.startMs) }
-            }
+            // Clips still being sorted are the newest: at the end when sorted oldest first
+            if (night != null && filter.sort != ReviewSort.NEWEST) pendingClips(night)
         }
         if (showFilter && night != null) {
             FilterSheet(night.events().map { it.segment to it.event }, filter, onFilter) { showFilter = false }
@@ -162,6 +162,9 @@ fun ReviewScreen(
         }
     }
 }
+
+private fun androidx.compose.foundation.lazy.LazyListScope.pendingClips(night: Night) =
+    items(night.unsortedClips().sortedByDescending { it.second.startMs }, key = { (s, seg) -> "pending_${s.id}_${seg.index}" }) { (_, seg) -> PendingClipCard(seg.startMs) }
 
 /** Placeholder for a clip that is still being analysed: "02:14 Uhr · wird ausgewertet …" */
 @Composable
