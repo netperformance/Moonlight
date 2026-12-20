@@ -64,8 +64,7 @@ Open the file on your Android phone and allow installing from this source when a
 - **Automatic detection** – sounds are cut out automatically (adaptive noise floor) and sorted into
   *talking, mumbling, snoring, coughing, sneezing* or *noise* while you sleep.
 - **Speech to text** – what you say in your sleep is transcribed with Whisper large-v3-turbo.
-- **Results within seconds of waking up** – everything is analysed during the night. After “stop”
-  only the very last clip is left: a preliminary text after about 5 s, the accurate one after about 15 s.
+- **Ready when you wake up** – the app analyses during the night; in the morning everything is done within seconds.
 - **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), the
   newest event on top, each with time, length, waveform and playback. Save it with the heart, delete
   it with the bin (with undo).

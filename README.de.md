@@ -65,8 +65,7 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
   Grundrauschen) und schon während du schläfst eingeordnet: *Sprechen, Murmeln, Schnarchen, Husten,
   Niesen* oder *Geräusch*.
 - **Sprache als Text** – was du im Schlaf sagst, schreibt Whisper large-v3-turbo auf.
-- **Ergebnisse Sekunden nach dem Aufwachen** – ausgewertet wird schon nachts. Nach „Aufnahme
-  beenden“ bleibt nur der letzte Ausschnitt: vorläufiger Text nach etwa 5 s, genauer nach etwa 15 s.
+- **Fertig, wenn du aufwachst** – die App wertet schon nachts aus; morgens ist alles nach wenigen Sekunden fertig.
 - **Rückblick am Morgen** – eine Zusammenfassung in einfachen Worten („3× gesprochen, 3× gemurmelt,
   kurz geschnarcht …“), das Neueste oben, jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum
   Anhören. Mit dem Herz merken, mit dem Mülleimer löschen (mit Rückgängig).
