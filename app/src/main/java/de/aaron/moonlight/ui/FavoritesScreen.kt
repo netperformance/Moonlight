@@ -44,6 +44,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** All saved moments that were not deleted, as (recording, clip, event) */
+fun savedMoments(sessions: List<Session>): List<Triple<Session, Segment, Event>> =
+    sessions.flatMap { s -> shownEvents(s).filter { it.second.favorite }.map { Triple(s, it.first, it.second) } }
+
 /** Default of the "Gemerkt" filter: newest moments first, like the review */
 val SAVED_DEFAULT = ReviewFilter()
 
@@ -67,6 +71,13 @@ fun FavoritesScreen(
     val player = rememberClipPlayer()
     val res = LocalContext.current.resources
     var message by remember { mutableStateOf<String?>(null) }
+    var undo by remember { mutableStateOf<Triple<Session, Segment, Event>?>(null) }
+    LaunchedEffect(undo) {
+        if (undo != null) {
+            delay(5000)
+            undo = null
+        }
+    }
     LaunchedEffect(message) {
         if (message != null) {
             delay(3500)
@@ -74,7 +85,7 @@ fun FavoritesScreen(
         }
     }
     // all saved moments (only enabled categories), as (night, segment, event)
-    val all = sessions.flatMap { s -> shownEvents(s).filter { it.second.favorite }.map { Triple(s, it.first, it.second) } }
+    val all = savedMoments(sessions)
     val listed = filter.applyTo(all, { it.second }, { it.third })
     // by date: grouped per night; by length/loudness: one flat list with the date in the meta line
     val byDate = filter.sort == ReviewSort.NEWEST || filter.sort == ReviewSort.TIME
@@ -126,7 +137,14 @@ fun FavoritesScreen(
                     EventCard(
                         s.id, seg, e, seg.startMs + e.startOffsetMs, player, "${s.id}/${seg.index}/${e.startOffsetMs}",
                         onFavorite = { SessionStore.updateEvent(s.id, seg.index, e.startOffsetMs) { it.copy(favorite = false) } },
-                        onDelete = null,
+                        // same heart + bin block as in the review; deleting hides it everywhere (with undo)
+                        onDelete = {
+                            val key = "${s.id}/${seg.index}/${e.startOffsetMs}"
+                            if (player.playingKey == key) player.stop()
+                            deleteEvent(s, seg, e)
+                            message = null
+                            undo = Triple(s, seg, e)
+                        },
                         metaOverride = stringResource(R.string.meta_dot, stringResource(e.category.pastTense), meta),
                         headerActions = { MomentActions(s.id, seg, e) { message = it } }
                     )
@@ -136,7 +154,8 @@ fun FavoritesScreen(
         if (showFilter) {
             FilterSheet(all.map { it.second to it.third }, filter, onFilter, showSavedToggle = false, sorts = SORTS) { showFilter = false }
         }
-        message?.let {
+        undo?.let { UndoDeleteBar(it, Modifier.align(Alignment.BottomCenter).padding(bottom = contentPadding.calculateBottomPadding() + 10.dp)) { undo = null } }
+        message?.takeIf { undo == null }?.let {
             Text(
                 it,
                 color = Dusk.ButtonText,

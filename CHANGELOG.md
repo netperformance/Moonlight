@@ -7,6 +7,8 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 - Review: newest events on top (was oldest first), across all recordings of a night; clips still
   being analysed appear at the very top. "Gemerkt" uses the same order and the same sort options
   (Neueste zuerst / Älteste zuerst / Länge / Lautstärke).
+- "Gemerkt": every moment has the same heart + bin block as in the review. The heart un-saves it
+  (it stays in the review), the bin deletes it everywhere – with "Rückgängig" like in the review.
 
 ## [0.0.8] – 2026-12-20
 ### Fixed

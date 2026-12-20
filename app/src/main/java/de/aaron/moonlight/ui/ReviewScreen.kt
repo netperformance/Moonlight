@@ -131,7 +131,7 @@ fun ReviewScreen(
                     onFavorite = { SessionStore.updateEvent(session.id, seg.index, e.startOffsetMs) { it.copy(favorite = !it.favorite) } },
                     onDelete = {
                         if (player.playingKey == key) player.stop()
-                        SessionStore.updateEvent(session.id, seg.index, e.startOffsetMs) { it.copy(hidden = true) }
+                        deleteEvent(session, seg, e)
                         undo = Triple(session, seg, e)
                     }
                 )
@@ -142,23 +142,34 @@ fun ReviewScreen(
         if (showFilter && night != null) {
             FilterSheet(night.events().map { it.segment to it.event }, filter, onFilter) { showFilter = false }
         }
-        undo?.let { (s, seg, e) ->
-            Row(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = contentPadding.calculateBottomPadding() + 10.dp, start = 16.dp, end = 16.dp)
-                    .fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White).padding(start = 18.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(stringResource(R.string.review_deleted, stringResource(e.category.label)), color = Dusk.ButtonText, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                Box(
-                    Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).clickable {
-                        SessionStore.updateEvent(s.id, seg.index, e.startOffsetMs) { it.copy(hidden = false) }
-                        undo = null
-                    }.padding(horizontal = 12.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(stringResource(R.string.undo), color = Dusk.Undo, style = MaterialTheme.typography.labelLarge)
-                }
-            }
+        undo?.let { UndoDeleteBar(it, Modifier.align(Alignment.BottomCenter).padding(bottom = contentPadding.calculateBottomPadding() + 10.dp)) { undo = null } }
+    }
+}
+
+/**
+ * Deletes an event: it is hidden everywhere and no longer saved, so the automatic clean-up may
+ * remove its night later. [UndoDeleteBar] restores both.
+ */
+fun deleteEvent(s: Session, seg: Segment, e: Event) = SessionStore.updateEvent(s.id, seg.index, e.startOffsetMs) { it.copy(hidden = true, favorite = false) }
+
+/** "Husten-Ereignis gelöscht · Rückgängig" after deleting an event (review and "Gemerkt") */
+@Composable
+fun UndoDeleteBar(deleted: Triple<Session, Segment, Event>, modifier: Modifier = Modifier, onDone: () -> Unit) {
+    val (s, seg, e) = deleted
+    Row(
+        modifier.padding(horizontal = 16.dp)
+            .fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White).padding(start = 18.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(stringResource(R.string.review_deleted, stringResource(e.category.label)), color = Dusk.ButtonText, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+        Box(
+            Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).clickable {
+                SessionStore.updateEvent(s.id, seg.index, e.startOffsetMs) { it.copy(hidden = false, favorite = e.favorite) }
+                onDone()
+            }.padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(stringResource(R.string.undo), color = Dusk.Undo, style = MaterialTheme.typography.labelLarge)
         }
     }
 }
