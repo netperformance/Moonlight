@@ -1,35 +1,61 @@
+# --- Build output (Gradle, NDK) ---
 .gradle/
 build/
-app/build/
-app/.cxx/
+.cxx/
+.externalNativeBuild/
+captures/
+.kotlin/
+
+# --- Local machine / IDE ---
+local.properties
 .idea/
 *.iml
-local.properties
-/SleepTalk.apk
-# Modelle werden per download_models.ps1 geladen (zu groß für git)
-app/src/main/assets/*.bin
-app/src/main/assets/*.tflite
-app/src/main/assets/*.onnx
-tools/eval/.venv/
-tools/eval/data/
-tools/eval/models/*.bin
-tools/eval/models/*.onnx
-tools/eval/models/_cv.json
-tools/eval/ext/
-tools/eval/cache_*.npz
-tools/eval/*.pkl
-tools/eval/*.log
-tools/eval/__pycache__/
-app/src/test/resources/fixtures.json
-/SleepTalk_v1.apk
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
 
+# --- Built apps: never in git (published as GitHub releases) ---
 /apk/
+*.apk
+*.aab
+*.apks
+output-metadata.json
 
-# Signierschlüssel nie einchecken
+# --- Signing keys and passwords: never in git ---
 keystore/
 *.jks
 *.keystore
 keystore.properties
+*.p12
+*.pem
+
+# --- Models: too large for git, loaded with scripts/download_models.* ---
+app/src/main/assets/*.bin
+app/src/main/assets/*.tflite
+app/src/main/assets/*.onnx
+*.gguf
+
+# --- Evaluation (tools/eval): audio data, models, caches, local results ---
+tools/eval/.venv/
+tools/eval/data/
+tools/eval/ext/
+tools/eval/models/*.bin
+tools/eval/models/*.onnx
+tools/eval/models/_cv.json
+tools/eval/models/event_lr_*.json
+tools/eval/cache_*.npz
+tools/eval/*.pkl
 tools/eval/results_*.json
 tools/eval/whisper_*.json
-tools/eval/models/event_lr_*.json
+__pycache__/
+*.pyc
+
+# Generated from Python by tools/eval/export_fixtures.py (PortTest is skipped without it)
+app/src/test/resources/fixtures.json
+
+# --- Logs, recordings, crash dumps ---
+*.log
+*.hprof
+*.wav
+*.m4a
