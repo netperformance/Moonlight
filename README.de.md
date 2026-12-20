@@ -59,16 +59,15 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
 - [Lizenz](#lizenz)
 
 ## Funktionen
-- **Mit einem Wisch starten** – „Ab ins Traumland“. Während der Aufnahme wird der Bildschirm dunkel
-  und zeigt, was gerade passiert: „Ich höre gerade etwas …“, „Wird ausgewertet …“, „Bisher: 3 Ereignisse“.
+- **Mit einem Wisch starten** – „Ab ins Traumland“. Während der Aufnahme wird der Bildschirm dunkel.
 - **Automatische Erkennung** – Geräusche werden automatisch ausgeschnitten (mitlaufendes
   Grundrauschen) und schon während du schläfst eingeordnet: *Sprechen, Murmeln, Schnarchen, Husten,
   Niesen* oder *Geräusch*.
 - **Sprache als Text** – was du im Schlaf sagst, schreibt Whisper large-v3-turbo auf.
 - **Rückblick am Morgen** – eine Zusammenfassung in einfachen Worten („3× gesprochen, 3× gemurmelt,
-  kurz geschnarcht …“), das Neueste oben, jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum
-  Anhören. Mit dem Herz merken, mit dem Mülleimer löschen (mit Rückgängig).
-- **Filtern und sortieren** – nach Kategorie, nur gemerkte, neueste/älteste zuerst, Länge oder Lautstärke.
+  kurz geschnarcht …“), jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum Anhören. Mit dem Herz
+  merken, mit dem Mülleimer löschen.
+- **Filtern und sortieren** – nach Kategorie oder nur gemerkte; sortieren nach Uhrzeit, Länge oder Lautstärke.
 - **Kalender deiner Nächte** – auf einen Blick sehen, in welchen Nächten viel los war.
 - **Gemerkte Momente** – bleiben für immer, auch wenn alte Nächte gelöscht werden; herunterladen,
   teilen oder löschen.
@@ -83,24 +82,20 @@ Die Datei auf dem Android-Handy öffnen und die Installation aus dieser Quelle e
   <tr>
     <td align="center"><img src="docs/screens/de/1_heute.png" width="220" alt="Heute"><br><b>Heute</b><br>Start mit einem Wisch</td>
     <td align="center"><img src="docs/screens/de/2_aufnahme.png" width="220" alt="Aufnahme"><br><b>Aufnahme</b><br>Abgedunkelt, Zähler läuft mit</td>
-    <td align="center"><img src="docs/screens/de/3_rueckblick.png" width="220" alt="Rückblick"><br><b>Rückblick</b><br>Neuestes oben, anhören, merken, löschen</td>
+    <td align="center"><img src="docs/screens/de/3_rueckblick.png" width="220" alt="Rückblick"><br><b>Rückblick</b><br>Anhören, merken, löschen</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/de/3d_rueckblick_auswertung.png" width="220" alt="Direkt nach dem Aufwachen"><br><b>Direkt nach dem Aufwachen</b><br>Aufnahmen werden noch ausgewertet</td>
-    <td align="center"><img src="docs/screens/de/3e_rueckblick_mehrere.png" width="220" alt="Mehrere Aufnahmen"><br><b>Mehrere Aufnahmen</b><br>Eine Nacht, alle Aufnahmen zusammen</td>
     <td align="center"><img src="docs/screens/de/3b_rueckblick_filter.png" width="220" alt="Rückblick gefiltert"><br><b>Rückblick gefiltert</b><br>z. B. nur Sprechen</td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/screens/de/3c_filter_blatt.png" width="220" alt="Filtern und sortieren"><br><b>Filtern und sortieren</b><br>Kategorien mit Anzahl</td>
     <td align="center"><img src="docs/screens/de/4_kalender.png" width="220" alt="Kalender"><br><b>Kalender</b><br>Alle deine Nächte</td>
-    <td align="center"><img src="docs/screens/de/5_gemerkt.png" width="220" alt="Gemerkt"><br><b>Gemerkt</b><br>Herunterladen, teilen, löschen</td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screens/de/5_gemerkt.png" width="220" alt="Gemerkt"><br><b>Gemerkt</b><br>Herunterladen, teilen, löschen</td>
     <td align="center"><img src="docs/screens/de/5b_gemerkt_filter.png" width="220" alt="Gemerkt gefiltert"><br><b>Gemerkt gefiltert</b><br>Nach Länge sortiert</td>
     <td align="center"><img src="docs/screens/de/6_einstellungen.png" width="220" alt="Einstellungen"><br><b>Einstellungen</b><br>Was aufzeichnen, Sprache</td>
-    <td align="center"><img src="docs/screens/de/7_profi.png" width="220" alt="Für Profis"><br><b>Für Profis</b><br>Über, Diagnose, eigenes Modell</td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screens/de/7_profi.png" width="220" alt="Für Profis"><br><b>Für Profis</b><br>Über, Diagnose, eigenes Modell</td>
     <td align="center"><img src="docs/screens/de/8_lizenzen.png" width="220" alt="Lizenzen"><br><b>Lizenzen</b><br>Open-Source-Hinweise</td>
     <td align="center"><img src="docs/screens/de/9_zuverlaessig.png" width="220" alt="Nachts zuverlässig"><br><b>Nachts zuverlässig</b><br>Einmalige Einrichtung</td>
   </tr>

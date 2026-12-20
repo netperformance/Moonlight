@@ -59,15 +59,13 @@ Open the file on your Android phone and allow installing from this source when a
 - [License](#license)
 
 ## Features
-- **One slide to start** – “Off to dreamland”. The screen dims while recording. It shows what is
-  happening right now: “I’m hearing something …”, “Analyzing …”, “So far: 3 events”.
+- **One slide to start** – “Off to dreamland”. The screen dims while recording.
 - **Automatic detection** – sounds are cut out automatically (adaptive noise floor) and sorted into
   *talking, mumbling, snoring, coughing, sneezing* or *noise* while you sleep.
 - **Speech to text** – what you say in your sleep is transcribed with Whisper large-v3-turbo.
-- **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), the
-  newest event on top, each with time, length, waveform and playback. Save it with the heart, delete
-  it with the bin (with undo).
-- **Filter and sort** – by category, saved moments only, newest/oldest first, length or loudness.
+- **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), each
+  event with time, length, waveform and playback. Save it with the heart, delete it with the bin.
+- **Filter and sort** – by category or saved moments; sort by time, length or loudness.
 - **Calendar of your nights** – see at a glance which nights were busy.
 - **Saved moments** – kept forever, even when old nights are deleted; download, share or delete them.
 - **You decide what is recorded** – talking & mumbling, snoring and coughing & sneezing can be
@@ -81,24 +79,20 @@ Open the file on your Android phone and allow installing from this source when a
   <tr>
     <td align="center"><img src="docs/screens/en/1_heute.png" width="220" alt="Today"><br><b>Today</b><br>Start with one slide</td>
     <td align="center"><img src="docs/screens/en/2_aufnahme.png" width="220" alt="Recording"><br><b>Recording</b><br>Dimmed screen, live counter</td>
-    <td align="center"><img src="docs/screens/en/3_rueckblick.png" width="220" alt="Review"><br><b>Review</b><br>Newest first, play, save, delete</td>
+    <td align="center"><img src="docs/screens/en/3_rueckblick.png" width="220" alt="Review"><br><b>Review</b><br>Play, save, delete</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/en/3d_rueckblick_auswertung.png" width="220" alt="Right after waking"><br><b>Right after waking</b><br>Clips still being analysed</td>
-    <td align="center"><img src="docs/screens/en/3e_rueckblick_mehrere.png" width="220" alt="Several recordings"><br><b>Several recordings</b><br>One night, all recordings together</td>
     <td align="center"><img src="docs/screens/en/3b_rueckblick_filter.png" width="220" alt="Filtered review"><br><b>Filtered review</b><br>e.g. only talking</td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/screens/en/3c_filter_blatt.png" width="220" alt="Filter and sort"><br><b>Filter and sort</b><br>Categories with counts</td>
     <td align="center"><img src="docs/screens/en/4_kalender.png" width="220" alt="Calendar"><br><b>Calendar</b><br>All your nights</td>
-    <td align="center"><img src="docs/screens/en/5_gemerkt.png" width="220" alt="Saved"><br><b>Saved</b><br>Download, share, delete</td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screens/en/5_gemerkt.png" width="220" alt="Saved"><br><b>Saved</b><br>Download, share, delete</td>
     <td align="center"><img src="docs/screens/en/5b_gemerkt_filter.png" width="220" alt="Saved, filtered"><br><b>Saved, filtered</b><br>Sorted by length</td>
     <td align="center"><img src="docs/screens/en/6_einstellungen.png" width="220" alt="Settings"><br><b>Settings</b><br>What to record, language</td>
-    <td align="center"><img src="docs/screens/en/7_profi.png" width="220" alt="For experts"><br><b>For experts</b><br>About, diagnostics, own model</td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screens/en/7_profi.png" width="220" alt="For experts"><br><b>For experts</b><br>About, diagnostics, own model</td>
     <td align="center"><img src="docs/screens/en/8_lizenzen.png" width="220" alt="Licenses"><br><b>Licenses</b><br>Open source notices</td>
     <td align="center"><img src="docs/screens/en/9_zuverlaessig.png" width="220" alt="Reliable at night"><br><b>Reliable at night</b><br>One-time setup</td>
   </tr>
