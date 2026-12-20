@@ -162,6 +162,12 @@ flowchart LR
 | Geräusche, hohe Genauigkeit | EfficientAT `mn40_as_ext` (AudioSet mAP 0,487) | [JKU Linz](https://github.com/fschmid56/EfficientAT) (Schmid, Koutini, Widmer) | MIT | ONNX Runtime |
 | Ereignis-Fusion | Logistische Regression (38 Merkmale), trainiert mit CC0-/CC-BY-Aufnahmen | dieses Projekt | Apache-2.0 | Kotlin |
 
+Whisper, YAMNet und EfficientAT sind unverändert übernommen; Whisper ist nur als q8_0 kompakter gespeichert. Selbst
+trainiert ist nur die kleine Fusionsstufe: Sie verbindet die Einschätzungen von YAMNet und EfficientAT mit zwei
+Klangmerkmalen zu *Sprechen, Schnarchen, Husten, Niesen* oder *Geräusch*; ob Sprechen oder Murmeln, entscheidet danach
+Whisper. Trainiert wurde sie mit frei lizenzierten Aufnahmen (FSD50K, Freesound, Multilingual LibriSpeech), gemessen mit
+5-facher Kreuzvalidierung, also immer an Aufnahmen, die beim Training nicht dabei waren ([Trainingsdaten](docs/TRAINING_DATA.md)).
+
 Mehr dazu (auf Englisch): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 
 ## Erkennungsqualität
