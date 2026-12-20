@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow `0.0.x` until the first public release.
 
-## [0.0.8] – unreleased
+## [0.0.8] – 2026-12-20
 ### Fixed
 - Recording screen: no more "Noch keine Ereignisse". Before the first event the counter is hidden;
   while a sound is being recorded it says "Ich höre gerade etwas …" (a clip only ends after 3 s of
