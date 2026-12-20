@@ -21,6 +21,9 @@
 
 ---
 
+Moonlight runs AI models directly on the phone: OpenAI's [Whisper large-v3-turbo](https://github.com/openai/whisper) writes down what is said,
+while Google's [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) and [EfficientAT](https://github.com/fschmid56/EfficientAT) from JKU Linz recognise sounds such as snoring, coughing or sneezing.
+
 Moonlight listens while you sleep and tells you in the morning what happened: whether you talked,
 mumbled, snored, coughed or sneezed – and **what** you said. Every moment can be played back, saved
 and shared.

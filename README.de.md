@@ -21,6 +21,10 @@
 
 ---
 
+Moonlight nutzt KI-Modelle direkt auf dem Handy: [Whisper large-v3-turbo](https://github.com/openai/whisper) von OpenAI schreibt auf, was gesprochen wird,
+[YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) von Google und [EfficientAT](https://github.com/fschmid56/EfficientAT) von der Universität Linz erkennen Geräusche wie Schnarchen,
+Husten oder Niesen.
+
 Moonlight hört nachts mit und zeigt dir morgens, was passiert ist: ob du gesprochen, gemurmelt,
 geschnarcht, gehustet oder geniest hast – und **was** du gesagt hast. Jeden Moment kannst du
 anhören, dir merken und teilen.
