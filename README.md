@@ -31,9 +31,9 @@ the device unless you share them yourself.
 Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
 
 <p align="center">
-  <img src="docs/screens/en_1_heute.png" width="230" alt="Today screen">
-  <img src="docs/screens/en_3_rueckblick.png" width="230" alt="Review of the night">
-  <img src="docs/screens/en_5_gemerkt.png" width="230" alt="Saved moments">
+  <img src="docs/screens/en/1_heute.png" width="230" alt="Today screen">
+  <img src="docs/screens/en/3_rueckblick.png" width="230" alt="Review of the night">
+  <img src="docs/screens/en/5_gemerkt.png" width="230" alt="Saved moments">
 </p>
 
 ## Contents
@@ -51,51 +51,60 @@ Created by **Aaron Kreis ([aaron.de](https://aaron.de))**.
 - [License](#license)
 
 ## Features
-- **One slide to start** – “Off to dreamland”. The screen dims while recording, a live counter
-  shows how many events were recorded so far.
+- **One slide to start** – “Off to dreamland”. The screen dims while recording. It shows what is
+  happening right now: “I’m hearing something …”, “Analyzing …”, “So far: 3 events”.
 - **Automatic detection** – sounds are cut out automatically (adaptive noise floor) and sorted into
-  *talking, mumbling, snoring, coughing, sneezing* or *noise*.
-- **Speech to text** – what you say in your sleep is transcribed with Whisper (large-v3-turbo).
-  A preliminary text is ready a few seconds after stopping, the accurate one follows shortly after.
-- **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), every
-  event with time, length, waveform and playback.
-- **Filter and sort** – by category, saved moments only, time, length or loudness.
+  *talking, mumbling, snoring, coughing, sneezing* or *noise* while you sleep.
+- **Speech to text** – what you say in your sleep is transcribed with Whisper large-v3-turbo.
+- **Results within seconds of waking up** – everything is analysed during the night. After “stop”
+  only the very last clip is left: a preliminary text after about 5 s, the accurate one after about 15 s.
+- **Morning review** – a summary in plain words (“Talked 3×, mumbled 3×, snored briefly …”), the
+  newest event on top, each with time, length, waveform and playback. Save it with the heart, delete
+  it with the bin (with undo).
+- **One night, all recordings** – started twice? Every recording of the night appears in the same
+  review (“2 recordings: 11:04 PM–6:16 AM, 6:31–7:06 AM”).
+- **Filter and sort** – by category, saved moments only, newest/oldest first, length or loudness.
 - **Calendar of your nights** – see at a glance which nights were busy.
-- **Saved moments** – keep your favourite moments forever, download them or share them.
+- **Saved moments** – kept forever, even when old nights are deleted; download, share or delete them.
 - **You decide what is recorded** – talking & mumbling, snoring and coughing & sneezing can be
   switched off; switched-off categories are detected but not stored.
 - **German and English** – app texts and speech recognition, set separately
   (“Which language do you speak in your sleep?” – German, English or Automatic).
-- **Built for whole nights** – analysis runs during the night, survives app kills, handles heat,
-  low battery and little storage, and old nights are deleted automatically (7 / 30 days / never).
+- **Built for whole nights** – survives app kills and restarts, handles heat, low battery and little
+  storage, tells you when the phone ended a recording, and deletes old nights automatically
+  (7 / 30 days / never).
 
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screens/en_1_heute.png" width="220"><br><b>Today</b><br>Start with one slide</td>
-    <td align="center"><img src="docs/screens/en_2_aufnahme.png" width="220"><br><b>Recording</b><br>Dimmed screen, live counter</td>
-    <td align="center"><img src="docs/screens/en_3_rueckblick.png" width="220"><br><b>Review</b><br>Summary and every event</td>
+    <td align="center"><img src="docs/screens/en/1_heute.png" width="220" alt="Today"><br><b>Today</b><br>Start with one slide</td>
+    <td align="center"><img src="docs/screens/en/2_aufnahme.png" width="220" alt="Recording"><br><b>Recording</b><br>Dimmed screen, live counter</td>
+    <td align="center"><img src="docs/screens/en/3_rueckblick.png" width="220" alt="Review"><br><b>Review</b><br>Newest first, play, save, delete</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/en_3b_rueckblick_filter.png" width="220"><br><b>Filtered review</b><br>e.g. only talking</td>
-    <td align="center"><img src="docs/screens/en_3c_filter_blatt.png" width="220"><br><b>Filter and sort</b><br>Categories with counts</td>
-    <td align="center"><img src="docs/screens/en_4_kalender.png" width="220"><br><b>Calendar</b><br>All your nights</td>
+    <td align="center"><img src="docs/screens/en/3d_rueckblick_auswertung.png" width="220" alt="Right after waking"><br><b>Right after waking</b><br>Clips still being analysed</td>
+    <td align="center"><img src="docs/screens/en/3e_rueckblick_mehrere.png" width="220" alt="Several recordings"><br><b>Several recordings</b><br>One night, all recordings together</td>
+    <td align="center"><img src="docs/screens/en/3b_rueckblick_filter.png" width="220" alt="Filtered review"><br><b>Filtered review</b><br>e.g. only talking</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/en_5_gemerkt.png" width="220"><br><b>Saved</b><br>Download and share</td>
-    <td align="center"><img src="docs/screens/en_5b_gemerkt_filter.png" width="220"><br><b>Saved, filtered</b><br>Sorted by length</td>
-    <td align="center"><img src="docs/screens/en_6_einstellungen.png" width="220"><br><b>Settings</b><br>Sensitivity, categories, language</td>
+    <td align="center"><img src="docs/screens/en/3c_filter_blatt.png" width="220" alt="Filter and sort"><br><b>Filter and sort</b><br>Categories with counts</td>
+    <td align="center"><img src="docs/screens/en/4_kalender.png" width="220" alt="Calendar"><br><b>Calendar</b><br>All your nights</td>
+    <td align="center"><img src="docs/screens/en/5_gemerkt.png" width="220" alt="Saved"><br><b>Saved</b><br>Download, share, delete</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/en_7_profi.png" width="220"><br><b>For experts</b><br>About, diagnostics, own model</td>
-    <td align="center"><img src="docs/screens/en_8_lizenzen.png" width="220"><br><b>Licenses</b><br>Open source notices</td>
-    <td align="center"><img src="docs/screens/en_9_zuverlaessig.png" width="220"><br><b>Reliable at night</b><br>One-time setup</td>
+    <td align="center"><img src="docs/screens/en/5b_gemerkt_filter.png" width="220" alt="Saved, filtered"><br><b>Saved, filtered</b><br>Sorted by length</td>
+    <td align="center"><img src="docs/screens/en/6_einstellungen.png" width="220" alt="Settings"><br><b>Settings</b><br>What to record, language</td>
+    <td align="center"><img src="docs/screens/en/7_profi.png" width="220" alt="For experts"><br><b>For experts</b><br>About, diagnostics, own model</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/en/8_lizenzen.png" width="220" alt="Licenses"><br><b>Licenses</b><br>Open source notices</td>
+    <td align="center"><img src="docs/screens/en/9_zuverlaessig.png" width="220" alt="Reliable at night"><br><b>Reliable at night</b><br>One-time setup</td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screens/icon_masks.png" width="480" alt="App icon on different launcher shapes"><br>
+  <img src="docs/icon_masks.png" width="480" alt="App icon on different launcher shapes"><br>
   <sub>The app icon on different launcher shapes.</sub>
 </p>
 

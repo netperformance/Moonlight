@@ -31,9 +31,9 @@ das Gerät nur, wenn du sie selbst teilst.
 Entwickelt von **Aaron Kreis ([aaron.de](https://aaron.de))**.
 
 <p align="center">
-  <img src="docs/screens/1_heute.png" width="230" alt="Startseite Heute">
-  <img src="docs/screens/3_rueckblick.png" width="230" alt="Rückblick auf die Nacht">
-  <img src="docs/screens/5_gemerkt.png" width="230" alt="Gemerkte Momente">
+  <img src="docs/screens/de/1_heute.png" width="230" alt="Startseite Heute">
+  <img src="docs/screens/de/3_rueckblick.png" width="230" alt="Rückblick auf die Nacht">
+  <img src="docs/screens/de/5_gemerkt.png" width="230" alt="Gemerkte Momente">
 </p>
 
 ## Inhalt
@@ -51,52 +51,62 @@ Entwickelt von **Aaron Kreis ([aaron.de](https://aaron.de))**.
 - [Lizenz](#lizenz)
 
 ## Funktionen
-- **Mit einem Wisch starten** – „Ab ins Traumland“. Während der Aufnahme wird der Bildschirm dunkel,
-  ein Zähler zeigt, wie viele Ereignisse bisher aufgezeichnet wurden.
+- **Mit einem Wisch starten** – „Ab ins Traumland“. Während der Aufnahme wird der Bildschirm dunkel
+  und zeigt, was gerade passiert: „Ich höre gerade etwas …“, „Wird ausgewertet …“, „Bisher: 3 Ereignisse“.
 - **Automatische Erkennung** – Geräusche werden automatisch ausgeschnitten (mitlaufendes
-  Grundrauschen) und eingeordnet: *Sprechen, Murmeln, Schnarchen, Husten, Niesen* oder *Geräusch*.
-- **Sprache als Text** – was du im Schlaf sagst, schreibt Whisper (large-v3-turbo) auf. Ein
-  vorläufiger Text ist wenige Sekunden nach dem Beenden da, der genaue folgt kurz danach.
+  Grundrauschen) und schon während du schläfst eingeordnet: *Sprechen, Murmeln, Schnarchen, Husten,
+  Niesen* oder *Geräusch*.
+- **Sprache als Text** – was du im Schlaf sagst, schreibt Whisper large-v3-turbo auf.
+- **Ergebnisse Sekunden nach dem Aufwachen** – ausgewertet wird schon nachts. Nach „Aufnahme
+  beenden“ bleibt nur der letzte Ausschnitt: vorläufiger Text nach etwa 5 s, genauer nach etwa 15 s.
 - **Rückblick am Morgen** – eine Zusammenfassung in einfachen Worten („3× gesprochen, 3× gemurmelt,
-  kurz geschnarcht …“), jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum Anhören.
-- **Filtern und sortieren** – nach Kategorie, nur gemerkte Momente, Uhrzeit, Länge oder Lautstärke.
+  kurz geschnarcht …“), das Neueste oben, jedes Ereignis mit Uhrzeit, Länge, Wellenform und zum
+  Anhören. Mit dem Herz merken, mit dem Mülleimer löschen (mit Rückgängig).
+- **Eine Nacht, alle Aufnahmen** – zweimal gestartet? Alle Aufnahmen der Nacht stehen im selben
+  Rückblick („2 Aufnahmen: 23:04–06:16, 06:31–07:06“).
+- **Filtern und sortieren** – nach Kategorie, nur gemerkte, neueste/älteste zuerst, Länge oder Lautstärke.
 - **Kalender deiner Nächte** – auf einen Blick sehen, in welchen Nächten viel los war.
-- **Gemerkte Momente** – Lieblingsmomente für immer aufheben, herunterladen oder teilen.
+- **Gemerkte Momente** – bleiben für immer, auch wenn alte Nächte gelöscht werden; herunterladen,
+  teilen oder löschen.
 - **Du entscheidest, was aufgezeichnet wird** – Sprechen & Murmeln, Schnarchen sowie Husten & Niesen
   lassen sich ausschalten; Ausgeschaltetes wird erkannt, aber nicht gespeichert.
 - **Deutsch und Englisch** – App-Texte und Spracherkennung, getrennt einstellbar
   („Welche Sprache sprichst du im Schlaf?“ – Deutsch, English oder Automatisch).
-- **Für ganze Nächte gebaut** – ausgewertet wird schon während der Nacht. Das übersteht, wenn das
-  System die App beendet, und berücksichtigt Hitze, schwachen Akku und wenig Speicher. Alte Nächte
-  werden automatisch gelöscht (7 / 30 Tage / nie).
+- **Für ganze Nächte gebaut** – übersteht, wenn das System die App beendet oder das Handy neu startet,
+  berücksichtigt Hitze, schwachen Akku und wenig Speicher, sagt dir, wenn das Handy eine Aufnahme
+  beendet hat, und löscht alte Nächte automatisch (7 / 30 Tage / nie).
 
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screens/1_heute.png" width="220"><br><b>Heute</b><br>Start mit einem Wisch</td>
-    <td align="center"><img src="docs/screens/2_aufnahme.png" width="220"><br><b>Aufnahme</b><br>Abgedunkelt, Zähler läuft mit</td>
-    <td align="center"><img src="docs/screens/3_rueckblick.png" width="220"><br><b>Rückblick</b><br>Zusammenfassung und alle Ereignisse</td>
+    <td align="center"><img src="docs/screens/de/1_heute.png" width="220" alt="Heute"><br><b>Heute</b><br>Start mit einem Wisch</td>
+    <td align="center"><img src="docs/screens/de/2_aufnahme.png" width="220" alt="Aufnahme"><br><b>Aufnahme</b><br>Abgedunkelt, Zähler läuft mit</td>
+    <td align="center"><img src="docs/screens/de/3_rueckblick.png" width="220" alt="Rückblick"><br><b>Rückblick</b><br>Neuestes oben, anhören, merken, löschen</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/3b_rueckblick_filter.png" width="220"><br><b>Rückblick gefiltert</b><br>z. B. nur Sprechen</td>
-    <td align="center"><img src="docs/screens/3c_filter_blatt.png" width="220"><br><b>Filtern und sortieren</b><br>Kategorien mit Anzahl</td>
-    <td align="center"><img src="docs/screens/4_kalender.png" width="220"><br><b>Kalender</b><br>Alle deine Nächte</td>
+    <td align="center"><img src="docs/screens/de/3d_rueckblick_auswertung.png" width="220" alt="Direkt nach dem Aufwachen"><br><b>Direkt nach dem Aufwachen</b><br>Aufnahmen werden noch ausgewertet</td>
+    <td align="center"><img src="docs/screens/de/3e_rueckblick_mehrere.png" width="220" alt="Mehrere Aufnahmen"><br><b>Mehrere Aufnahmen</b><br>Eine Nacht, alle Aufnahmen zusammen</td>
+    <td align="center"><img src="docs/screens/de/3b_rueckblick_filter.png" width="220" alt="Rückblick gefiltert"><br><b>Rückblick gefiltert</b><br>z. B. nur Sprechen</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/5_gemerkt.png" width="220"><br><b>Gemerkt</b><br>Herunterladen und teilen</td>
-    <td align="center"><img src="docs/screens/5b_gemerkt_filter.png" width="220"><br><b>Gemerkt gefiltert</b><br>Nach Länge sortiert</td>
-    <td align="center"><img src="docs/screens/6_einstellungen.png" width="220"><br><b>Einstellungen</b><br>Empfindlichkeit, Kategorien, Sprache</td>
+    <td align="center"><img src="docs/screens/de/3c_filter_blatt.png" width="220" alt="Filtern und sortieren"><br><b>Filtern und sortieren</b><br>Kategorien mit Anzahl</td>
+    <td align="center"><img src="docs/screens/de/4_kalender.png" width="220" alt="Kalender"><br><b>Kalender</b><br>Alle deine Nächte</td>
+    <td align="center"><img src="docs/screens/de/5_gemerkt.png" width="220" alt="Gemerkt"><br><b>Gemerkt</b><br>Herunterladen, teilen, löschen</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/7_profi.png" width="220"><br><b>Für Profis</b><br>Über, Diagnose, eigenes Modell</td>
-    <td align="center"><img src="docs/screens/8_lizenzen.png" width="220"><br><b>Lizenzen</b><br>Open-Source-Hinweise</td>
-    <td align="center"><img src="docs/screens/9_zuverlaessig.png" width="220"><br><b>Nachts zuverlässig</b><br>Einmalige Einrichtung</td>
+    <td align="center"><img src="docs/screens/de/5b_gemerkt_filter.png" width="220" alt="Gemerkt gefiltert"><br><b>Gemerkt gefiltert</b><br>Nach Länge sortiert</td>
+    <td align="center"><img src="docs/screens/de/6_einstellungen.png" width="220" alt="Einstellungen"><br><b>Einstellungen</b><br>Was aufzeichnen, Sprache</td>
+    <td align="center"><img src="docs/screens/de/7_profi.png" width="220" alt="Für Profis"><br><b>Für Profis</b><br>Über, Diagnose, eigenes Modell</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/de/8_lizenzen.png" width="220" alt="Lizenzen"><br><b>Lizenzen</b><br>Open-Source-Hinweise</td>
+    <td align="center"><img src="docs/screens/de/9_zuverlaessig.png" width="220" alt="Nachts zuverlässig"><br><b>Nachts zuverlässig</b><br>Einmalige Einrichtung</td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screens/icon_masks.png" width="480" alt="App-Icon auf verschiedenen Launcher-Formen"><br>
+  <img src="docs/icon_masks.png" width="480" alt="App-Icon auf verschiedenen Launcher-Formen"><br>
   <sub>Das App-Icon auf verschiedenen Launcher-Formen.</sub>
 </p>
 

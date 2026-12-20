@@ -53,15 +53,17 @@ abstract class ScreenshotBase(private val english: Boolean) {
         }
         val start = cal.timeInMillis
         val s = SessionStore.create(10f)
+        // texts of the talking events, oldest first (the review shows the newest on top)
         val texts = if (english) {
-            listOf("No, the cat has to stay outside", null, "But I already got the keys", null, null, "Tomorrow we're going to the sea")
+            listOf("Tomorrow we're going to the sea", "But I already got the keys", "No, the cat has to stay outside")
         } else {
-            listOf("Nein, die Katze soll draußen bleiben", null, "Ich hab doch die Schlüssel schon geholt", null, null, "Morgen fahren wir ans Meer")
+            listOf("Morgen fahren wir ans Meer", "Ich hab doch die Schlüssel schon geholt", "Nein, die Katze soll draußen bleiben")
         }
         val cats = listOf(
-            Category.SPRECHEN, Category.SCHNARCHEN, Category.SPRECHEN, Category.MURMELN, Category.HUSTEN, Category.SPRECHEN,
-            Category.MURMELN, Category.SCHNARCHEN, Category.NIESEN, Category.MURMELN, Category.HUSTEN
+            Category.HUSTEN, Category.MURMELN, Category.SCHNARCHEN, Category.NIESEN, Category.MURMELN, Category.SPRECHEN,
+            Category.SCHNARCHEN, Category.MURMELN, Category.SPRECHEN, Category.HUSTEN, Category.SPRECHEN
         )
+        var spoken = 0
         val r = Random(3)
         cats.forEachIndexed { i, c ->
             val name = "seg_${i + 1}.wav"
@@ -82,8 +84,8 @@ abstract class ScreenshotBase(private val english: Boolean) {
                             1000 + 2000L + i * 600,
                             c,
                             0.9f,
-                            text = if (c == Category.SPRECHEN) texts[i % texts.size] else null,
-                            favorite = i == 0 || i == 5
+                            text = if (c == Category.SPRECHEN) texts[spoken++] else null,
+                            favorite = i == 8 || i == 10
                         )
                     )
                 )
@@ -130,6 +132,24 @@ abstract class ScreenshotBase(private val english: Boolean) {
             segments = listOf(Segment(1, "seg_1.wav", t + 5_000, 9_000, analyzed = false), Segment(2, "seg_2.wav", t + 25_000, 9_000, analyzed = false))
         )
         ReviewScreen(Night(listOf(waiting)), {}, {}, pad)
+    }
+
+    /** Started twice in one night; the second recording was ended by the phone and is still being analysed */
+    @Test fun rueckblickMehrereAufnahmen() {
+        val first = sessions.first()
+        val t = first.endedAt!! + 15 * 60_000L
+        val second = Session(
+            "second",
+            t,
+            t + 35 * 60_000L,
+            10f,
+            listOf(
+                Segment(1, "seg_1.wav", t + 5 * 60_000L, 9000, analyzed = true, category = Category.MURMELN, events = listOf(Event(1000, 4000, Category.MURMELN, .9f, peaks = List(36) { i -> (0.2 + 0.8 * kotlin.math.abs(sin(i * 0.45))).toFloat() }))),
+                Segment(2, "seg_2.wav", t + 30 * 60_000L, 9000, analyzed = false)
+            ),
+            interrupted = true
+        )
+        shot("3e_rueckblick_mehrere", bar = Tab.RUECKBLICK) { ReviewScreen(Night(listOf(first, second)), {}, {}, pad) }
     }
 
     @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
