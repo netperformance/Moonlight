@@ -8,19 +8,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           submodules: recursive
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
-      - name: Install NDK and CMake
-        run: sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0"
-      - uses: gradle/actions/setup-gradle@v4
+      # The Ubuntu runner already has the Android SDK (ANDROID_HOME); only NDK/CMake/platform are added.
+      - name: Install NDK, CMake and platform 35
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - name: Lint, unit tests, debug build (without models, unsigned)
-        run: ./gradlew ktlintCheck testDebugUnitTest assembleDebug
+        run: ./gradlew --no-daemon ktlintCheck testDebugUnitTest assembleDebug
       - name: Check that the merged manifest has no INTERNET permission
         run: |
           ! grep -q "android.permission.INTERNET" app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml
