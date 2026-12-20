@@ -148,7 +148,7 @@ flowchart LR
 | Geräusche, feine Zeitauflösung | YAMNet (AudioSet, 521 Klassen) | LiteRT |
 | Geräusche, hohe Genauigkeit | EfficientAT `mn40_as_ext` (AudioSet mAP 0,487) | ONNX Runtime |
 | Ereignis-Fusion | Logistische Regression (38 Merkmale) | Kotlin |
-| Sprache als Text | Whisper large-v3-turbo q5_0 (vorläufiger Text: small q5_1) | whisper.cpp (JNI) |
+| Sprache als Text | Whisper large-v3-turbo q8_0 (vorläufiger Text: small q5_1) | whisper.cpp (JNI) |
 
 Mehr dazu (auf Englisch): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 
@@ -168,7 +168,7 @@ LibriSpeech Deutsch). Jeder Clip ist wie eine echte Aufnahme eingebettet (Vorlau
 | Andere Geräusche | 98,5 % |
 | **Durchschnitt (macro)** | **91,3 %** |
 
-Wortfehlerrate von Whisper (Deutsch, 20 Sprecher): **6,9 %** deutlich, 8,6 % leise, 19,9 % genuschelt.
+Wortfehlerrate von Whisper (Deutsch, 40 Sprecher): **6,5 %** deutlich, 6,9 % leise, 17,0 % genuschelt – so genau wie das unkomprimierte Modell.
 
 **Ehrliche Grenzen:** Das Murmeln im Benchmark ist synthetisch, echtes Sprechen im Schlaf klingt
 anders. Am schwächsten sind Atmen gegenüber Schnarchen und Niesen gegenüber Husten.
@@ -178,9 +178,9 @@ Details: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 | | |
 |---|---|
 | Android | 8.0 oder neuer (API 26+), **arm64** |
-| Arbeitsspeicher | 6 GB RAM oder mehr empfohlen (Whisper braucht beim Aufschreiben ≈ 730 MB) |
-| Speicherplatz | ≈ 1,1 GB für die App (alle Modelle enthalten) + mindestens 1 GB frei für Aufnahmen |
-| Geschwindigkeit | Gemessen auf einem Dimensity 9400: Clip einordnen ≈ 2 s, ein Ereignis aufschreiben ≈ 20 s. Langsamere Handys holen das später in der Nacht nach. |
+| Arbeitsspeicher | 6 GB RAM oder mehr empfohlen (Whisper braucht beim Aufschreiben ≈ 1 GB) |
+| Speicherplatz | ≈ 1,4 GB für die App (alle Modelle enthalten) + mindestens 1 GB frei für Aufnahmen |
+| Geschwindigkeit | Gemessen auf einem Dimensity 9400: Clip einordnen ≈ 2 s, ein Ereignis aufschreiben ≈ 15 s (im Hintergrund ≈ 25 s). Langsamere Handys holen das später in der Nacht nach. |
 | Nachts | Ladegerät empfohlen; die App warnt unter 15 % Akku und unter 1 GB freiem Speicher. |
 
 ## Installation
@@ -209,7 +209,7 @@ cd Moonlight
 ./gradlew testDebugUnitTest assembleDebug   # klappt auch ohne Modelle (die App kann dann nichts auswerten)
 ```
 
-**Modelle** (≈ 1 GB, nicht im Git):
+**Modelle** (≈ 1,3 GB, nicht im Git):
 ```bash
 scripts/download_models.sh            # Windows: scripts\download_models.ps1
 # EfficientAT wird einmal aus den PyTorch-Gewichten exportiert:

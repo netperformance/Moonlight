@@ -35,8 +35,10 @@ Native test programs run via adb from `/data/local/tmp` (no APK), removed afterw
 | Step | Time | Peak RAM |
 |---|---|---|
 | Load Whisper large-v3-turbo q5_0 | 0.55 s | |
-| Whisper turbo, one speech event (30-s window), 4 threads | 29 s | |
-| Whisper turbo, 8 threads (**used**: all cores ≥ 60 % of max clock) | **19.3 s** | 730 MB |
+| Whisper turbo q5_0, one speech event (30-s window), 4 threads | 29 s | |
+| Whisper turbo q5_0, 8 threads (all cores ≥ 60 % of max clock) | 19.3–29 s | 730 MB |
+| Whisper turbo q5_0 on the 4 efficiency cores (app in the background) | 82 s | |
+| Whisper turbo **q8_0** (**used since 0.0.8**), 8 threads / efficiency cores | **15 s / 25 s** | ≈ 1 GB |
 | Same with `armv8.6-a+i8mm` build | 19.5 s (no gain) | |
 | Same on the GPU (Vulkan, Mali-G925) | 60 s (3× slower → rejected) | |
 | Whisper small q5_1, 8 threads (provisional text) | **4.2 s** | |

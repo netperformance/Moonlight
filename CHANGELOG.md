@@ -4,6 +4,12 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 
 ## [0.0.8] – unreleased
 ### Fixed
+- Transcription took 40–80 s per sentence on the phone. Cause: the 5-bit model (q5_0) has to be
+  unpacked for every calculation, which is slow on ARM – especially on the efficiency cores where
+  Android runs a background app. Whisper large-v3-turbo now ships as **q8_0**: 15 s instead of
+  19–29 s with all cores, 25 s instead of 82 s on the efficiency cores, and as accurate as the
+  unquantized model (German WER 6.5 / 6.9 / 17.0 % vs. 6.7 / 7.0 / 18.2 % for q5_0). The APK grows
+  by 300 MB (≈ 1.4 GB); measurements in docs/BENCHMARK.md.
 - Several recordings in one night (start → stop → start …) showed only the newest one; earlier
   recordings disappeared from the review once their analysis finished. No data was lost – each
   recording is its own folder – but the review, Today tile and calendar now show a **night** as all

@@ -8,5 +8,5 @@ fetch() { [ -f "$DST/$1" ] || { echo "Downloading $1 ..."; curl -fsSL -o "$DST/$
 fetch yamnet.tflite "https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/audio_classification/android/lite-model_yamnet_classification_tflite_1.tflite"
 fetch yamnet_class_map.csv "https://raw.githubusercontent.com/tensorflow/models/master/research/audioset/yamnet/yamnet_class_map.csv"
 fetch ggml-small-q5_1.bin "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"
-fetch ggml-large-v3-turbo-q5_0.bin "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin"
+fetch ggml-large-v3-turbo-q8_0.bin "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q8_0.bin"
 [ -f "$DST/mn40_as_ext.onnx" ] || echo "mn40_as_ext.onnx missing: run 'python tools/eval/export_onnx.py mn40_as_ext' and copy models/mn40_as_ext.onnx to $DST"

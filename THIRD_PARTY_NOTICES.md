@@ -8,7 +8,7 @@ component ends up inside the APK; "build/test" means it is only used to build or
 | Component | Use | Author | License | Source |
 |---|---|---|---|---|
 | whisper.cpp / ggml (git submodule, tag v1.9.6) | shipped (native) | Georgi Gerganov and contributors | MIT | https://github.com/ggml-org/whisper.cpp |
-| Whisper large-v3-turbo (q5_0) and small (q5_1, provisional text) weights, ggml conversions | shipped (asset, downloaded) | OpenAI; ggml conversion by ggerganov | MIT | https://github.com/openai/whisper, https://huggingface.co/ggerganov/whisper.cpp |
+| Whisper large-v3-turbo (q8_0) and small (q5_1, provisional text) weights, ggml conversions | shipped (asset, downloaded) | OpenAI; ggml conversion by ggerganov | MIT | https://github.com/openai/whisper, https://huggingface.co/ggerganov/whisper.cpp |
 | YAMNet TFLite model + class map | shipped (asset, downloaded) | The TensorFlow Authors / Google | Apache-2.0 | https://github.com/tensorflow/models/tree/master/research/audioset/yamnet |
 | EfficientAT `mn40_as_ext` (code used for export + weights) | shipped (asset, exported to ONNX) | Florian Schmid, Khaled Koutini, Gerhard Widmer | MIT | https://github.com/fschmid56/EfficientAT |
 | AudioSet ontology / class labels (`audioset_labels.csv`) | shipped (asset) | Google | CC BY 4.0 | https://research.google.com/audioset/ |

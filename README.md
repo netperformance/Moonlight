@@ -142,7 +142,7 @@ flowchart LR
 | Sound tagging, fine timing | YAMNet (AudioSet, 521 classes) | LiteRT |
 | Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487) | ONNX Runtime |
 | Event fusion | Logistic regression (38 features) | Kotlin |
-| Speech to text | Whisper large-v3-turbo q5_0 (preliminary text: small q5_1) | whisper.cpp (JNI) |
+| Speech to text | Whisper large-v3-turbo q8_0 (preliminary text: small q5_1) | whisper.cpp (JNI) |
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/NIGHT_RELIABILITY.md](docs/NIGHT_RELIABILITY.md)
 
@@ -162,7 +162,7 @@ model never sees its test clips.
 | Other sounds | 98.5 % |
 | **Macro average** | **91.3 %** |
 
-Whisper word error rate (German, 20 speakers): **6.9 %** clear, 8.6 % quiet, 19.9 % muffled.
+Whisper word error rate (German, 40 speakers): **6.5 %** clear, 6.9 % quiet, 17.0 % muffled – as accurate as the unquantized model.
 
 **Honest limits:** mumbling in the benchmark is synthetic, and real sleep-talk sounds different.
 The weakest spots are breathing vs. snoring and sneezing vs. coughing.
@@ -172,9 +172,9 @@ Details: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 | | |
 |---|---|
 | Android | 8.0 or newer (API 26+), **arm64** |
-| Memory | 6 GB RAM or more recommended (Whisper needs ≈ 730 MB while transcribing) |
-| Storage | ≈ 1.1 GB for the app (all models included) + at least 1 GB free for recordings |
-| Speed | Measured on a Dimensity 9400: sorting a clip ≈ 2 s, transcribing an event ≈ 20 s. Slower phones simply catch up later in the night. |
+| Memory | 6 GB RAM or more recommended (Whisper needs ≈ 1 GB while transcribing) |
+| Storage | ≈ 1.4 GB for the app (all models included) + at least 1 GB free for recordings |
+| Speed | Measured on a Dimensity 9400: sorting a clip ≈ 2 s, transcribing an event ≈ 15 s (≈ 25 s in the background). Slower phones simply catch up later in the night. |
 | Night | Charger recommended; the app warns below 15 % battery and below 1 GB free storage. |
 
 ## Installation
@@ -201,7 +201,7 @@ cd Moonlight
 ./gradlew testDebugUnitTest assembleDebug   # works without models (the app then cannot analyse)
 ```
 
-**Models** (≈ 1 GB, not in git):
+**Models** (≈ 1.3 GB, not in git):
 ```bash
 scripts/download_models.sh            # Windows: scripts\download_models.ps1
 # EfficientAT is exported once from its PyTorch weights:

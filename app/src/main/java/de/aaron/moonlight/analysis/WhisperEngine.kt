@@ -11,7 +11,7 @@ import java.io.File
 
 /** Lädt das ggml-Modell lazy (Standard direkt aus den APK-Assets), nur im Analyse-Thread benutzen. */
 object WhisperEngine {
-    const val DEFAULT_ASSET = "ggml-large-v3-turbo-q5_0.bin"
+    const val DEFAULT_ASSET = "ggml-large-v3-turbo-q8_0.bin"
     private var ctx = 0L
     private var loaded: String? = null
 

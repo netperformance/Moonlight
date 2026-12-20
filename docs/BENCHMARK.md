@@ -29,13 +29,30 @@ Replacing ESC-50: on this freely licensed benchmark the old fusion model (traine
 The free clips (FSD50K/Freesound) are more varied than ESC-50, so the numbers are lower than the
 earlier internal ESC-50 benchmark (97.4 %) – they are the more realistic estimate.
 
-## Whisper word error rate (German, 20 speakers)
-| Model | clear | quiet | muffled | s/clip (PC) |
-|---|---|---|---|---|
-| small q5_1 | 12.6 % | 14.4 % | 40.8 % | 1.4 |
-| large-v3-turbo q5_0 (**used**) | 6.9 % | 8.6 % | 19.9 % | 6.2 |
-| large-v3-turbo q8_0 | 7.3 % | 8.8 % | 18.9 % | 4.9 |
-| large-v3 q5_0 | 6.5 % | 6.0 % | 15.5 % | 8.0 |
+## Whisper word error rate (German, 40 speakers) and speed on the phone
+`tools/eval/wer_test.py <model> 40`; phone: one 5-s German sentence on a Dimensity 9400, greedy
+decoding like the app, `whisper-cli` via adb. "Efficiency cores" = 4 threads pinned to the 2.4 GHz
+cores, which is where Android/HyperOS runs a background app.
+
+| large-v3-turbo | clear | quiet | muffled | Size | Phone, all cores (8 threads) | Phone, efficiency cores |
+|---|---|---|---|---|---|---|
+| f16 (reference) | 6.5 % | 7.6 % | 17.1 % | 1.6 GB | 56 s | – |
+| q8_0 (**used since 0.0.8**) | **6.5 %** | **6.9 %** | **17.0 %** | 874 MB | **15 s** | **25 s** |
+| q6_k | 7.0 % | 6.7 % | 17.3 % | 680 MB | 14 s | 31 s |
+| q5_0 (used until 0.0.7) | 6.7 % | 7.0 % | 18.2 % | 574 MB | 19–29 s | 82 s |
+| q4_0 | 7.2 % | 7.3 % | 18.7 % | 474 MB | 12 s | 18 s |
+
+q8_0 is as accurate as the original model and 2–3× faster than q5_0: ggml has direct dot-product
+kernels for 8-bit weights, while 5-bit weights must be unpacked first. q4_0 would be even faster,
+but loses about half a percentage point – quality comes first. Decoding with 8 threads and beam
+search (whisper-cli's default) costs 30 s extra; the app decodes greedily (0.3 s).
+
+Small model for the provisional text (40 speakers): q5_1 (**used**) 11.0 / 13.9 / 38.9 %, 4.3 s on
+the phone; q4_0 11.9 / 15.7 / 40.8 %, 1.9 s. The provisional text is replaced by the accurate one
+after ~15 s, but q5_1 stays for its better quality. q4_0 files: `tools/eval/quantize_q4_0.py`
+(byte-identical to whisper.cpp's quantizer).
+
+Earlier measurement with 20 speakers: small q5_1 12.6 / 14.4 / 40.8 %, large-v3 q5_0 6.5 / 6.0 / 15.5 %.
 
 ## Limits
 - Mumbling is synthetic; real sleep-talk differs. Snoring clips are real recordings, but acted
