@@ -153,8 +153,9 @@ flowchart LR
 | Sound tagging, high accuracy | EfficientAT `mn40_as_ext` (AudioSet mAP 0.487) | [JKU Linz](https://github.com/fschmid56/EfficientAT) (Schmid, Koutini, Widmer) | MIT | ONNX Runtime |
 | Event fusion | Logistic regression (38 features), trained on CC0 / CC BY audio | this project | Apache-2.0 | Kotlin |
 
-Whisper, YAMNet and EfficientAT are used unchanged; Whisper is only stored more compactly as q8_0. The only part trained
-in this project is the small fusion step: it combines the outputs of YAMNet and EfficientAT with two spectral features into
+Whisper, YAMNet and EfficientAT are used unchanged; Whisper is only stored more compactly as q8_0. YAMNet and EfficientAT
+know hundreds of sounds. The only part trained in this project is a small model of its own that evaluates their results and
+two spectral features and decides between
 *talking, snoring, coughing, sneezing* or *noise*; Whisper then decides between talking and mumbling. It was trained on freely
 licensed audio (FSD50K, Freesound, Multilingual LibriSpeech) and measured with 5-fold cross-validation, i.e. always on clips
 it was not trained on ([training data](docs/TRAINING_DATA.md)).
