@@ -25,6 +25,7 @@ class ClipPlayer {
     private var mp: MediaPlayer? = null
     private var startMs = 0L
     private var endMs = 0L
+    private var startedAt = 0L
 
     fun toggle(key: String, sessionId: String, seg: Segment, ev: Event) {
         if (playingKey == key) {
@@ -39,10 +40,18 @@ class ClipPlayer {
         mp = MediaPlayer().apply {
             setDataSource(f.absolutePath)
             setOnCompletionListener { stop() }
+            setOnErrorListener { _, _, _ ->
+                stop()
+                true
+            }
             prepare()
+            // The event plus padding may run past the end of the clip (e.g. a compressed .m4a is a
+            // few ms shorter): the clip end is the end of playback then.
+            if (duration > 0) endMs = minOf(endMs, duration.toLong())
             seekTo(startMs.toInt())
             start()
         }
+        startedAt = System.currentTimeMillis()
         playingKey = key
         progress = 0f
     }
@@ -58,13 +67,25 @@ class ClipPlayer {
         while (true) {
             mp?.let { p ->
                 val pos = runCatching { p.currentPosition }.getOrDefault(0)
-                progress = ((pos - startMs).toFloat() / (endMs - startMs)).coerceIn(0f, 1f)
-                if (pos >= endMs) stop()
+                progress = ((pos - startMs).toFloat() / (endMs - startMs).coerceAtLeast(1)).coerceIn(0f, 1f)
+                // Back to "play" when the end is reached – also if the player stopped by itself
+                // without a completion callback (happened with compressed clips)
+                val playing = runCatching { p.isPlaying }.getOrDefault(false)
+                if (isFinished(pos.toLong(), endMs, playing, System.currentTimeMillis() - startedAt)) stop()
             }
             delay(60)
         }
     }
 }
+
+/**
+ * Playback is over (the button turns back to "play") when the end of the event is reached, or
+ * when the player stopped by itself – the end of the file was reached before the end of the event
+ * (padding, slightly shorter compressed clip) or the completion callback never came.
+ * The first 400 ms are ignored: the player may need a moment to start.
+ */
+internal fun isFinished(posMs: Long, endMs: Long, playing: Boolean, sinceStartMs: Long): Boolean =
+    posMs >= endMs - 30 || (!playing && sinceStartMs > 400)
 
 @Composable
 fun rememberClipPlayer(): ClipPlayer {

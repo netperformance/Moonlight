@@ -4,6 +4,10 @@ All notable changes are documented here. Versions follow `0.0.x` until the first
 
 ## [0.0.8] – unreleased
 ### Fixed
+- After a clip had played to the end, its button kept showing "pause" instead of "play". Playback
+  only ended at the exact event end (+0.5 s padding); when the file ended earlier the player stopped
+  silently and the button never switched back. Now the end of the file or a stopped player also ends
+  playback, the progress resets, and tapping again plays from the start (review and saved).
 - Transcription took 40–80 s per sentence on the phone. Cause: the 5-bit model (q5_0) has to be
   unpacked for every calculation, which is slow on ARM – especially on the efficiency cores where
   Android runs a background app. Whisper large-v3-turbo now ships as **q8_0**: 15 s instead of
